@@ -193,8 +193,8 @@ ns run android     # ou : ns run ios
 *(Ajouter ici les captures de l'application en exécution, dans le dossier `images/`.)*
 
 <!--
-![Accueil](images/accueil.png)
-![Fiche produit](images/fiche.png)
-![Panier](images/panier.png)
-![Profil](images/profil.png)
+![images alt]()
+![images altt]()
+![images alt]()
+![images alt]()
 -->
