@@ -194,7 +194,7 @@ ns run android     # ou : ns run ios
 
 <!--
 ![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/76704e23ddba6bf4a4f00eff547d9250ec420534/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-28%20165901.png)
-![images altt]()
+![images altt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/de25755e5565691e41b557763957010c382d7ac6/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-28%20170152.png)
 ![images alt]()
 ![images alt]()
 -->
