@@ -193,7 +193,7 @@ ns run android     # ou : ns run ios
 *(Ajouter ici les captures de l'application en exécution, dans le dossier `images/`.)*
 
 <!--
-![images alt]()
+![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/76704e23ddba6bf4a4f00eff547d9250ec420534/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-28%20165901.png)
 ![images altt]()
 ![images alt]()
 ![images alt]()
