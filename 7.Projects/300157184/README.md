@@ -16,7 +16,7 @@ les artisans et les coopératives du continent africain en rendant leurs produit
 
 ## 🎨 Design (maquette manuelle)
 
-![Maquette AfriMarché](images/maquette.svg)
+![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/a725ce99460804d3ea7c4295bb1192cccf94311e/7.Projects/300157184/images/maquette.svg)
 
 | Onglet / page | Rôle |
 |---|---|
