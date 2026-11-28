@@ -190,11 +190,11 @@ ns run android     # ou : ns run ios
 
 ## 🖼️ Captures d'écran
 
-*(Ajouter ici les captures de l'application en exécution, dans le dossier `images/`.)*
+
 
 <--
 ![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/76704e23ddba6bf4a4f00eff547d9250ec420534/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-28%20165901.png)
 ![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/de25755e5565691e41b557763957010c382d7ac6/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-28%20170152.png)
 ![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/e020679d67753ceb57882d6f4bb7c81a31e47a8c/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-28%20170217.png)
-![images alt]()
+![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/1c269ec4928dc42595d3a66a702ddc4f8c2f2b96/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-28%20170336.png)
 -->
