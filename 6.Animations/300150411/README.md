@@ -1,64 +1,40 @@
-# Projet — Animations avec NativeScript et Angular
+# 6. Animations — NativeScript
 
 **Étudiant :** Bourhane Kessouri  
-**Matricule :** 300150411  
-**Cours :** INF1083 – Développement d'applications  
-**Projet :** Animations déclaratives et impératives
+**Numéro étudiant :** 300150411  
+**Cours :** INF1083 — Développement d'applications  
+**Projet :** B300150411
 
-## 1. Objectif du projet
+## 🎯 Objectif
 
-L'objectif de ce projet est de découvrir et de mettre en pratique les animations dans une application mobile développée avec NativeScript et Angular.
+L'objectif de ce laboratoire est de découvrir et de mettre en pratique deux méthodes d'animation avec NativeScript et Angular :
 
-Le travail permet de comprendre deux méthodes d'animation :
+- Animation déclarative avec CSS / SCSS et `@keyframes`.
+- Animation impérative avec TypeScript et la méthode `animate()`.
 
-- L'animation déclarative, définie directement dans les fichiers de style.
-- L'animation impérative, déclenchée à partir du code TypeScript.
+Le projet utilise le modèle NativeScript avec une navigation par tiroir (Drawer Navigation).
 
-## 2. Création du projet NativeScript
-
-J'ai commencé par préparer mon environnement de développement et créer un nouveau projet NativeScript avec le modèle Drawer Navigation.
-
-Le projet a été nommé :
-
-`b300150411`
-
-J'ai utilisé la commande suivante dans PowerShell :
+La commande utilisée pour créer le projet est :
 
 ```powershell
 ns create b300150411 --template @nativescript/template-drawer-navigation-ng
 ```
 
-Cette commande permet de créer une application mobile avec Angular et une navigation de type menu latéral.
+Le projet a été créé dans le dossier :
 
-## 3. Préparation de l'environnement Android
+`C:\Users\owner\Desktop\Projet-Animations\b300150411`
 
-Pour pouvoir exécuter l'application, j'ai vérifié les outils nécessaires :
+## 🎨 1. Animation déclarative
 
-- Android Studio
-- Android SDK
-- Android Emulator
-- Java Development Kit (JDK)
-- NativeScript CLI
+La première animation est prévue dans la page Home.
 
-J'ai également vérifié la configuration de la variable Android SDK :
+Elle utilise une animation CSS définie avec `@keyframes`.
 
-```powershell
-$env:ANDROID_HOME
-```
+Le but est de modifier progressivement la couleur d'arrière-plan d'un bouton, en passant du rouge au vert.
 
-Le chemin obtenu est :
+### Code SCSS
 
-`C:\Users\owner\AppData\Local\Android\Sdk`
-
-J'ai créé et configuré un appareil virtuel Android nommé `Pixel_6_API_36`.
-
-## 4. Animation déclarative
-
-La première partie du projet consiste à créer une animation déclarative.
-
-Cette animation utilise CSS/SCSS pour modifier progressivement la couleur d'arrière-plan d'un bouton.
-
-Le fichier `home.component.scss` contient la définition de l'animation :
+Fichier : `home.component.scss`
 
 ```scss
 @keyframes bgAnimation {
@@ -78,55 +54,265 @@ Le fichier `home.component.scss` contient la définition de l'animation :
 }
 ```
 
-Le bouton est placé dans le fichier `home.component.html` :
+### Code HTML
+
+Fichier : `home.component.html`
 
 ```html
 <Button text="{N}" class="background"></Button>
 ```
 
-L'animation commence avec un arrière-plan rouge et se termine avec un arrière-plan vert après deux secondes.
+Le fichier `home.component.ts` doit également déclarer la feuille de style :
 
-## 5. Animation impérative
+```typescript
+styleUrls: ["./home.component.scss"]
+```
 
-La deuxième partie consiste à réaliser une animation impérative dans la page Browse.
+### ⚙️ Fonctionnement
 
-Cette animation est déclenchée par l'utilisateur lorsqu'il appuie sur le bouton Animate.
+Au lancement de la page :
 
-Le principe est d'utiliser TypeScript et la méthode `animate()` de NativeScript.
+- Le bouton commence avec une couleur rouge.
+- Sa couleur change progressivement vers le vert.
+- L'animation dure deux secondes.
+- La propriété `animation-fill-mode: forwards` permet de conserver l'état final de l'animation.
 
-Les différentes transformations prévues sont :
+Cette méthode permet de créer une animation automatiquement à l'aide de CSS / SCSS.
 
-1. Faire disparaître progressivement l'image.
-2. Faire réapparaître l'image.
-3. Déplacer l'image.
-4. Remettre l'image à sa position initiale.
-5. Agrandir l'image.
-6. Réduire l'image à sa taille normale.
-7. Effectuer une rotation de 180 degrés.
-8. Remettre l'image dans sa position initiale.
+📸 **Capture à ajouter :** résultat de l'animation déclarative dans la page Home.
 
-Le code utilise une durée de 300 millisecondes pour chaque animation.
+## 🚀 2. Animation impérative
 
-Cette partie permet de comprendre comment contrôler les animations directement avec le code TypeScript.
+La deuxième animation est prévue dans la page Browse.
 
-## 6. Difficultés rencontrées
+Contrairement à l'animation déclarative, cette animation est contrôlée directement avec TypeScript.
 
-Pendant la préparation de l'environnement, j'ai rencontré un problème lors du démarrage de l'émulateur Android.
+Une image NativeScript est placée dans un `AbsoluteLayout`. Un bouton permet de déclencher l'animation.
 
-L'émulateur affichait le message suivant :
+### Code HTML
 
-`Android Emulator hypervisor driver is not installed on this machine`
+Fichier : `browse.component.html`
 
-J'ai vérifié la configuration du SDK Android et essayé d'installer le pilote d'accélération depuis Android Studio.
+```html
+<StackLayout>
+    <AbsoluteLayout
+        width="300"
+        height="300"
+        class="bg-primary m-15"
+        borderRadius="20">
 
-Le téléchargement du pilote a été effectué, mais l'installation n'a pas été finalisée correctement.
+        <Image
+            #cible
+            src="res://icon"
+            class="img-rounded">
+        </Image>
 
-Cette difficulté m'a empêché de vérifier le lancement de l'application sur l'appareil virtuel.
+    </AbsoluteLayout>
 
-## 7. Conclusion
+    <Button
+        text="Animate"
+        (tap)="animate(cible)"
+        class="btn btn-primary btn-active">
+    </Button>
+</StackLayout>
+```
 
-Ce projet m'a permis de découvrir la structure d'une application NativeScript avec Angular et de comprendre la différence entre les animations déclaratives et impératives.
+### Code TypeScript
 
-J'ai également appris à préparer un environnement Android, à utiliser PowerShell et à configurer un appareil virtuel.
+Fichier : `browse.component.ts`
 
-Malgré la difficulté rencontrée avec le pilote de l'émulateur, les différentes étapes de préparation m'ont permis de mieux comprendre le fonctionnement du développement d'applications mobiles avec NativeScript et Angular.
+La méthode `animate()` utilise la méthode NativeScript `animate()` pour effectuer plusieurs transformations successives.
+
+```typescript
+import { View } from "@nativescript/core";
+
+animate(view: View) {
+    let duration = 300;
+
+    view.animate({ opacity: 0, duration: duration })
+        .then(() => view.animate({
+            opacity: 1,
+            duration: duration
+        }))
+        .then(() => view.animate({
+            translate: { x: 200, y: 200 },
+            duration: duration
+        }))
+        .then(() => view.animate({
+            translate: { x: 0, y: 0 },
+            duration: duration
+        }))
+        .then(() => view.animate({
+            scale: { x: 5, y: 5 },
+            duration: duration
+        }))
+        .then(() => view.animate({
+            scale: { x: 1, y: 1 },
+            duration: duration
+        }))
+        .then(() => view.animate({
+            rotate: 180,
+            duration: duration
+        }))
+        .then(() => view.animate({
+            rotate: 0,
+            duration: duration
+        }))
+        .then(() => {
+            console.log("Animation finished");
+        })
+        .catch((e) => {
+            console.log(e.message);
+        });
+}
+```
+
+### ⚡ Séquence d'animation
+
+Lorsque l'utilisateur appuie sur le bouton Animate, les étapes suivantes sont exécutées :
+
+1. Diminution de l'opacité de l'image.
+2. Retour de l'opacité à sa valeur normale.
+3. Déplacement de l'image.
+4. Retour à sa position initiale.
+5. Agrandissement de l'image.
+6. Retour à sa taille normale.
+7. Rotation de 180 degrés.
+8. Retour à la rotation initiale.
+
+Chaque animation utilise une durée de 300 millisecondes.
+
+Les différentes étapes sont enchaînées avec des Promises grâce à `.then()`. La méthode `.catch()` permet de gérer les erreurs.
+
+📸 **Capture à ajouter :** interface de l'animation impérative dans la page Browse.
+
+## 🖥️ 3. Préparation et configuration Android
+
+Pour exécuter le projet sur Android, j'ai préparé l'environnement de développement.
+
+Les outils utilisés sont :
+
+- Visual Studio Code.
+- Node.js et npm.
+- NativeScript CLI.
+- Android Studio.
+- Android SDK.
+- Java JDK 17.
+
+J'ai vérifié le chemin du SDK Android avec PowerShell :
+
+```powershell
+$env:ANDROID_HOME
+```
+
+Le résultat obtenu est :
+
+```text
+C:\Users\owner\AppData\Local\Android\Sdk
+```
+
+J'ai également vérifié la présence de l'appareil virtuel :
+
+```powershell
+& "$env:ANDROID_HOME\emulator\emulator.exe" -list-avds
+```
+
+Résultat :
+
+```text
+Pixel_6_API_36
+```
+
+## ⚠️ 4. Difficulté rencontrée avec l'émulateur
+
+Pendant le démarrage de l'émulateur, j'ai rencontré un problème lié à l'accélération matérielle.
+
+Le message affiché dans PowerShell était :
+
+```text
+x86_64 emulation currently requires hardware acceleration!
+
+Android Emulator hypervisor driver is not installed on this machine
+```
+
+J'ai essayé d'installer le pilote Android Emulator Hypervisor Driver depuis Android Studio.
+
+Le téléchargement a été effectué, mais Android Studio a affiché une erreur pendant la finalisation de l'installation.
+
+Cette difficulté a empêché le démarrage de l'appareil virtuel et la vérification finale de l'application sur Android.
+
+## 📁 5. Organisation du projet
+
+Le projet NativeScript est situé dans le dossier `Projet-Animations`.
+
+La structure attendue pour les fichiers des animations est la suivante :
+
+```text
+Projet-Animations/
+│
+└── b300150411/
+    │
+    ├── README.md
+    │
+    └── src/
+        └── app/
+            │
+            ├── home/
+            │   ├── home.component.html
+            │   ├── home.component.scss
+            │   ├── home.component.ts
+            │   └── home.module.ts
+            │
+            └── browse/
+                ├── browse.component.html
+                ├── browse.component.ts
+                └── browse.module.ts
+```
+
+Les noms et l'emplacement exacts des fichiers doivent être vérifiés dans le projet généré.
+
+## 📚 6. Concepts utilisés
+
+Ce laboratoire aborde les concepts suivants :
+
+- NativeScript.
+- Angular.
+- TypeScript.
+- HTML NativeScript.
+- CSS / SCSS.
+- `@keyframes`.
+- `animation-name`.
+- `animation-duration`.
+- `animation-fill-mode`.
+- `animate()`.
+- Promises.
+- `AbsoluteLayout`.
+- Opacity.
+- Translation.
+- Scale.
+- Rotation.
+- Gestion des événements avec `(tap)`.
+- Console de débogage.
+
+## ⚖️ 7. Comparaison des deux méthodes
+
+| Animation déclarative | Animation impérative |
+|---|---|
+| Utilise CSS / SCSS | Utilise TypeScript |
+| Utilise `@keyframes` | Utilise `animate()` |
+| Se lance automatiquement | Se déclenche avec un bouton |
+| Simple à configurer | Permet un contrôle précis |
+| Adaptée aux effets simples | Adaptée aux séquences complexes |
+| Utilise les propriétés CSS | Utilise des Promises |
+
+## 📝 Conclusion
+
+Ce laboratoire m'a permis de découvrir les possibilités d'animation offertes par NativeScript et Angular.
+
+J'ai étudié deux approches différentes : l'animation déclarative avec CSS / SCSS et l'animation impérative avec TypeScript.
+
+La première méthode permet de créer des effets visuels simples, tandis que la deuxième permet de contrôler plusieurs transformations successives comme l'opacité, le déplacement, l'agrandissement et la rotation.
+
+J'ai également appris à préparer un environnement de développement Android et à utiliser PowerShell pour vérifier la configuration du SDK et de l'émulateur.
+
+Une difficulté liée au pilote d'accélération Android reste à résoudre avant de pouvoir effectuer la démonstration finale sur l'appareil virtuel.
