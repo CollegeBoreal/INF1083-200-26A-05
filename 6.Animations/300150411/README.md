@@ -316,3 +316,7 @@ La première méthode permet de créer des effets visuels simples, tandis que la
 J'ai également appris à préparer un environnement de développement Android et à utiliser PowerShell pour vérifier la configuration du SDK et de l'émulateur.
 
 Une difficulté liée au pilote d'accélération Android reste à résoudre avant de pouvoir effectuer la démonstration finale sur l'appareil virtuel.
+<image src=images/19997.png width=50% height=50% > </image>
+<image src=images/19998.png width=50% height=50% > </image>
+<image src=images/19999.png width=50% height=50% > </image>
+
