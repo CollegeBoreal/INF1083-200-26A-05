@@ -13,7 +13,7 @@ INF 1083-200 Développement d'applications
 | :four:  | 20-oct | [4.Forms](4.Forms)                               | [🎉](4.Forms/.scripts/Participation.md)                        | 1️⃣5️⃣
 | :five:  | 03-nov | [5.RxJS](5.RxJS)                                 | [🎉](5.RxJS/.scripts/Participation.md)                         | 2️⃣0️⃣
 | :six:   | 10-nov | [6.Animations](6.Animations)                     | [🎉](6.Animations/.scripts/Participation.md)                   | 1️⃣5️⃣
-| :six:   | 30-nov | [7.Projects](7.Projects)                         | [🎉](7.Projects/.scripts/Participation.md)                     | 2️⃣5️⃣
+| :seven:   | 30-nov | [7.Projects](7.Projects)                         | [🎉](7.Projects/.scripts/Participation.md)                     | 2️⃣5️⃣
 
 ---
 
