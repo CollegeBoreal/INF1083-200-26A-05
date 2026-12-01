@@ -79,3 +79,6 @@ Page { background-color: #FFF8EC; }
 .etat-api-texte { font-size: 12; color: #1F4D3A; }
 .etat-api-lien { font-size: 12; font-weight: bold; color: #B23A2B; margin-left: 8; }
 .prix-local { font-size: 13; color: #1F4D3A; background-color: #EAF3EE; border-radius: 8; padding: 6 10; margin-bottom: 10; horizontal-align: left; }
+
+/* Garder les textes tels quels (sans majuscule automatique à chaque mot) */
+Label, Button, TextField, Span { text-transform: none; }

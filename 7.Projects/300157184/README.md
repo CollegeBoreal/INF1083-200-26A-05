@@ -1,4 +1,4 @@
-#  AfriMarché
+# 🌍 AfriMarché
 
 > Projet mobile — INF1083 · Collège Boréal
 > 🆔 `300157184`
@@ -14,9 +14,9 @@ le pays d'origine, les avis et les formats offerts. Il peut ajouter un produit �
 ensuite des articles au panier, modifie les quantités et passe sa commande ; une notification la confirme. Le catalogue est chargé depuis une **API** et les prix peuvent être convertis en monnaie africaine grâce à une **API de taux de change**. L'objectif est de soutenir
 les artisans et les coopératives du continent africain en rendant leurs produits accessibles aux clients d'ici.
 
-## Design (maquette manuelle)
+## 🎨 Design (maquette manuelle)
 
-![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/a725ce99460804d3ea7c4295bb1192cccf94311e/7.Projects/300157184/images/maquette.svg)
+![Maquette AfriMarché](images/maquette.svg)
 
 | Onglet / page | Rôle |
 |---|---|
@@ -34,7 +34,7 @@ les artisans et les coopératives du continent africain en rendant leurs produit
 | Rouge | `#B23A2B` | Catégorie Épicerie, favoris |
 | Crème | `#FFF8EC` | Fond des pages |
 
-##  Prototype cliquable (HTML · CSS · JavaScript)
+## 🖱️ Prototype cliquable (HTML · CSS · JavaScript)
 
 Le dossier [`prototype/`](prototype/) contient un **prototype interactif** de l'application, qu'on ouvre dans un navigateur.
 Il simule l'application dans un cadre de téléphone : on peut chercher un produit, filtrer par catégorie, ouvrir une fiche,
@@ -46,9 +46,9 @@ choisir un format, ajouter au panier, passer une commande et remplir son profil.
 | `prototype/style.css` | Style kente (vert, or, rouge, crème), cadre du téléphone |
 | `prototype/script.js` | Appels aux 2 API (fetch), catalogue, navigation, panier, conversion des devises, profil |
 
- **Pour l'ouvrir :** double-clic sur `prototype/index.html`, ou dans VS Code, clic droit → *Reveal in File Explorer*, puis ouvrir avec le navigateur.
+▶️ **Pour l'ouvrir :** double-clic sur `prototype/index.html`, ou dans VS Code, clic droit → *Reveal in File Explorer*, puis ouvrir avec le navigateur.
 
-##  API utilisées
+## 🌐 API utilisées
 
 L'application récupère ses données sur internet avec **`fetch`** (requêtes HTTP GET, réponses en JSON). Elle utilise deux API.
 
@@ -113,7 +113,7 @@ export async function chargerTaux() {
 
 ### Si internet ne marche pas
 
-- Un bandeau s'affiche sur l'Accueil : «  API injoignable : catalogue local », avec un bouton **Réessayer**.
+- Un bandeau s'affiche sur l'Accueil : « ⚠️ API injoignable : catalogue local », avec un bouton **Réessayer**.
 - L'application utilise la **dernière réponse enregistrée** (cache dans `ApplicationSettings`), sinon le catalogue local `services/catalogue-local.js`.
 - Le menu **Profil → API utilisées** montre l'état de chaque API et l'heure des taux.
 
@@ -178,23 +178,28 @@ AfriMarche/
 └── jsconfig.json
 ```
 
-## Exécution
+## ▶️ Exécution
+
+Le dossier `AfriMarche` est un projet NativeScript complet (code `app/`, ressources Android/iOS `App_Resources/`, `package.json`).
+Testé avec NativeScript CLI 9 sur un émulateur Android.
 
 ```bash
-cd AfriMarche
+cd 7.Projects/300157184/AfriMarche
 npm install
-ns run android     # ou : ns run ios
+ns run android      # émulateur ou téléphone Android branché
+# ou
+ns preview          # sur un téléphone avec l'application NativeScript Preview
 ```
 
-> Si le dossier `App_Resources` est absent, créer un projet avec `ns create` (template ci-dessus), puis y copier le dossier `app/` et le fichier `package.json`.
+> Les dossiers `node_modules` et `platforms` ne sont pas sur GitHub : `npm install` et `ns run android` les recréent automatiquement.
 
-##  Captures d'écran
+## 🖼️ Captures d'écran
 
+*(Ajouter ici les captures de l'application en exécution, dans le dossier `images/`.)*
 
-
-<--
-![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/76704e23ddba6bf4a4f00eff547d9250ec420534/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-28%20165901.png)
-![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/de25755e5565691e41b557763957010c382d7ac6/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-28%20170152.png)
-![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/e020679d67753ceb57882d6f4bb7c81a31e47a8c/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-28%20170217.png)
-![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/1c269ec4928dc42595d3a66a702ddc4f8c2f2b96/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-28%20170336.png)
+<!--
+![Accueil](images/accueil.png)
+![Fiche produit](images/fiche.png)
+![Panier](images/panier.png)
+![Profil](images/profil.png)
 -->

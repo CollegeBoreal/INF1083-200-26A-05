@@ -1,22 +1,10 @@
 // Données et calculs d'INVESTLY (fonctions pures, sans interface)
 // ⚠️ Tous les prix sont SIMULÉS à des fins pédagogiques : ce ne sont pas de vraies données de marché.
 
-export const TYPES = ['Actions', 'ETF', 'Crypto'];
+export const TYPES = ['Crypto'];
 
 // vol = volatilité quotidienne simulée, tendance = dérive quotidienne moyenne
 export const ACTIFS = [
-  { ticker: 'AAPL', nom: 'Apple', type: 'Actions', secteur: 'Technologie', prix: 228.4, vol: 0.016, tendance: 0.0006, couleur: '#6366F1' },
-  { ticker: 'MSFT', nom: 'Microsoft', type: 'Actions', secteur: 'Technologie', prix: 415.2, vol: 0.014, tendance: 0.0005, couleur: '#0EA5E9' },
-  { ticker: 'NVDA', nom: 'NVIDIA', type: 'Actions', secteur: 'Technologie', prix: 141.8, vol: 0.028, tendance: 0.0015, couleur: '#22C55E' },
-  { ticker: 'AMZN', nom: 'Amazon', type: 'Actions', secteur: 'Consommation', prix: 197.3, vol: 0.018, tendance: 0.0006, couleur: '#F59E0B' },
-  { ticker: 'TSLA', nom: 'Tesla', type: 'Actions', secteur: 'Consommation', prix: 251.9, vol: 0.032, tendance: 0.0002, couleur: '#EF4444' },
-  { ticker: 'SHOP', nom: 'Shopify', type: 'Actions', secteur: 'Technologie', prix: 108.6, vol: 0.026, tendance: 0.0008, couleur: '#84CC16' },
-  { ticker: 'RY', nom: 'Banque Royale', type: 'Actions', secteur: 'Finance', prix: 172.5, vol: 0.010, tendance: 0.0004, couleur: '#3B82F6' },
-  { ticker: 'TD', nom: 'Banque TD', type: 'Actions', secteur: 'Finance', prix: 79.4, vol: 0.011, tendance: 0.0001, couleur: '#10B981' },
-  { ticker: 'ENB', nom: 'Enbridge', type: 'Actions', secteur: 'Énergie', prix: 59.8, vol: 0.009, tendance: 0.0003, couleur: '#F97316' },
-  { ticker: 'XEQT', nom: 'iShares Core Equity', type: 'ETF', secteur: 'Diversifié', prix: 33.1, vol: 0.007, tendance: 0.0004, couleur: '#8B5CF6' },
-  { ticker: 'VFV', nom: 'Vanguard S&P 500', type: 'ETF', secteur: 'Diversifié', prix: 145.7, vol: 0.008, tendance: 0.0005, couleur: '#14B8A6' },
-  { ticker: 'ZAG', nom: 'BMO Obligations', type: 'ETF', secteur: 'Obligations', prix: 14.2, vol: 0.003, tendance: 0.0001, couleur: '#94A3B8' },
   { ticker: 'BTC', nom: 'Bitcoin', type: 'Crypto', secteur: 'Crypto', prix: 98450, vol: 0.035, tendance: 0.0012, couleur: '#F7931A' },
   { ticker: 'ETH', nom: 'Ethereum', type: 'Crypto', secteur: 'Crypto', prix: 4320, vol: 0.040, tendance: 0.0008, couleur: '#627EEA' },
 ];
@@ -38,15 +26,12 @@ export const PERIODES = [
 export const PORTEFEUILLE_DEPART = {
   liquidites: 2500,
   positions: [
-    { ticker: 'XEQT', quantite: 120, prixRevient: 28.4 },
-    { ticker: 'AAPL', quantite: 12, prixRevient: 182.5 },
-    { ticker: 'RY', quantite: 15, prixRevient: 138.2 },
-    { ticker: 'ENB', quantite: 40, prixRevient: 51.0 },
-    { ticker: 'NVDA', quantite: 10, prixRevient: 95.0 },
     { ticker: 'BTC', quantite: 0.03, prixRevient: 61200 },
   ],
   transactions: [],
 };
+
+
 
 // ---------- Génération des historiques simulés ----------
 function hachage(texte) { let h = 7; for (const c of texte) h = (h * 31 + c.charCodeAt(0)) % 2147483647; return h || 1; }
@@ -106,6 +91,7 @@ export function valeurPortefeuille(portefeuille, marche) {
     jour: investi - veille, jourPct: veille ? investi / veille - 1 : 0,
   };
 }
+
 
 export function lignesPortefeuille(portefeuille, marche) {
   const total = valeurPortefeuille(portefeuille, marche).total;

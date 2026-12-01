@@ -1,0 +1,51 @@
+
+<ActionBar title="Mes favoris"></ActionBar>
+
+<ScrollView>
+    <StackLayout class="p-20">
+
+        <Label
+            text="Mes pays favoris"
+            class="h1 text-center">
+        </Label>
+
+        <Label
+            *ngIf="favorites.length === 0"
+            text="Vous n'avez pas encore de pays favoris."
+            class="h3 text-center p-20">
+        </Label>
+
+        <StackLayout
+            *ngFor="let country of favorites"
+            class="p-10"
+            style="border-width: 1; border-color: #cccccc; border-radius: 8; margin-top: 10;">
+
+            <Image
+                [src]="country.flag"
+                width="120"
+                height="75"
+                stretch="aspectFit">
+            </Image>
+
+            <Label
+                [text]="country.name"
+                class="h2 text-center">
+            </Label>
+
+            <Label [text]="'Capitale : ' + country.capital"></Label>
+
+            <Label [text]="'Region : ' + country.region"></Label>
+
+            <Label [text]="'Population : ' + country.population"></Label>
+
+            <Button
+                text="Supprimer des favoris"
+                (tap)="removeFavorite(country)"
+                class="btn btn-primary">
+            </Button>
+
+        </StackLayout>
+
+    </StackLayout>
+</ScrollView>
+
