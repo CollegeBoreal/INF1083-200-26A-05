@@ -1,0 +1,18 @@
+{
+  "EEF0339027F24A6BA3610AC8": {
+    "path": "/Users/valiha/Developer/boreal/INF1083-200-26A-05/7.Projects/300157184/AfriMarche/App_Resources/iOS/src",
+    "name": "AppResourcesSrc"
+  },
+  "F3B349AD016F46DE900A46D8": {
+    "path": "/Users/valiha/Developer/boreal/INF1083-200-26A-05/7.Projects/300157184/AfriMarche/node_modules/@nativescript/core/platforms/ios/src",
+    "name": "@nativescript/core"
+  },
+  "7BC9E188A33746598BBE25BA": {
+    "path": "/Users/valiha/Developer/boreal/INF1083-200-26A-05/7.Projects/300157184/AfriMarche/node_modules/@nativescript/local-notifications/platforms/ios/src",
+    "name": "@nativescript/local-notifications"
+  },
+  "057BE14FC04745C3A1C1C422": {
+    "path": "/Users/valiha/Developer/boreal/INF1083-200-26A-05/7.Projects/300157184/AfriMarche/node_modules/@nativescript/geolocation/platforms/ios/src",
+    "name": "@nativescript/geolocation"
+  }
+}

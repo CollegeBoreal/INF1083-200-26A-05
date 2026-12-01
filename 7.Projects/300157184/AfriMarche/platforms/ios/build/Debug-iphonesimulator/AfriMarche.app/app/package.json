@@ -1,0 +1,10 @@
+{
+	"name": "afrimarche",
+	"id": "ca.collegeboreal.afrimarche",
+	"main": "bundle",
+	"ios": {
+		"runtime": {
+			"version": "8.8.2"
+		}
+	}
+}

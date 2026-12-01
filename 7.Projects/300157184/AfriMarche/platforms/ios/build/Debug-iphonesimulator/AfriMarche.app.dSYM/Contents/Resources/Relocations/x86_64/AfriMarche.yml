@@ -1,0 +1,197 @@
+---
+triple:          'x86_64-apple-darwin'
+binary-path:     '/Users/valiha/Developer/boreal/INF1083-200-26A-05/7.Projects/300157184/AfriMarche/platforms/ios/build/Debug-iphonesimulator/AfriMarche.app/AfriMarche'
+relocations:
+  - { offset: 0x9C3A2, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x0, symBinAddr: 0x100001750, symSize: 0x2D0 }
+  - { offset: 0x9C3CC, size: 0x8, addend: 0x0, symName: _nativescript, symObjAddr: 0x16B8, symBinAddr: 0x100B7BDE0, symSize: 0x0 }
+  - { offset: 0x9C3FA, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x0, symBinAddr: 0x100001750, symSize: 0x2D0 }
+  - { offset: 0x9C4A2, size: 0x8, addend: 0x0, symName: ___main_block_invoke, symObjAddr: 0x2D0, symBinAddr: 0x100001A20, symSize: 0x274 }
+  - { offset: 0x9C641, size: 0x8, addend: 0x0, symName: '+[NativeScriptStart setup]', symObjAddr: 0x0, symBinAddr: 0x100001CA0, symSize: 0x280 }
+  - { offset: 0x9C66B, size: 0x8, addend: 0x0, symName: _nativescriptStart, symObjAddr: 0x1A00, symBinAddr: 0x100B7BDE8, symSize: 0x0 }
+  - { offset: 0x9C699, size: 0x8, addend: 0x0, symName: '+[NativeScriptStart setup]', symObjAddr: 0x0, symBinAddr: 0x100001CA0, symSize: 0x280 }
+  - { offset: 0x9C73D, size: 0x8, addend: 0x0, symName: '___26+[NativeScriptStart setup]_block_invoke', symObjAddr: 0x280, symBinAddr: 0x100001F20, symSize: 0x280 }
+  - { offset: 0x9C794, size: 0x8, addend: 0x0, symName: '+[NativeScriptStart boot]', symObjAddr: 0x500, symBinAddr: 0x1000021A0, symSize: 0x2A }
+  - { offset: 0x9C941, size: 0x8, addend: 0x0, symName: '+[NativeScriptEmbedder sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x1000021D0, symSize: 0x70 }
+  - { offset: 0x9C94F, size: 0x8, addend: 0x0, symName: '+[NativeScriptEmbedder sharedInstance]', symObjAddr: 0x0, symBinAddr: 0x1000021D0, symSize: 0x70 }
+  - { offset: 0x9C979, size: 0x8, addend: 0x0, symName: _sharedInstance.sharedInstance, symObjAddr: 0x1CD0, symBinAddr: 0x100B7BE40, symSize: 0x0 }
+  - { offset: 0x9C98F, size: 0x8, addend: 0x0, symName: _sharedInstance.onceToken, symObjAddr: 0x1CD8, symBinAddr: 0x100B7BE48, symSize: 0x0 }
+  - { offset: 0x9CAAD, size: 0x8, addend: 0x0, symName: '___38+[NativeScriptEmbedder sharedInstance]_block_invoke', symObjAddr: 0x70, symBinAddr: 0x100002240, symSize: 0x40 }
+  - { offset: 0x9CAD7, size: 0x8, addend: 0x0, symName: '-[NativeScriptEmbedder setDelegate:]', symObjAddr: 0xB0, symBinAddr: 0x100002280, symSize: 0x50 }
+  - { offset: 0x9CB1B, size: 0x8, addend: 0x0, symName: '-[NativeScriptEmbedder setWindowScene:]', symObjAddr: 0x100, symBinAddr: 0x1000022D0, symSize: 0x60 }
+  - { offset: 0x9CB5F, size: 0x8, addend: 0x0, symName: '+[NativeScriptEmbedder setup]', symObjAddr: 0x160, symBinAddr: 0x100002330, symSize: 0x40 }
+  - { offset: 0x9CBA3, size: 0x8, addend: 0x0, symName: '+[NativeScriptEmbedder boot]', symObjAddr: 0x1A0, symBinAddr: 0x100002370, symSize: 0x40 }
+  - { offset: 0x9CBE7, size: 0x8, addend: 0x0, symName: '-[NativeScriptEmbedder delegate]', symObjAddr: 0x1E0, symBinAddr: 0x1000023B0, symSize: 0x20 }
+  - { offset: 0x9CC20, size: 0x8, addend: 0x0, symName: '-[NativeScriptEmbedder windowScene]', symObjAddr: 0x200, symBinAddr: 0x1000023D0, symSize: 0x20 }
+  - { offset: 0x9CC59, size: 0x8, addend: 0x0, symName: '-[NativeScriptEmbedder .cxx_destruct]', symObjAddr: 0x220, symBinAddr: 0x1000023F0, symSize: 0x3C }
+  - { offset: 0x9CD54, size: 0x8, addend: 0x0, symName: '+[NativeScriptUtils getSystemFont:weight:italic:symbolicTraits:]', symObjAddr: 0x0, symBinAddr: 0x100002430, symSize: 0x110 }
+  - { offset: 0x9CD9D, size: 0x8, addend: 0x0, symName: '+[NativeScriptUtils getSystemFont:weight:italic:symbolicTraits:]', symObjAddr: 0x0, symBinAddr: 0x100002430, symSize: 0x110 }
+  - { offset: 0x9CE21, size: 0x8, addend: 0x0, symName: '+[NativeScriptUtils createUIFont:]', symObjAddr: 0x110, symBinAddr: 0x100002540, symSize: 0xB90 }
+  - { offset: 0x9CF09, size: 0x8, addend: 0x0, symName: ___CGAffineTransformMake, symObjAddr: 0xCA0, symBinAddr: 0x1000030D0, symSize: 0x70 }
+  - { offset: 0x9CF8D, size: 0x8, addend: 0x0, symName: '+[NativeScriptUtils createMutableStringWithDetails:]', symObjAddr: 0xD10, symBinAddr: 0x100003140, symSize: 0x4D0 }
+  - { offset: 0x9D016, size: 0x8, addend: 0x0, symName: '+[NativeScriptUtils createMutableStringForSpan:font:color:backgroundColor:textDecoration:baselineOffset:]', symObjAddr: 0x11E0, symBinAddr: 0x100003610, symSize: 0x350 }
+  - { offset: 0x9D0B9, size: 0x8, addend: 0x0, symName: '+[NativeScriptUtils scaleImage:width:height:scaleFactor:]', symObjAddr: 0x1530, symBinAddr: 0x100003960, symSize: 0x190 }
+  - { offset: 0x9D13D, size: 0x8, addend: 0x0, symName: _CGSizeMake, symObjAddr: 0x16C0, symBinAddr: 0x100003AF0, symSize: 0x30 }
+  - { offset: 0x9D189, size: 0x8, addend: 0x0, symName: _CGRectMake, symObjAddr: 0x16F0, symBinAddr: 0x100003B20, symSize: 0x50 }
+  - { offset: 0x9D1F5, size: 0x8, addend: 0x0, symName: '+[NativeScriptUtils getImageData:format:quality:]', symObjAddr: 0x1740, symBinAddr: 0x100003B70, symSize: 0x147 }
+  - { offset: 0x9D30B, size: 0x8, addend: 0x0, symName: '-[UIView(NativeScript) nativeScriptSetTextDecorationAndTransform:textDecoration:letterSpacing:lineHeight:]', symObjAddr: 0x0, symBinAddr: 0x100003CC0, symSize: 0x8F0 }
+  - { offset: 0x9D34C, size: 0x8, addend: 0x0, symName: '-[UIView(NativeScript) nativeScriptSetTextDecorationAndTransform:textDecoration:letterSpacing:lineHeight:]', symObjAddr: 0x0, symBinAddr: 0x100003CC0, symSize: 0x8F0 }
+  - { offset: 0x9D458, size: 0x8, addend: 0x0, symName: '-[UIView(NativeScript) nativeScriptSetFormattedTextDecorationAndTransform:letterSpacing:lineHeight:]', symObjAddr: 0x8F0, symBinAddr: 0x1000045B0, symSize: 0x530 }
+  - { offset: 0x9D52D, size: 0x8, addend: 0x0, symName: '-[UIView(NativeScript) nativeScriptSetFormattedTextStroke:color:]', symObjAddr: 0xE20, symBinAddr: 0x100004AE0, symSize: 0x1BC }
+  - { offset: 0x9D644, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche11hasMainInitSbvp', symObjAddr: 0x150B0, symBinAddr: 0x100B7BDF0, symSize: 0x0 }
+  - { offset: 0x9D65E, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche11hasMainBootSbvp', symObjAddr: 0x150B1, symBinAddr: 0x100B7BDF1, symSize: 0x0 }
+  - { offset: 0x9D678, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche010hasMainSetD5SceneSbvp', symObjAddr: 0x150B2, symBinAddr: 0x100B7BDF2, symSize: 0x0 }
+  - { offset: 0x9D692, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC6sharedACSgvpZ', symObjAddr: 0x150B8, symBinAddr: 0x100B7BDF8, symSize: 0x0 }
+  - { offset: 0x9DA06, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC3appAA0cD13ContainerCtrlCSgvpZ', symObjAddr: 0x150C0, symBinAddr: 0x100B7BE00, symSize: 0x0 }
+  - { offset: 0x9DB2C, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche11hasMainInitSbvau', symObjAddr: 0x0, symBinAddr: 0x100004CA0, symSize: 0x10 }
+  - { offset: 0x9DB4A, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche11hasMainBootSbvau', symObjAddr: 0x10, symBinAddr: 0x100004CB0, symSize: 0x10 }
+  - { offset: 0x9DB68, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche010hasMainSetD5SceneSbvau', symObjAddr: 0x20, symBinAddr: 0x100004CC0, symSize: 0x10 }
+  - { offset: 0x9DBE1, size: 0x8, addend: 0x0, symName: ___swift_instantiateConcreteTypeFromMangledNameV2, symObjAddr: 0x140, symBinAddr: 0x100004DE0, symSize: 0x40 }
+  - { offset: 0x9DBF5, size: 0x8, addend: 0x0, symName: '_$s7SwiftUI15ModifiedContentVy10AfriMarche19NativeScriptAppViewVAA25_AppearanceActionModifierVGACyxq_GAA0J0A2aKRzAA0jM0R_rlWl', symObjAddr: 0x1C0, symBinAddr: 0x100004E60, symSize: 0x70 }
+  - { offset: 0x9DC09, size: 0x8, addend: 0x0, symName: ___swift_instantiateConcreteTypeFromMangledNameAbstractV2, symObjAddr: 0x230, symBinAddr: 0x100004ED0, symSize: 0x50 }
+  - { offset: 0x9DC1D, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewVAC7SwiftUI0F0AAWl', symObjAddr: 0x280, symBinAddr: 0x100004F20, symSize: 0x30 }
+  - { offset: 0x9DD31, size: 0x8, addend: 0x0, symName: '_$sIeg_IeyB_TR', symObjAddr: 0x4E0, symBinAddr: 0x100005180, symSize: 0x30 }
+  - { offset: 0x9DD49, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC6sharedACSgvau', symObjAddr: 0x5E0, symBinAddr: 0x100005280, symSize: 0x10 }
+  - { offset: 0x9DD67, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV5foundyySo13UIWindowSceneCSgcvpACTK', symObjAddr: 0x710, symBinAddr: 0x1000053B0, symSize: 0x50 }
+  - { offset: 0x9DD7F, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV5foundyySo13UIWindowSceneCSgcvpACTk', symObjAddr: 0x760, symBinAddr: 0x100005400, symSize: 0x60 }
+  - { offset: 0x9DE26, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC3appAA0cD13ContainerCtrlCSgvau', symObjAddr: 0xB50, symBinAddr: 0x1000057F0, symSize: 0x10 }
+  - { offset: 0x9DE44, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC6sharedACSgvpZACmTK', symObjAddr: 0xE00, symBinAddr: 0x100005AA0, symSize: 0x40 }
+  - { offset: 0x9DE5C, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC3appAA0cD13ContainerCtrlCSgvpZACmTK', symObjAddr: 0xF90, symBinAddr: 0x100005C30, symSize: 0x40 }
+  - { offset: 0x9DE74, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC5viewsSo19NSMutableDictionaryCSgvpfi', symObjAddr: 0x1040, symBinAddr: 0x100005CE0, symSize: 0x10 }
+  - { offset: 0x9DE8C, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC11viewCreatorySScSgvpfi', symObjAddr: 0x11C0, symBinAddr: 0x100005E60, symSize: 0x10 }
+  - { offset: 0x9DEA4, size: 0x8, addend: 0x0, symName: '_$sSSIegg_So8NSStringCIeyBy_TR', symObjAddr: 0x1210, symBinAddr: 0x100005EB0, symSize: 0x50 }
+  - { offset: 0x9DEBC, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC13viewDestroyerySScSgvpfi', symObjAddr: 0x1390, symBinAddr: 0x100006030, symSize: 0x10 }
+  - { offset: 0x9DF8F, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryCfETo', symObjAddr: 0x1FC0, symBinAddr: 0x100006C60, symSize: 0x50 }
+  - { offset: 0x9DFBE, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche25NativeScriptContainerCtrlC10updateDataySo19NSMutableDictionaryCcSgvpfi', symObjAddr: 0x2010, symBinAddr: 0x100006CB0, symSize: 0x10 }
+  - { offset: 0x9DFD6, size: 0x8, addend: 0x0, symName: '_$sSo19NSMutableDictionaryCIegg_ABIeyBy_TR', symObjAddr: 0x2160, symBinAddr: 0x100006E00, symSize: 0x50 }
+  - { offset: 0x9DFEE, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche25NativeScriptContainerCtrlCfETo', symObjAddr: 0x2670, symBinAddr: 0x100007310, symSize: 0x20 }
+  - { offset: 0x9E06A, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSo8UIWindowC_Tg5', symObjAddr: 0x2690, symBinAddr: 0x100007330, symSize: 0x140 }
+  - { offset: 0x9E1A4, size: 0x8, addend: 0x0, symName: '_$ss22_ContiguousArrayBufferV19_uninitializedCount15minimumCapacityAByxGSi_SitcfCSo8UIWindowC_Tt1g5', symObjAddr: 0x27D0, symBinAddr: 0x100007470, symSize: 0x90 }
+  - { offset: 0x9E227, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV13_copyContents8subRange12initializingSpyxGSnySiG_AFtFSo8UIWindowC_Tg5', symObjAddr: 0x2860, symBinAddr: 0x100007500, symSize: 0x120 }
+  - { offset: 0x9E330, size: 0x8, addend: 0x0, symName: '_$sShyxSh5IndexVyx_GcigSo7UISceneC_Tg5', symObjAddr: 0x2980, symBinAddr: 0x100007620, symSize: 0x200 }
+  - { offset: 0x9E3E7, size: 0x8, addend: 0x0, symName: '_$ss12_ArrayBufferV19_getElementSlowPathyyXlSiFSo8UIWindowC_Tg5', symObjAddr: 0x2B80, symBinAddr: 0x100007820, symSize: 0x1F0 }
+  - { offset: 0x9E484, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV10makeUIView7contextSo0H0C7SwiftUI0H20RepresentableContextVyACG_tFyyScMYccfU_TA', symObjAddr: 0x2EA0, symBinAddr: 0x100007B40, symSize: 0x1B0 }
+  - { offset: 0x9E511, size: 0x8, addend: 0x0, symName: _block_copy_helper, symObjAddr: 0x3050, symBinAddr: 0x100007CF0, symSize: 0x20 }
+  - { offset: 0x9E525, size: 0x8, addend: 0x0, symName: _block_destroy_helper, symObjAddr: 0x3070, symBinAddr: 0x100007D10, symSize: 0x10 }
+  - { offset: 0x9E539, size: 0x8, addend: 0x0, symName: '_$s8Dispatch0A13WorkItemFlagsVACs10SetAlgebraAAWl', symObjAddr: 0x3080, symBinAddr: 0x100007D20, symSize: 0x40 }
+  - { offset: 0x9E54D, size: 0x8, addend: 0x0, symName: '_$sypSgWOh', symObjAddr: 0x3140, symBinAddr: 0x100007DE0, symSize: 0x40 }
+  - { offset: 0x9E561, size: 0x8, addend: 0x0, symName: '_$sypWOb', symObjAddr: 0x3180, symBinAddr: 0x100007E20, symSize: 0x20 }
+  - { offset: 0x9E604, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche25NativeScriptContainerCtrlCMa', symObjAddr: 0x32F0, symBinAddr: 0x100007F90, symSize: 0x20 }
+  - { offset: 0x9E618, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryCMa', symObjAddr: 0x3310, symBinAddr: 0x100007FB0, symSize: 0x20 }
+  - { offset: 0x9E62C, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche22NativeScriptMainWindowV7SwiftUI5SceneAA4BodyAdEP_AGWT', symObjAddr: 0x3330, symBinAddr: 0x100007FD0, symSize: 0x20 }
+  - { offset: 0x9E640, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI19UIViewRepresentableAaD0F0PWb', symObjAddr: 0x3350, symBinAddr: 0x100007FF0, symSize: 0x10 }
+  - { offset: 0x9E654, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI0F0AA4BodyAdEP_AGWT', symObjAddr: 0x3360, symBinAddr: 0x100008000, symSize: 0x10 }
+  - { offset: 0x9E668, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche22NativeScriptMainWindowVMa', symObjAddr: 0x3370, symBinAddr: 0x100008010, symSize: 0x10 }
+  - { offset: 0x9E67C, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewVwCP', symObjAddr: 0x3380, symBinAddr: 0x100008020, symSize: 0x30 }
+  - { offset: 0x9E690, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewVwxx', symObjAddr: 0x33B0, symBinAddr: 0x100008050, symSize: 0x10 }
+  - { offset: 0x9E6A4, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewVwca', symObjAddr: 0x33C0, symBinAddr: 0x100008060, symSize: 0x30 }
+  - { offset: 0x9E6B8, size: 0x8, addend: 0x0, symName: ___swift_memcpy16_8, symObjAddr: 0x33F0, symBinAddr: 0x100008090, symSize: 0x10 }
+  - { offset: 0x9E6CC, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewVwta', symObjAddr: 0x3400, symBinAddr: 0x1000080A0, symSize: 0x30 }
+  - { offset: 0x9E6E0, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewVwet', symObjAddr: 0x3430, symBinAddr: 0x1000080D0, symSize: 0x40 }
+  - { offset: 0x9E6F4, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewVwst', symObjAddr: 0x3470, symBinAddr: 0x100008110, symSize: 0x40 }
+  - { offset: 0x9E708, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewVMa', symObjAddr: 0x34B0, symBinAddr: 0x100008150, symSize: 0x10 }
+  - { offset: 0x9E727, size: 0x8, addend: 0x0, symName: '_$sSo19NSMutableDictionaryCIeyBy_ABIegg_TRTA', symObjAddr: 0x34F0, symBinAddr: 0x100008190, symSize: 0x20 }
+  - { offset: 0x9E750, size: 0x8, addend: 0x0, symName: ___swift_project_boxed_opaque_existential_0, symObjAddr: 0x3510, symBinAddr: 0x1000081B0, symSize: 0x30 }
+  - { offset: 0x9E764, size: 0x8, addend: 0x0, symName: ___swift_destroy_boxed_opaque_existential_0, symObjAddr: 0x3540, symBinAddr: 0x1000081E0, symSize: 0x30 }
+  - { offset: 0x9E783, size: 0x8, addend: 0x0, symName: '_$sSo13UIWindowSceneCSgytIegnr_ACIegg_TRTA', symObjAddr: 0x35D0, symBinAddr: 0x100008270, symSize: 0x30 }
+  - { offset: 0x9E7B7, size: 0x8, addend: 0x0, symName: '_$sSo13UIWindowSceneCSgIegg_ACytIegnr_TRTA', symObjAddr: 0x3600, symBinAddr: 0x1000082A0, symSize: 0x20 }
+  - { offset: 0x9E7E0, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewVAC7SwiftUI19UIViewRepresentableAAWl', symObjAddr: 0x3620, symBinAddr: 0x1000082C0, symSize: 0x30 }
+  - { offset: 0x9E7F4, size: 0x8, addend: 0x0, symName: '_$sSo7UISceneCSo8NSObjectCSH10ObjectiveCWl', symObjAddr: 0x3650, symBinAddr: 0x1000082F0, symSize: 0x50 }
+  - { offset: 0x9E808, size: 0x8, addend: 0x0, symName: '_$sSh8IteratorV8_VariantOySo7UISceneC__GWOe', symObjAddr: 0x36D0, symBinAddr: 0x100008370, symSize: 0x20 }
+  - { offset: 0x9E81C, size: 0x8, addend: 0x0, symName: '_$sSh5IndexV8_VariantOySo7UISceneC__GWOe', symObjAddr: 0x36F0, symBinAddr: 0x100008390, symSize: 0x20 }
+  - { offset: 0x9ED69, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche22NativeScriptMainWindowV4bodyQrvg', symObjAddr: 0x30, symBinAddr: 0x100004CD0, symSize: 0x110 }
+  - { offset: 0x9EDA6, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche22NativeScriptMainWindowV4bodyQrvg7SwiftUI4ViewPAEE8onAppear7performQryycSg_tFQOyAA0cd3AppJ0V_Qo_ycfU_', symObjAddr: 0x180, symBinAddr: 0x100004E20, symSize: 0x40 }
+  - { offset: 0x9EDD1, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche22NativeScriptMainWindowV4bodyQrvg7SwiftUI4ViewPAEE8onAppear7performQryycSg_tFQOyAA0cd3AppJ0V_Qo_ycfU_ySo13UIWindowSceneCSgcfU_', symObjAddr: 0x2B0, symBinAddr: 0x100004F50, symSize: 0x60 }
+  - { offset: 0x9EE10, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche22NativeScriptMainWindowV4bodyQrvg7SwiftUI4ViewPAEE8onAppear7performQryycSg_tFQOyAA0cd3AppJ0V_Qo_ycfU_yycfU0_', symObjAddr: 0x320, symBinAddr: 0x100004FC0, symSize: 0x1A0 }
+  - { offset: 0x9EE55, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche22NativeScriptMainWindowV4bodyQrvg7SwiftUI4ViewPAEE8onAppear7performQryycSg_tFQOyAA0cd3AppJ0V_Qo_ycfU_yycfU0_yyScMYccfU_', symObjAddr: 0x4C0, symBinAddr: 0x100005160, symSize: 0x20 }
+  - { offset: 0x9EE8D, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV5foundACySo13UIWindowSceneCSgc_tcfC', symObjAddr: 0x310, symBinAddr: 0x100004FB0, symSize: 0x10 }
+  - { offset: 0x9EF34, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche22NativeScriptMainWindowVACycfC', symObjAddr: 0x510, symBinAddr: 0x1000051B0, symSize: 0xC0 }
+  - { offset: 0x9EF72, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC10initSharedyyFZ', symObjAddr: 0x5D0, symBinAddr: 0x100005270, symSize: 0x10 }
+  - { offset: 0x9EFA0, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche22NativeScriptMainWindowV7SwiftUI5SceneAadEP4body4BodyQzvgTW', symObjAddr: 0x5F0, symBinAddr: 0x100005290, symSize: 0x110 }
+  - { offset: 0x9F0CD, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche22NativeScriptMainWindowV7SwiftUI5SceneAadEP05_makeI05scene6inputsAD01_I7OutputsVAD11_GraphValueVyxG_AD01_I6InputsVtFZTW', symObjAddr: 0x700, symBinAddr: 0x1000053A0, symSize: 0x10 }
+  - { offset: 0x9F0E1, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV5foundyySo13UIWindowSceneCSgcvg', symObjAddr: 0x7C0, symBinAddr: 0x100005460, symSize: 0x20 }
+  - { offset: 0x9F0F5, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV5foundyySo13UIWindowSceneCSgcvs', symObjAddr: 0x7E0, symBinAddr: 0x100005480, symSize: 0x30 }
+  - { offset: 0x9F109, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV5foundyySo13UIWindowSceneCSgcvM', symObjAddr: 0x810, symBinAddr: 0x1000054B0, symSize: 0x10 }
+  - { offset: 0x9F11D, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV5foundyySo13UIWindowSceneCSgcvM.resume.0', symObjAddr: 0x820, symBinAddr: 0x1000054C0, symSize: 0x10 }
+  - { offset: 0x9F1EB, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV10makeUIView7contextSo0H0C7SwiftUI0H20RepresentableContextVyACG_tF', symObjAddr: 0x830, symBinAddr: 0x1000054D0, symSize: 0x220 }
+  - { offset: 0x9F2C8, size: 0x8, addend: 0x0, symName: '_$sSlsE5first7ElementQzSgvgShySo7UISceneCG_Tg5', symObjAddr: 0xA50, symBinAddr: 0x1000056F0, symSize: 0x100 }
+  - { offset: 0x9F3A1, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV12updateUIView_7contextySo0H0C_7SwiftUI0H20RepresentableContextVyACGtF', symObjAddr: 0xB60, symBinAddr: 0x100005800, symSize: 0x10 }
+  - { offset: 0x9F3DA, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI19UIViewRepresentableAadEP04makeI07context0I4TypeQzAD0iJ7ContextVyxG_tFTW', symObjAddr: 0xB70, symBinAddr: 0x100005810, symSize: 0x20 }
+  - { offset: 0x9F3EE, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI19UIViewRepresentableAadEP06updateI0_7contexty0I4TypeQz_AD0iJ7ContextVyxGtFTW', symObjAddr: 0xB90, symBinAddr: 0x100005830, symSize: 0x10 }
+  - { offset: 0x9F40D, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI19UIViewRepresentableAadEP09dismantleI0_11coordinatory0I4TypeQz_11CoordinatorQztFZTW', symObjAddr: 0xBA0, symBinAddr: 0x100005840, symSize: 0x10 }
+  - { offset: 0x9F421, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI19UIViewRepresentableAadEP15makeCoordinator0L0QzyFTW', symObjAddr: 0xBB0, symBinAddr: 0x100005850, symSize: 0x10 }
+  - { offset: 0x9F435, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI19UIViewRepresentableAadEP011_identifiedF4Tree2inAD011_IdentifiedfL0O0I4TypeQz_tFTW', symObjAddr: 0xBC0, symBinAddr: 0x100005860, symSize: 0x10 }
+  - { offset: 0x9F449, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI19UIViewRepresentableAadEP12sizeThatFits_02uiF07contextSo6CGSizeVSgAD08ProposedF4SizeV_0I4TypeQzAD0iJ7ContextVyxGtFTW', symObjAddr: 0xBD0, symBinAddr: 0x100005870, symSize: 0x10 }
+  - { offset: 0x9F481, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI19UIViewRepresentableAadEP21_overrideSizeThatFits_2in02uiF0ySo6CGSizeVz_AD09_ProposedL0V0I4TypeQztFTW', symObjAddr: 0xBE0, symBinAddr: 0x100005880, symSize: 0x10 }
+  - { offset: 0x9F495, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI19UIViewRepresentableAadEP21_overrideLayoutTraits_3foryAD01_lM0Vz_0I4TypeQztFTW', symObjAddr: 0xBF0, symBinAddr: 0x100005890, symSize: 0x10 }
+  - { offset: 0x9F4A9, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI19UIViewRepresentableAadEP014_modifyBridgedF6InputsyyAD01_fM0VzFZTW', symObjAddr: 0xC00, symBinAddr: 0x1000058A0, symSize: 0x10 }
+  - { offset: 0x9F4BD, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI19UIViewRepresentableAadEP14_layoutOptionsyAD09_Platformfj6LayoutL0V0I4TypeQzFZTW', symObjAddr: 0xC10, symBinAddr: 0x1000058B0, symSize: 0x10 }
+  - { offset: 0x9F4D1, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI0F0AadEP05_makeF04view6inputsAD01_F7OutputsVAD11_GraphValueVyxG_AD01_F6InputsVtFZTW', symObjAddr: 0xC20, symBinAddr: 0x1000058C0, symSize: 0x40 }
+  - { offset: 0x9F4E5, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI0F0AadEP05_makeF4List4view6inputsAD01_fJ7OutputsVAD11_GraphValueVyxG_AD01_fJ6InputsVtFZTW', symObjAddr: 0xC60, symBinAddr: 0x100005900, symSize: 0x40 }
+  - { offset: 0x9F4F9, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI0F0AadEP14_viewListCount6inputsSiSgAD01_fjK6InputsV_tFZTW', symObjAddr: 0xCA0, symBinAddr: 0x100005940, symSize: 0x10 }
+  - { offset: 0x9F50D, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19NativeScriptAppViewV7SwiftUI0F0AadEP4body4BodyQzvgTW', symObjAddr: 0xCB0, symBinAddr: 0x100005950, symSize: 0x20 }
+  - { offset: 0x9F521, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC6sharedACSgvgZ', symObjAddr: 0xCD0, symBinAddr: 0x100005970, symSize: 0x40 }
+  - { offset: 0x9F561, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC6sharedACSgvgZTo', symObjAddr: 0xD10, symBinAddr: 0x1000059B0, symSize: 0x30 }
+  - { offset: 0x9F58B, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC6sharedACSgvsZ', symObjAddr: 0xD40, symBinAddr: 0x1000059E0, symSize: 0x40 }
+  - { offset: 0x9F5D6, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC6sharedACSgvsZTo', symObjAddr: 0xD80, symBinAddr: 0x100005A20, symSize: 0x50 }
+  - { offset: 0x9F609, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC6sharedACSgvMZ', symObjAddr: 0xDD0, symBinAddr: 0x100005A70, symSize: 0x30 }
+  - { offset: 0x9F62A, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC3appAA0cD13ContainerCtrlCSgvgZ', symObjAddr: 0xE60, symBinAddr: 0x100005B00, symSize: 0x40 }
+  - { offset: 0x9F659, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC3appAA0cD13ContainerCtrlCSgvgZTo', symObjAddr: 0xEA0, symBinAddr: 0x100005B40, symSize: 0x30 }
+  - { offset: 0x9F683, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC3appAA0cD13ContainerCtrlCSgvsZ', symObjAddr: 0xED0, symBinAddr: 0x100005B70, symSize: 0x40 }
+  - { offset: 0x9F6CE, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC3appAA0cD13ContainerCtrlCSgvsZTo', symObjAddr: 0xF10, symBinAddr: 0x100005BB0, symSize: 0x50 }
+  - { offset: 0x9F701, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC3appAA0cD13ContainerCtrlCSgvMZ', symObjAddr: 0xF60, symBinAddr: 0x100005C00, symSize: 0x30 }
+  - { offset: 0x9F7CD, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC5viewsSo19NSMutableDictionaryCSgvgTo', symObjAddr: 0x1050, symBinAddr: 0x100005CF0, symSize: 0x40 }
+  - { offset: 0x9F800, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC5viewsSo19NSMutableDictionaryCSgvg', symObjAddr: 0x1090, symBinAddr: 0x100005D30, symSize: 0x40 }
+  - { offset: 0x9F843, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC5viewsSo19NSMutableDictionaryCSgvsTo', symObjAddr: 0x10D0, symBinAddr: 0x100005D70, symSize: 0x60 }
+  - { offset: 0x9F87E, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC5viewsSo19NSMutableDictionaryCSgvs', symObjAddr: 0x1130, symBinAddr: 0x100005DD0, symSize: 0x50 }
+  - { offset: 0x9F8A5, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC5viewsSo19NSMutableDictionaryCSgvM', symObjAddr: 0x1180, symBinAddr: 0x100005E20, symSize: 0x40 }
+  - { offset: 0x9F8FB, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC11viewCreatorySScSgvsTo', symObjAddr: 0x1260, symBinAddr: 0x100005F00, symSize: 0xC0 }
+  - { offset: 0x9F938, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC11viewCreatorySScSgvM', symObjAddr: 0x1340, symBinAddr: 0x100005FE0, symSize: 0x40 }
+  - { offset: 0x9F95D, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC11viewCreatorySScSgvM.resume.0', symObjAddr: 0x1380, symBinAddr: 0x100006020, symSize: 0x10 }
+  - { offset: 0x9F99E, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC13viewDestroyerySScSgvsTo', symObjAddr: 0x13E0, symBinAddr: 0x100006080, symSize: 0xC0 }
+  - { offset: 0x9F9DB, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC13viewDestroyerySScSgvM', symObjAddr: 0x14C0, symBinAddr: 0x100006160, symSize: 0x40 }
+  - { offset: 0x9FA00, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC03getE4ByIdySo6UIViewCSSF', symObjAddr: 0x1500, symBinAddr: 0x1000061A0, symSize: 0x240 }
+  - { offset: 0x9FA9F, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC03getE4ByIdySo6UIViewCSSFTo', symObjAddr: 0x1740, symBinAddr: 0x1000063E0, symSize: 0x60 }
+  - { offset: 0x9FAB3, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC12getKeyWindowSo8UIWindowCSgyFZ', symObjAddr: 0x17A0, symBinAddr: 0x100006440, symSize: 0x10 }
+  - { offset: 0x9FAF5, size: 0x8, addend: 0x0, symName: '_$sSTsE10compactMapySayqd__Gqd__Sg7ElementQzKXEKlFShySo7UISceneCG_So8UIWindowCTg5057$s10AfriMarche23NativeScriptViewFactoryC12getKeyWindowSo8e11CSgyFZAGSo7D6CXEfU_Tf1cn_n', symObjAddr: 0x17B0, symBinAddr: 0x100006450, symSize: 0x3E0 }
+  - { offset: 0x9FCBC, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC12getKeyWindowSo8UIWindowCSgyFZTo', symObjAddr: 0x1B90, symBinAddr: 0x100006830, symSize: 0x20 }
+  - { offset: 0x9FCE6, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryCACycfC', symObjAddr: 0x1BB0, symBinAddr: 0x100006850, symSize: 0x20 }
+  - { offset: 0x9FCFA, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC10initSharedyyFZTo', symObjAddr: 0x1BD0, symBinAddr: 0x100006870, symSize: 0x10 }
+  - { offset: 0x9FD24, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC07presentcD3AppyypSgSo16UIViewControllerCSgF', symObjAddr: 0x1BE0, symBinAddr: 0x100006880, symSize: 0x230 }
+  - { offset: 0x9FDA0, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC07presentcD3AppyypSgSo16UIViewControllerCSgFTo', symObjAddr: 0x1E10, symBinAddr: 0x100006AB0, symSize: 0xD0 }
+  - { offset: 0x9FDB4, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryCACycfc', symObjAddr: 0x1EE0, symBinAddr: 0x100006B80, symSize: 0x60 }
+  - { offset: 0x9FDE7, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryCACycfcTo', symObjAddr: 0x1F40, symBinAddr: 0x100006BE0, symSize: 0x60 }
+  - { offset: 0x9FE53, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche25NativeScriptContainerCtrlC10updateDataySo19NSMutableDictionaryCcSgvsTo', symObjAddr: 0x21B0, symBinAddr: 0x100006E50, symSize: 0xC0 }
+  - { offset: 0x9FE90, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche25NativeScriptContainerCtrlC10updateDataySo19NSMutableDictionaryCcSgvM', symObjAddr: 0x22F0, symBinAddr: 0x100006F90, symSize: 0x40 }
+  - { offset: 0x9FEC0, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche25NativeScriptContainerCtrlC7nibName6bundleACSSSg_So8NSBundleCSgtcfC', symObjAddr: 0x2330, symBinAddr: 0x100006FD0, symSize: 0x70 }
+  - { offset: 0x9FED4, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche25NativeScriptContainerCtrlC7nibName6bundleACSSSg_So8NSBundleCSgtcfc', symObjAddr: 0x23A0, symBinAddr: 0x100007040, symSize: 0x90 }
+  - { offset: 0x9FF3B, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche25NativeScriptContainerCtrlC7nibName6bundleACSSSg_So8NSBundleCSgtcfcTo', symObjAddr: 0x2430, symBinAddr: 0x1000070D0, symSize: 0xC0 }
+  - { offset: 0x9FF70, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche25NativeScriptContainerCtrlC5coderACSgSo7NSCoderC_tcfC', symObjAddr: 0x24F0, symBinAddr: 0x100007190, symSize: 0x40 }
+  - { offset: 0x9FF84, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche25NativeScriptContainerCtrlC5coderACSgSo7NSCoderC_tcfc', symObjAddr: 0x2530, symBinAddr: 0x1000071D0, symSize: 0x70 }
+  - { offset: 0x9FFD1, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche25NativeScriptContainerCtrlC5coderACSgSo7NSCoderC_tcfcTo', symObjAddr: 0x25A0, symBinAddr: 0x100007240, symSize: 0x80 }
+  - { offset: 0xA005D, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC10initSharedyyFZTf4d_n', symObjAddr: 0x2D70, symBinAddr: 0x100007A10, symSize: 0x110 }
+  - { offset: 0xA010B, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche23NativeScriptViewFactoryC12getKeyWindowSo8UIWindowCSgyFZTf4d_n', symObjAddr: 0x31A0, symBinAddr: 0x100007E40, symSize: 0x150 }
+  - { offset: 0xA04C7, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ImageResourceV22launchScreenAspectFillACvpZ', symObjAddr: 0x4E50, symBinAddr: 0x100B7BE08, symSize: 0x0 }
+  - { offset: 0xA0518, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ImageResourceV18launchScreenCenterACvpZ', symObjAddr: 0x4E68, symBinAddr: 0x100B7BE20, symSize: 0x0 }
+  - { offset: 0xA0551, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche14resourceBundle33_C9FFB3091583B10A594DFB8C325EA178LL_WZ', symObjAddr: 0x20, symBinAddr: 0x100008540, symSize: 0x50 }
+  - { offset: 0xA0592, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ImageResourceV22launchScreenAspectFill_WZ', symObjAddr: 0x70, symBinAddr: 0x100008590, symSize: 0x70 }
+  - { offset: 0xA05CF, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ImageResourceV22launchScreenAspectFillACvau', symObjAddr: 0xE0, symBinAddr: 0x100008600, symSize: 0x40 }
+  - { offset: 0xA05F4, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ImageResourceV18launchScreenCenter_WZ', symObjAddr: 0x190, symBinAddr: 0x1000086B0, symSize: 0x70 }
+  - { offset: 0xA0631, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ImageResourceV18launchScreenCenterACvau', symObjAddr: 0x200, symBinAddr: 0x100008720, symSize: 0x40 }
+  - { offset: 0xA06A1, size: 0x8, addend: 0x0, symName: '_$sSo8NSObjectCMa', symObjAddr: 0x2D0, symBinAddr: 0x1000087F0, symSize: 0x40 }
+  - { offset: 0xA06CB, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ColorResourceVSHAASQWb', symObjAddr: 0x690, symBinAddr: 0x100008BB0, symSize: 0x10 }
+  - { offset: 0xA06DF, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ColorResourceVACSQAAWl', symObjAddr: 0x6A0, symBinAddr: 0x100008BC0, symSize: 0x30 }
+  - { offset: 0xA06F3, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ImageResourceVSHAASQWb', symObjAddr: 0x6D0, symBinAddr: 0x100008BF0, symSize: 0x10 }
+  - { offset: 0xA0707, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ImageResourceVACSQAAWl', symObjAddr: 0x6E0, symBinAddr: 0x100008C00, symSize: 0x30 }
+  - { offset: 0xA071B, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19ResourceBundleClass33_C9FFB3091583B10A594DFB8C325EA178LLCMa', symObjAddr: 0x710, symBinAddr: 0x100008C30, symSize: 0x20 }
+  - { offset: 0xA072F, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ColorResourceVwxx', symObjAddr: 0x740, symBinAddr: 0x100008C60, symSize: 0x30 }
+  - { offset: 0xA0743, size: 0x8, addend: 0x0, symName: ___swift_memcpy24_8, symObjAddr: 0x780, symBinAddr: 0x100008CA0, symSize: 0x20 }
+  - { offset: 0xA0757, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ColorResourceVMa', symObjAddr: 0x7D0, symBinAddr: 0x100008CF0, symSize: 0x10 }
+  - { offset: 0xA076B, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ImageResourceVMa', symObjAddr: 0x940, symBinAddr: 0x100008E60, symSize: 0x10 }
+  - { offset: 0xA0791, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche19ResourceBundleClass33_C9FFB3091583B10A594DFB8C325EA178LLCfD', symObjAddr: 0x0, symBinAddr: 0x100008520, symSize: 0x20 }
+  - { offset: 0xA08E3, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ImageResourceV22launchScreenAspectFillACvgZ', symObjAddr: 0x120, symBinAddr: 0x100008640, symSize: 0x70 }
+  - { offset: 0xA0904, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ImageResourceV18launchScreenCenterACvgZ', symObjAddr: 0x240, symBinAddr: 0x100008760, symSize: 0x70 }
+  - { offset: 0xA0931, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ColorResourceV4name6bundleACSS_So8NSBundleCtcfC', symObjAddr: 0x2B0, symBinAddr: 0x1000087D0, symSize: 0x10 }
+  - { offset: 0xA0984, size: 0x8, addend: 0x0, symName: '_$s10AfriMarche13ColorResourceV4hash4intoys6HasherVz_tF', symObjAddr: 0x310, symBinAddr: 0x100008830, symSize: 0x20 }
+  - { offset: 0xA0A70, size: 0x8, addend: 0x0, symName: '_$s7SwiftUI5ColorV10AfriMarcheEyAcD0C8ResourceVcfC', symObjAddr: 0x670, symBinAddr: 0x100008B90, symSize: 0x10 }
+  - { offset: 0xA0AAC, size: 0x8, addend: 0x0, symName: '_$s7SwiftUI5ImageV10AfriMarcheEyAcD0C8ResourceVcfC', symObjAddr: 0x680, symBinAddr: 0x100008BA0, symSize: 0x10 }
+...
