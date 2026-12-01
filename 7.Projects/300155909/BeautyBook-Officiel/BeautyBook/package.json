@@ -1,0 +1,5 @@
+{
+  "name": "beautybook-workspace", "private": true, "version": "1.0.0",
+  "scripts": { "start": "python3 backend/server.py", "test": "python3 -m unittest discover -s tests -v", "test:browser": "node tests/browser.cjs", "check:mobile": "npm --prefix mobile run typecheck" },
+  "devDependencies": { "playwright": "1.65.2" }
+}
