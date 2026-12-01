@@ -1,0 +1,10 @@
+{
+	"name": "AfriMarcheApp",
+	"id": "org.nativescript.AfriMarcheApp",
+	"main": "bundle",
+	"ios": {
+		"runtime": {
+			"version": "9.1.1"
+		}
+	}
+}
