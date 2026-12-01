@@ -25,7 +25,10 @@ The project includes a **native iOS/Android client built with NativeScript**, a 
 > **Project status:** development prototype with a working backend. Businesses, ratings, addresses, and distances are sample content. Demo reservations do not book real salons. Payments and email notifications are not enabled.
 
 ## Preview
+![mon beauty1](images/beauty1.png)
 
+
+![mon beauty2](images/beauty2.png)
 
 
 <details>
