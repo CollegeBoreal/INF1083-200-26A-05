@@ -1,4 +1,4 @@
-#300155909
+
 <div align="center">
 
 # BeautyBook
@@ -14,8 +14,7 @@ Discover beauty spaces. Find your treatment. Make time for yourself.
 </div>
 
 ---
-Capture%20d’écran%2C%20le%202026-12-01%20à%2016.27.39.png
-![beauty](Capture%20d’écran%2C%20le%202026-12-01%20à%2016.27.39.png)
+
 ## Overview
 
 BeautyBook is a beauty-appointment booking starter built around a simple experience: discover a salon, choose a treatment, and reserve a time.
@@ -26,14 +25,11 @@ The project includes a **native iOS/Android client built with NativeScript**, a 
 
 ## Preview
 
-
-
+![monbeauty](images/beauty1.png)
 <details>
 <summary>View the responsive phone-sized browser demo</summary>
 
-
-
-</details>
+![monbeauty](images/beauty2.png)
 
 *These screenshots show the browser client, not a running native iOS/Android build.*
 
