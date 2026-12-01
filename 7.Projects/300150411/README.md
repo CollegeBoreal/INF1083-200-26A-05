@@ -12,7 +12,7 @@ L'objectif de ce projet est de développer une application mobile avec NativeScr
 J'ai choisi de créer EasyTasks, une application simple qui permet d'organiser les tâches quotidiennes et de consulter des exemples de tâches provenant d'une API publique.
 
  ## l'application  
-<image src=images/098765.png width=50% height=50% > </image>
+<image src=images/098765.png width=70% height=70% > </image>
 
 
 ### 1. Accueil (Home)
