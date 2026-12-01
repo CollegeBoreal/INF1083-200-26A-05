@@ -1,0 +1,67 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" loaded="onLoaded" actionBarHidden="true" backgroundSpanUnderStatusBar="false">
+  <GridLayout rows="auto,*,auto" class="shell">
+    <GridLayout row="0" columns="auto,*,auto" class="topbar">
+      <Button col="0" text="‹" class="back" visibility="{{ backVisible ? 'visible' : 'collapsed' }}" tap="onBack" />
+      <Label col="1" text="BeautyBook." class="brand" />
+      <Label col="2" text="Toronto, ON" class="location" />
+    </GridLayout>
+    <GridLayout row="1" rows="auto,auto,*">
+      <ActivityIndicator row="0" busy="{{ busy }}" visibility="{{ busy ? 'visible' : 'collapsed' }}" color="#76608E" height="32" />
+      <StackLayout row="1" class="error-box" visibility="{{ error ? 'visible' : 'collapsed' }}">
+        <Label text="{{ error }}" textWrap="true" /><Button text="Retry connection" tap="onRetry" class="link" />
+      </StackLayout>
+      <ScrollView row="2">
+        <StackLayout class="content">
+          <StackLayout visibility="{{ discoverVisible ? 'visible' : 'collapsed' }}">
+            <Label text="A LITTLE TIME FOR YOU" class="eyebrow" />
+            <Label text="Good things start with you." class="heading" textWrap="true" />
+            <Label text="Discover your next favourite place to look and feel your best." class="subtitle" textWrap="true" />
+            <TextField text="{{ search }}" hint="Search salons, services, neighbourhoods" class="search" returnKeyType="search" returnPress="onSearch" textChange="onSearch" />
+            <GridLayout rows="auto" columns="3*,2*" class="hero">
+              <StackLayout col="0" class="hero-copy"><Label text="MAKE ROOM FOR YOURSELF" class="eyebrow" /><Label text="A fresh look.&#10;A whole new feeling." class="hero-heading" textWrap="true" /><Label text="Your next feel-good appointment, sorted." class="subtitle" textWrap="true" /></StackLayout>
+              <Image col="1" src="~/images/hero.jpg" stretch="aspectFill" height="210" />
+            </GridLayout>
+            <ScrollView orientation="horizontal" marginTop="20" marginBottom="20"><StackLayout orientation="horizontal"><Button text="All" class="chip" tap="onCategory" /><Button text="Hair" class="chip" tap="onCategory" /><Button text="Nails" class="chip" tap="onCategory" /><Button text="Skincare" class="chip" tap="onCategory" /><Button text="Massage" class="chip" tap="onCategory" /></StackLayout></ScrollView>
+            <Label text="GOOD SPOTS, GREAT ENERGY" class="eyebrow" /><Label text="{{ categoryLabel }}" class="section-title" />
+            <Label text="No matching places. Try another search or treatment." visibility="{{ salonsEmpty ? 'visible' : 'collapsed' }}" class="subtitle" textWrap="true" />
+            <Repeater items="{{ salons }}"><Repeater.itemTemplate><StackLayout class="salon-card" tap="onSalon"><Image src="{{ imagePath }}" height="180" stretch="aspectFill" /><StackLayout class="card-info"><Label text="{{ category }}" class="eyebrow" /><Label text="{{ name }}" class="card-title" /><Label text="{{ area + ', Toronto · ★ ' + rating }}" class="subtitle" /><Label text="{{ fromLabel + '    ·    View salon ↗' }}" class="card-price" /></StackLayout></StackLayout></Repeater.itemTemplate></Repeater>
+          </StackLayout>
+          <StackLayout visibility="{{ savedVisible ? 'visible' : 'collapsed' }}">
+            <Label text="KEEP THE GOOD ONES CLOSE" class="eyebrow" /><Label text="Your little black book." class="heading" textWrap="true" /><Label text="The places you love, ready when you are." class="subtitle" textWrap="true" />
+            <Label text="Your favourites start here. Open a salon and tap Save to keep it close." visibility="{{ savedEmpty ? 'visible' : 'collapsed' }}" class="empty" textWrap="true" />
+            <Repeater items="{{ savedSalons }}"><Repeater.itemTemplate><StackLayout class="salon-card" tap="onSalon"><Image src="{{ imagePath }}" height="180" stretch="aspectFill" /><StackLayout class="card-info"><Label text="{{ name }}" class="card-title" /><Label text="{{ area + ' · ★ ' + rating }}" class="subtitle" /></StackLayout></StackLayout></Repeater.itemTemplate></Repeater>
+          </StackLayout>
+          <StackLayout visibility="{{ bookingsVisible ? 'visible' : 'collapsed' }}">
+            <Label text="YOUR MOMENTS OF ME-TIME" class="eyebrow" /><Label text="Good things ahead." class="heading" /><Label text="Your upcoming and past beauty appointments." class="subtitle" textWrap="true" />
+            <StackLayout visibility="{{ bookingsEmpty ? 'visible' : 'collapsed' }}" class="empty"><Label text="Make a little time for yourself." textWrap="true" /><Button text="Discover places ↗" tap="onDiscover" class="primary" /></StackLayout>
+            <Repeater items="{{ bookingItems }}"><Repeater.itemTemplate><StackLayout class="appointment"><Label text="{{ status }}" class="eyebrow" /><Label text="{{ salonName }}" class="card-title" /><Label text="{{ serviceName }}" class="subtitle" /><Label text="{{ dateLabel }}" textWrap="true" class="body" /><Label text="{{ priceLabel }}" class="card-price" /><Button text="Cancel appointment" class="cancel" visibility="{{ canCancel ? 'visible' : 'collapsed' }}" tap="onCancel" /></StackLayout></Repeater.itemTemplate></Repeater>
+          </StackLayout>
+          <StackLayout visibility="{{ salonVisible ? 'visible' : 'collapsed' }}">
+            <Image src="{{ selectedSalon.imagePath }}" stretch="aspectFill" height="220" class="rounded" /><Label text="{{ selectedSalon.name }}" class="heading" textWrap="true" /><Label text="{{ selectedSalon.address }}" class="subtitle" textWrap="true" /><Label text="{{ selectedSalon.description }}" class="body" textWrap="true" /><Button text="{{ saveLabel }}" class="secondary" tap="onSave" />
+            <Label text="01 / CHOOSE YOUR TREATMENT" class="eyebrow" marginTop="24" />
+            <Repeater items="{{ services }}"><Repeater.itemTemplate><StackLayout class="service" tap="onService"><Label text="{{ name }}" class="card-title" /><Label text="{{ duration + ' minutes · ' + priceLabel + '   ↗' }}" class="card-price" /></StackLayout></Repeater.itemTemplate></Repeater>
+            <Label text="Demo listings and illustrative reviews. Prices in CAD; tax, if applicable, is settled at the salon." class="notice" textWrap="true" />
+          </StackLayout>
+          <StackLayout visibility="{{ timesVisible ? 'visible' : 'collapsed' }}">
+            <Label text="02 / FIND YOUR PERFECT TIME" class="eyebrow" /><Label text="A little time for you." class="heading" textWrap="true" /><Label text="{{ serviceSummary }}" class="subtitle" textWrap="true" />
+            <DatePicker date="{{ bookingDate }}" minDate="{{ minDate }}" maxDate="{{ maxDate }}" dateChange="onDateChange" />
+            <Label text="All appointments are in Toronto time." class="notice" /><Label text="{{ selectedTime }}" class="card-price" />
+            <Label text="This day is fully booked. Try another date." visibility="{{ slotsEmpty ? 'visible' : 'collapsed' }}" class="subtitle" textWrap="true" />
+            <Repeater items="{{ slots }}"><Repeater.itemsLayout><WrapLayout orientation="horizontal" /></Repeater.itemsLayout><Repeater.itemTemplate><Button text="{{ label }}" tap="onSlot" class="slot" width="96" /></Repeater.itemTemplate></Repeater>
+            <Button text="Continue ↗" isEnabled="{{ canContinue }}" class="primary" tap="onContinue" />
+          </StackLayout>
+          <StackLayout visibility="{{ detailsVisible ? 'visible' : 'collapsed' }}">
+            <Label text="03 / THE FINISHING TOUCHES" class="eyebrow" /><Label text="Make it your moment." class="heading" textWrap="true" /><Label text="{{ selectedSalon.name }}" class="card-title" /><Label text="{{ serviceSummary }}" class="subtitle" textWrap="true" /><Label text="{{ appointmentSummary }}" class="summary" textWrap="true" />
+            <Label text="Full name" class="field-label" /><TextField text="{{ customerName }}" hint="Your name" autocapitalizationType="words" class="field" maxLength="100" />
+            <Label text="Email address" class="field-label" /><TextField text="{{ customerEmail }}" hint="you@example.com" keyboardType="email" autocorrect="false" autocapitalizationType="none" class="field" maxLength="254" />
+            <Label text="Pay at the salon. This is a demo reservation, not a real salon appointment. No payment is collected and no email is sent." class="notice" textWrap="true" /><Button text="Confirm my appointment ↗" tap="onConfirm" class="primary" isEnabled="{{ !busy }}" />
+          </StackLayout>
+          <StackLayout visibility="{{ successVisible ? 'visible' : 'collapsed' }}" class="success">
+            <Label text="✓" class="success-icon" /><Label text="IT’S OFFICIALLY YOU-TIME" class="eyebrow" /><Label text="You're all booked." class="heading" textWrap="true" /><Label text="Your demo appointment is saved." class="subtitle" /><Label text="{{ selectedSalon.name }}" class="card-title" /><Label text="{{ serviceSummary }}" class="body" textWrap="true" /><Label text="{{ appointmentSummary }}" class="summary" textWrap="true" /><Button text="My appointments ↗" class="primary" tap="onBookings" />
+          </StackLayout>
+        </StackLayout>
+      </ScrollView>
+    </GridLayout>
+    <GridLayout row="2" columns="*,*,*" class="bottom-nav" visibility="{{ navVisible ? 'visible' : 'collapsed' }}"><Button col="0" text="✧ Discover" tap="onDiscover" /><Button col="1" text="▣ Bookings" tap="onBookings" /><Button col="2" text="♡ Saved" tap="onSaved" /></GridLayout>
+  </GridLayout>
+</Page>
