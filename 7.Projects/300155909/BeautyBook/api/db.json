@@ -1,0 +1,37 @@
+{
+  "services": [
+    {
+      "id": 1,
+      "name": "Soin visage éclat",
+      "category": "Visage",
+      "description": "Nettoyage et soin hydratant.",
+      "price": 85,
+      "duration": 60
+    },
+    {
+      "id": 2,
+      "name": "Épilation laser",
+      "category": "Laser",
+      "description": "Consultation et séance selon la zone choisie; évaluation préalable requise.",
+      "price": 75,
+      "duration": 30
+    },
+    {
+      "id": 3,
+      "name": "Manucure élégante",
+      "category": "Ongles",
+      "description": "Mise en beauté des mains et finition soignée.",
+      "price": 45,
+      "duration": 45
+    },
+    {
+      "id": 4,
+      "name": "Extensions de cils",
+      "category": "Cils",
+      "description": "Regard sublimé avec une pose personnalisée.",
+      "price": 110,
+      "duration": 90
+    }
+  ],
+  "bookings": []
+}

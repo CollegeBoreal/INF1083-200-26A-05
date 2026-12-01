@@ -1,0 +1,17 @@
+{
+  "name": "beautybook-lelegance-beauty",
+  "version": "1.0.0",
+  "main": "src/app.ts",
+  "scripts": {
+    "clean": "ns clean",
+    "android": "ns run android",
+    "ios": "ns run ios"
+  },
+  "dependencies": {
+    "@nativescript/core": "^9.0.0"
+  },
+  "devDependencies": {
+    "@nativescript/types": "^9.0.0",
+    "typescript": "~5.7.2"
+  }
+}
