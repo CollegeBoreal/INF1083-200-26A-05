@@ -1,6 +1,3 @@
-I sent the README file but you may want to read the actual text. Here's the full content:
-
-
 # MétéoBoréal 🌤️
 
 Application mobile de météo développée avec **NativeScript + Angular** pour le cours **INF1083 — Développement d'applications mobiles** (Collège Boréal).
@@ -13,7 +10,7 @@ MétéoBoréal affiche la météo actuelle et les prévisions pour n'importe que
 
 | Aujourd'hui | Prévisions | Villes |
 |:---:|:---:|:---:|
-| ![Aujourd'hui](screenshots/aujourdhui.png) | ![Prévisions](screenshots/previsions.png) | ![Villes](screenshots/villes.png) |
+| ![Aujourd'hui](images/aujourdhui.png) | ![Prévisions](images/previsions.png) | ![Villes](images/villes.png) |
 | Météo actuelle de Toronto | Prévisions sur 7 jours | Recherche + favoris |
 
 ## Fonctionnalités
@@ -22,8 +19,8 @@ MétéoBoréal affiche la météo actuelle et les prévisions pour n'importe que
   - **Aujourd'hui** — météo actuelle de Toronto (température, vent, humidité, description) + les prochains jours.
   - **Prévisions** — prévisions sur 7 jours avec emoji, date et températures min/max.
   - **Villes** — recherche de villes et gestion des favoris (sauvegardés sur l'appareil).
-- **Accès à une API** : données météo en temps réel via l'API gratuite Open-Meteo (prévisions + géocodage), sans clé.
-- **Persistance locale** : les villes favorites sont enregistrées avec `ApplicationSettings`.
+- **Accès à une API** : données météo en temps réel via l'API gratuite [Open-Meteo](https://open-meteo.com/) (prévisions + géocodage), sans clé.
+- **Persistance locale** : les villes favorites sont enregistrées avec `ApplicationSettings` (base de données clé/valeur du téléphone).
 - **Plugins** : `@nativescript/core` (Http, ApplicationSettings), `@nativescript/angular`, `NativeScriptFormsModule`.
 
 ## Technologies
@@ -38,12 +35,14 @@ MétéoBoréal affiche la météo actuelle et les prévisions pour n'importe que
 
 ## Structure du projet
 
-    src/app/
-      home/      → onglet « Aujourd'hui »
-      browse/    → onglet « Prévisions »
-      search/    → onglet « Villes »
-      shared/
-        meteo.service.ts   → appels à l'API Open-Meteo + logique météo
+```
+src/app/
+  home/      → onglet « Aujourd'hui »
+  browse/    → onglet « Prévisions »
+  search/    → onglet « Villes »
+  shared/
+    meteo.service.ts   → appels à l'API Open-Meteo + logique météo
+```
 
 Le service `meteo.service.ts` contient :
 - `meteo(lat, lon)` — météo actuelle + prévisions 7 jours.
@@ -52,8 +51,10 @@ Le service `meteo.service.ts` contient :
 
 ## Lancer le projet
 
-    npm install
-    ns run android
+```bash
+npm install
+ns run android
+```
 
 ## API utilisée
 
