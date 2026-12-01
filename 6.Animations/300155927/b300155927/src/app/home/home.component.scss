@@ -1,9 +1,22 @@
-@keyframes bgAnimation {
-    from { background-color: red; }
-    to { background-color: green; }
+
+.page__content {
+    background-color: #ffffff;
 }
+
+.page__content-icon {
+    font-size: 80;
+    color: #3B82F6;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+}
+
 .background {
-    animation-name: bgAnimation;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
+    width: 120;
+    height: 60;
+    background-color: #3B82F6;
+    color: white;
+    border-radius: 10;
+    font-size: 20;
+    horizontal-alignment: center;
+    vertical-alignment: bottom;
 }

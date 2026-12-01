@@ -1,0 +1,25 @@
+<ActionBar title="🌿 Club Boréal"></ActionBar>
+
+<ScrollView>
+  <StackLayout class="formulaire" [formGroup]="signUpForm">
+    <Label class="titre" text="Inscription"></Label>
+
+    <Label text="Courriel"></Label>
+    <TextField
+      formControlName="email"
+      hint="exemple@example.com"
+      keyboardType="email"
+      autocapitalizationType="none"
+    ></TextField>
+
+    <Label text="Nom d’utilisateur"></Label>
+    <TextField
+      formControlName="username"
+      hint="Ex. joueur-boreal"
+      autocapitalizationType="none"
+    ></TextField>
+
+    <Button text="S’inscrire" (tap)="onButtonTap()"></Button>
+    <Label [text]="message()" textWrap="true"></Label>
+  </StackLayout>
+</ScrollView>
