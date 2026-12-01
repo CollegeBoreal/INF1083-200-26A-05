@@ -1,9 +1,9 @@
-#  AfriMarché
+# 🌍 AfriMarché
 
 > Projet mobile — INF1083 · Collège Boréal
->  `300157184`
+> 🆔 `300157184`
 
-##  Résumé
+## 📝 Résumé
 
 **AfriMarché** est une application mobile (Android / iOS) de commerce en ligne qui vend uniquement des **produits 100 % africains** :
 épicerie (café d'Éthiopie, bissap du Sénégal, rooibos d'Afrique du Sud…), beauté (karité du Burkina Faso, huile d'argan du Maroc…),
@@ -11,10 +11,10 @@ artisanat (paniers Bolga, masques du Mali) et mode (tissu wax, kente, bijoux maa
 
 L'utilisateur cherche un produit par nom ou par pays et filtre le catalogue par catégorie. Sur la fiche de chaque produit, il voit
 le pays d'origine, les avis et les formats offerts. Il peut ajouter un produit à ses favoris ou le partager avec ses amis. Il ajoute
-ensuite des articles au panier, modifie les quantités et passe sa commande ; une notification la confirme. L'objectif est de soutenir
+ensuite des articles au panier, modifie les quantités et passe sa commande ; une notification la confirme. Le catalogue est chargé depuis une **API** et les prix peuvent être convertis en monnaie africaine grâce à une **API de taux de change**. L'objectif est de soutenir
 les artisans et les coopératives du continent africain en rendant leurs produits accessibles aux clients d'ici.
 
-##  Design (maquette manuelle)
+## 🎨 Design (maquette manuelle)
 
 ![Maquette AfriMarché](images/maquette.svg)
 
@@ -34,7 +34,7 @@ les artisans et les coopératives du continent africain en rendant leurs produit
 | Rouge | `#B23A2B` | Catégorie Épicerie, favoris |
 | Crème | `#FFF8EC` | Fond des pages |
 
-##  Prototype cliquable (HTML · CSS · JavaScript)
+## 🖱️ Prototype cliquable (HTML · CSS · JavaScript)
 
 Le dossier [`prototype/`](prototype/) contient un **prototype interactif** de l'application, qu'on ouvre dans un navigateur.
 Il simule l'application dans un cadre de téléphone : on peut chercher un produit, filtrer par catégorie, ouvrir une fiche,
@@ -44,11 +44,80 @@ choisir un format, ajouter au panier, passer une commande et remplir son profil.
 |---|---|
 | `prototype/index.html` | Structure des 4 écrans (Accueil, Fiche produit, Panier, Profil) et barre d'onglets |
 | `prototype/style.css` | Style kente (vert, or, rouge, crème), cadre du téléphone |
-| `prototype/script.js` | Catalogue, navigation entre écrans, panier, favoris, commandes, profil |
+| `prototype/script.js` | Appels aux 2 API (fetch), catalogue, navigation, panier, conversion des devises, profil |
 
- **Pour l'ouvrir :** double-clic sur `prototype/index.html`, ou dans VS Code, clic droit → *Reveal in File Explorer*, puis ouvrir avec le navigateur.
+▶️ **Pour l'ouvrir :** double-clic sur `prototype/index.html`, ou dans VS Code, clic droit → *Reveal in File Explorer*, puis ouvrir avec le navigateur.
 
-##  Patron (template)
+## 🌐 API utilisées
+
+L'application récupère ses données sur internet avec **`fetch`** (requêtes HTTP GET, réponses en JSON). Elle utilise deux API.
+
+### 1. API catalogue AfriMarché (notre propre API)
+
+Le catalogue des produits n'est plus écrit dans le code. Il est publié sous forme de fichier JSON dans ce dépôt GitHub
+([`api/produits.json`](api/produits.json)), et l'application le télécharge au démarrage.
+
+| | |
+|---|---|
+| **URL** | `https://raw.githubusercontent.com/CollegeBoreal/INF1083-200-26A-05/main/7.Projects/300157184/api/produits.json` |
+| **Méthode** | `GET` |
+| **Réponse** | `{ "api", "version", "devise", "categories": [...], "produits": [...], "artisans": [...] }` |
+
+Exemple d'un produit renvoyé par l'API :
+
+```json
+{
+  "id": 2,
+  "nom": "Fleurs de bissap",
+  "pays": "Sénégal",
+  "codePays": "SN",
+  "categorie": "Épicerie",
+  "emoji": "🌺",
+  "note": 4,
+  "avis": 31,
+  "description": "Fleurs d'hibiscus séchées pour préparer le jus de bissap.",
+  "formats": [ { "label": "200 g", "prix": 7.5 }, { "label": "500 g", "prix": 16 } ]
+}
+```
+
+> Pour ajouter ou modifier un produit, il suffit de changer `api/produits.json` sur GitHub : l'application est mise à jour sans republier le code.
+
+### 2. ExchangeRate-API — taux de change du jour
+
+API publique, gratuite et **sans clé** : [open.er-api.com](https://www.exchangerate-api.com/docs/free).
+
+| | |
+|---|---|
+| **URL** | `https://open.er-api.com/v6/latest/CAD` |
+| **Méthode** | `GET` |
+| **Réponse** | `{ "result": "success", "time_last_update_utc": "...", "rates": { "USD": 0.71, "EUR": 0.65, "XOF": 429.6, ... } }` |
+
+Ce qu'elle permet dans l'app :
+- la **fiche produit** affiche le prix dans la **monnaie du pays d'origine** (ex. « ≈ 3 222 FCFA au Sénégal », birr éthiopien, cedi ghanéen, dirham marocain…) ;
+- le **panier** affiche le total converti dans la **devise choisie** dans le Profil (USD, EUR, FCFA, MAD, GHS).
+
+Les taux sont fournis par [Rates By Exchange Rate API](https://www.exchangerate-api.com) (mention exigée par leurs conditions d'utilisation).
+
+### Code de l'appel (`services/api-service.js`)
+
+```js
+export const API_TAUX = 'https://open.er-api.com/v6/latest/CAD';
+
+export async function chargerTaux() {
+  const reponse = await fetch(API_TAUX);
+  if (!reponse.ok) throw new Error(`Erreur HTTP ${reponse.status}`);
+  const donnees = await reponse.json();
+  return { taux: donnees.rates, date: donnees.time_last_update_utc };
+}
+```
+
+### Si internet ne marche pas
+
+- Un bandeau s'affiche sur l'Accueil : « ⚠️ API injoignable : catalogue local », avec un bouton **Réessayer**.
+- L'application utilise la **dernière réponse enregistrée** (cache dans `ApplicationSettings`), sinon le catalogue local `services/catalogue-local.js`.
+- Le menu **Profil → API utilisées** montre l'état de chaque API et l'heure des taux.
+
+## 🧩 Patron (template)
 
 | Template | Description |
 |---|---|
@@ -60,7 +129,7 @@ Création du projet :
 ns create AfriMarche --template @nativescript/template-tab-navigation
 ```
 
-##  Langages
+## 💻 Langages
 
 | Partie | Langage | Fichiers |
 |---|---|---|
@@ -68,7 +137,7 @@ ns create AfriMarche --template @nativescript/template-tab-navigation
 | Logique | **JavaScript** (ES2020, modules `import` / `export`) | `*.js` |
 | Style | CSS | `app.css` |
 
-##  Plugins
+## 🔌 Plugins
 
 | Plugin | Utilisation dans l'app |
 |---|---|
@@ -85,11 +154,11 @@ ns plugin add @nativescript/local-notifications
 ns plugin add @nativescript/geolocation
 ```
 
-Modules du cœur utilisés : `ApplicationSettings` (sauvegarde du panier et du profil), `ObservableArray` (liaison de données),
+Modules du cœur utilisés : `fetch` (appels aux API), `ActivityIndicator` (chargement), `ApplicationSettings` (sauvegarde du panier, du profil et cache des API), `ObservableArray` (liaison de données),
 `Repeater` + `WrapLayout` (grille de produits), `FormattedString`, `Dialogs`, la navigation avec `Frame`,
 et un composant XML réutilisable (`components/kente.xml`) pour la bande kente.
 
-##  Structure
+## 🗂️ Structure
 
 ```
 AfriMarche/
@@ -100,25 +169,33 @@ AfriMarche/
 │   ├── product/   product-page.xml / .js   # Fiche produit (navigation)
 │   ├── cart/      cart-page.xml / .js      # Onglet 2 : Panier
 │   ├── profile/   profile-page.xml / .js   # Onglet 3 : Profil
-│   └── services/  store-service.js         # Catalogue, panier, favoris, commandes
+│   └── services/
+│       ├── api-service.js                  # Appels aux 2 API (fetch), cache, conversion des devises
+│       ├── catalogue-local.js              # Catalogue de secours si l'API est injoignable
+│       └── store-service.js                # Produits, panier, favoris, commandes, devise
 ├── nativescript.config.ts                  # Configuration NativeScript (fichier standard du template)
 ├── package.json
 └── jsconfig.json
 ```
 
-##  Exécution
+## ▶️ Exécution
+
+Le dossier `AfriMarche` est un projet NativeScript complet (code `app/`, ressources Android/iOS `App_Resources/`, `package.json`).
+Testé avec NativeScript CLI 9 sur un émulateur Android.
 
 ```bash
-cd AfriMarche
+cd 7.Projects/300157184/AfriMarche
 npm install
-ns run android     # ou : ns run ios
+ns run android      # émulateur ou téléphone Android branché
+# ou
+ns preview          # sur un téléphone avec l'application NativeScript Preview
 ```
 
+> Les dossiers `node_modules` et `platforms` ne sont pas sur GitHub : `npm install` et `ns run android` les recréent automatiquement.
 
+## 🖼️ Captures d'écran
 
-##  Captures d'écran
-
-*![images alt](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/86f1796434765e5f6eb5ee269ec39b08e160dcb0/7.Projects/300157184/images/Capture%20d%E2%80%99%C3%A9cran%202026-11-17%20160700.png)*
+*(Ajouter ici les captures de l'application en exécution, dans le dossier `images/`.)*
 
 <!--
 ![Accueil](images/accueil.png)

@@ -44,6 +44,8 @@
             <Label col="0" text="Total" class="recap-total" />
             <Label col="1" text="{{ total }}" class="recap-total-prix" />
           </GridLayout>
+          <!-- Total converti (API de taux de change, devise choisie dans le Profil) -->
+          <Label text="{{ totalConverti ? '≈ ' + totalConverti + ' (taux du jour)' : '' }}" class="menu-sous" horizontalAlignment="right" visibility="{{ totalConverti ? 'visible' : 'collapsed' }}" />
         </StackLayout>
 
         <Button text="Commander" tap="onCommander" class="btn-or" margin="8 12 20 12"

@@ -1,0 +1,36 @@
+<div class="page">
+  <header class="navbar">
+    <a class="brand" routerLink="/">Mon site Angular</a>
+    <nav>
+      <a routerLink="/">Accueil</a>
+      <a routerLink="/services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">PROJET INF1083 · ANGULAR</span>
+      <h1>{{ titre }}</h1>
+      <p>{{ message }}</p>
+      <button type="button" (click)="decouvrir()">Découvrir</button>
+    </section>
+
+    <section class="stats" id="statistiques">
+      <article><strong>12</strong><span>Laboratoires</span></article>
+      <article><strong>5</strong><span>Projets réalisés</span></article>
+      <article><strong>98%</strong><span>Motivation</span></article>
+    </section>
+
+    <section class="intro">
+      <h2>Apprendre, créer et progresser</h2>
+      <p>Cette application présente les bases d'Angular : composants, interpolation, événements, navigation et mise en page responsive.</p>
+      <a class="more" routerLink="/services">Voir les services →</a>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <span>Application Angular · Étudiante {{ nomEtudiante }}</span>
+    <span>Collège Boréal · INF1083</span>
+  </footer>
+</div>

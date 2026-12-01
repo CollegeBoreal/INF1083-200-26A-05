@@ -1,7 +1,8 @@
 // Onglet 3 - Profil : nom, courriel, adresse, position GPS, commandes, artisans, favoris
 import { ApplicationSettings, CoreTypes, Dialogs, Observable } from '@nativescript/core';
 import * as geolocation from '@nativescript/geolocation';
-import { ARTISANS, PRODUITS, store } from '../services/store-service';
+import { store } from '../services/store-service';
+import { API_CATALOGUE, API_TAUX, ATTRIBUTION_TAUX, DEVISES } from '../services/api-service';
 class ProfilViewModel extends Observable {
     constructor() {
         super(...arguments);
@@ -12,13 +13,16 @@ class ProfilViewModel extends Observable {
         this.initiales = '';
         this.nbCommandes = 0;
         this.nbFavoris = 0;
-        this.nbArtisans = ARTISANS.length;
+        this.nbArtisans = store.artisans.length;
     }
     rafraichir() {
         const init = this.nom.split(' ').filter(Boolean).map((m) => m[0].toUpperCase()).slice(0, 2).join('');
         this.set('initiales', init || '👤');
         this.set('nbCommandes', store.commandes.length);
         this.set('nbFavoris', store.favoris.length);
+        this.set('nbArtisans', store.artisans.length);
+        this.set('devise', store.devise);
+        this.set('etatApis', store.etatCatalogue === 'api' && store.etatTaux === 'api' ? 'Catalogue et taux de change à jour' : 'Voir l\'état des connexions');
     }
     async onModifierProfil() {
         const n = await Dialogs.prompt({ title: 'Ton nom', defaultText: this.nom, okButtonText: 'Suivant', cancelButtonText: 'Annuler' });
@@ -59,11 +63,27 @@ class ProfilViewModel extends Observable {
             : "Tu n'as pas encore passé de commande.";
         Dialogs.alert({ title: 'Mes commandes', message: texte, okButtonText: 'OK' });
     }
+    async onDevise() {
+        const r = await Dialogs.action({ title: 'Devise du total du panier', cancelButtonText: 'Annuler', actions: DEVISES.map((d) => `${d.code} · ${d.nom}`) });
+        const d = DEVISES.find((x) => r && r.startsWith(x.code));
+        if (!d) return;
+        store.choisirDevise(d.code);
+        this.rafraichir();
+    }
+    onApi() {
+        const etat = { api: 'à jour ✔', cache: 'hors ligne (cache)', local: 'injoignable (catalogue local)', chargement: 'chargement…' };
+        Dialogs.alert({
+            title: 'API utilisées',
+            message: `1) Catalogue AfriMarché : ${etat[store.etatCatalogue]}\n${API_CATALOGUE}\n\n` +
+                `2) Taux de change : ${store.etatTaux === 'indisponible' ? 'indisponible' : etat[store.etatTaux] || ''}\n${API_TAUX}\n${store.dateTaux}\n\n${ATTRIBUTION_TAUX}`,
+            okButtonText: 'OK',
+        });
+    }
     onArtisans() {
-        Dialogs.alert({ title: 'Nos artisans', message: ARTISANS.join('\n\n'), okButtonText: 'OK' });
+        Dialogs.alert({ title: 'Nos artisans', message: store.artisans.join('\n\n'), okButtonText: 'OK' });
     }
     onFavoris() {
-        const liste = PRODUITS.filter((p) => store.estFavori(p.id)).map((p) => `♥ ${p.nom} (${p.pays})`);
+        const liste = store.produits.filter((p) => store.estFavori(p.id)).map((p) => `♥ ${p.nom} (${p.pays})`);
         Dialogs.alert({ title: 'Mes favoris', message: liste.length ? liste.join('\n') : 'Aucun favori pour le moment.', okButtonText: 'OK' });
     }
 }

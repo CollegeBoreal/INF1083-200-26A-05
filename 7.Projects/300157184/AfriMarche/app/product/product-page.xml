@@ -14,7 +14,7 @@
 
         <!-- Fiche -->
         <StackLayout class="fiche">
-          <Label text="{{ 'Origine : ' + produit.pays }}" class="badge" />
+          <Label text="{{ produit.drapeau + '  Origine : ' + produit.pays }}" class="badge" />
           <Label text="{{ produit.nom }}" class="fiche-nom" textWrap="true" />
           <Label>
             <FormattedString>
@@ -23,6 +23,8 @@
             </FormattedString>
           </Label>
           <Label text="{{ produit.description }}" class="description" textWrap="true" />
+          <!-- Conversion avec l'API de taux de change -->
+          <Label text="{{ prixLocal }}" class="prix-local" textWrap="true" visibility="{{ prixLocal ? 'visible' : 'collapsed' }}" />
           <c:kente />
 
           <Label text="Format" class="menu-titre" marginTop="14" />

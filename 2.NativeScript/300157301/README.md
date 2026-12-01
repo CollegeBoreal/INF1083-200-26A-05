@@ -1,0 +1,42 @@
+# Projet NativeScript – MEHANI ABDENOUR 300157301
+
+**Cours :** INF1083  
+**Numéro d'étudiant :** 300157301  
+**Nom du projet :** B300157301
+
+## Description du projet
+
+Ce projet consiste à créer une première application mobile avec NativeScript et Angular. Le modèle Hello World a été choisi pour découvrir l'environnement de développement et comprendre les bases de la création d'une application mobile.
+
+## Technologies utilisées
+
+- NativeScript
+- Angular
+- TypeScript
+- Android
+
+## Création du projet
+
+Le projet a été créé avec la commande :
+
+```bash
+ns create B300157301
+```
+
+Le modèle Angular et le modèle Hello World ont été sélectionnés.
+
+Pour accéder au projet :
+
+```bash
+cd B300157301
+```
+
+Pour lancer l'application sur Android :
+
+```bash
+ns run android
+```
+
+## Objectif
+
+L'objectif est de se familiariser avec NativeScript, de découvrir la structure d'un projet Angular et de réaliser une première application mobile fonctionnelle.

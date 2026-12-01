@@ -1,8 +1,11 @@
 import { NativeScriptConfig } from '@nativescript/core';
 
 export default {
-  id: 'ca.collegeboreal.afrimarche',
+  id: 'org.nativescript.AfriMarcheApp',
   appPath: 'app',
   appResourcesPath: 'App_Resources',
-  android: { v8Flags: '--expose_gc', markingMode: 'none' },
+  android: {
+    v8Flags: '--expose_gc',
+    markingMode: 'none'
+  }
 } as NativeScriptConfig;

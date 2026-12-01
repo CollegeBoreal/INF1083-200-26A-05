@@ -1,0 +1,44 @@
+
+<h1>{{ titre }}</h1>
+
+<p>Bonjour {{ nom }}</p>
+
+<button (click)="saluer()">Clique ici</button>
+
+<hr>
+
+<h2>Condition ngIf</h2>
+
+@if (connecte) {
+  <p>Utilisateur connecté</p>
+}
+
+<h2>Liste ngFor</h2>
+
+<ul>
+  @for (nom of noms; track nom) {
+    <li>{{ nom }}</li>
+  }
+</ul>
+
+<hr>
+
+<h2>Utilisateurs récupérés depuis l'API REST</h2>
+
+<p>Nombre d'utilisateurs reçus : {{ utilisateurs.length }}</p>
+
+@if (utilisateurs.length > 0) {
+  <ul>
+    @for (utilisateur of utilisateurs; track utilisateur.id) {
+      <li>
+        <strong>{{ utilisateur.name }}</strong>
+        <br>
+        Email : {{ utilisateur.email }}
+        <br>
+        Ville : {{ utilisateur.address.city }}
+      </li>
+    }
+  </ul>
+} @else {
+  <p>Aucun utilisateur reçu pour le moment.</p>
+}

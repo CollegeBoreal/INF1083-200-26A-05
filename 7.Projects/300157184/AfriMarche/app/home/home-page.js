@@ -1,6 +1,6 @@
-// Onglet 1 - Accueil : recherche, bannière, catégories et grille de produits
+// Onglet 1 - Accueil : catalogue chargé depuis l'API, recherche, bannière, catégories et grille de produits
 import { Observable } from '@nativescript/core';
-import { CATEGORIES, PRODUITS, store } from '../services/store-service';
+import { CATEGORIES, store } from '../services/store-service';
 class AccueilViewModel extends Observable {
     constructor() {
         super();
@@ -14,11 +14,24 @@ class AccueilViewModel extends Observable {
             if (e.propertyName === 'recherche' || e.propertyName === 'categorie')
                 this.filtrer();
         });
+        // l'API a répondu (ou a échoué) : on met à jour la liste et le bandeau d'état
+        store.on(Observable.propertyChangeEvent, (e) => {
+            if (e.propertyName === 'produits' || e.propertyName === 'etatCatalogue') this.filtrer();
+        });
         this.filtrer();
     }
     filtrer() {
+        const etat = store.etatCatalogue;
+        this.set('chargement', etat === 'chargement');
+        this.set('etatApi', {
+            chargement: 'Chargement du catalogue depuis l\'API…',
+            api: `🌐 Catalogue à jour (API AfriMarché · ${store.produits.length} produits)`,
+            cache: '⚠️ Hors ligne : dernier catalogue téléchargé',
+            local: '⚠️ API injoignable : catalogue local',
+        }[etat]);
+        this.set('apiEnErreur', etat === 'cache' || etat === 'local');
         const q = this.recherche.trim().toLowerCase();
-        const liste = PRODUITS.filter((p) => (!this.categorie || p.categorie === this.categorie) &&
+        const liste = store.produits.filter((p) => (!this.categorie || p.categorie === this.categorie) &&
             (!q || p.nom.toLowerCase().includes(q) || p.pays.toLowerCase().includes(q)));
         this.set('produits', liste);
         this.set('categories', CATEGORIES.map((c, index) => ({ ...c, index, actif: c.nom === this.categorie })));
@@ -31,6 +44,7 @@ class AccueilViewModel extends Observable {
     }
     onDecouvrir() { this.set('categorie', ''); this.set('recherche', 'Ghana'); }
     onToutVoir() { this.set('categorie', ''); }
+    onReessayer() { store.charger(); }
 }
 const vm = new AccueilViewModel();
 export function onNavigatingTo(args) {

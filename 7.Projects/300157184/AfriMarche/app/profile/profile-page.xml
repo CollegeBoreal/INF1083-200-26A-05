@@ -54,6 +54,24 @@
           </StackLayout>
           <Label col="2" text="›" class="chevron" />
         </GridLayout>
+
+        <GridLayout columns="auto, *, auto" class="menu" tap="{{ onDevise }}">
+          <Label col="0" text="💱" class="menu-rond k-or" />
+          <StackLayout col="1" marginLeft="12">
+            <Label text="Devise du total" class="menu-titre" />
+            <Label text="{{ devise + ' · taux du jour (API)' }}" class="menu-sous" />
+          </StackLayout>
+          <Label col="2" text="›" class="chevron" />
+        </GridLayout>
+
+        <GridLayout columns="auto, *, auto" class="menu" tap="{{ onApi }}">
+          <Label col="0" text="🌐" class="menu-rond k-vert" />
+          <StackLayout col="1" marginLeft="12">
+            <Label text="API utilisées" class="menu-titre" />
+            <Label text="{{ etatApis }}" class="menu-sous" />
+          </StackLayout>
+          <Label col="2" text="›" class="chevron" />
+        </GridLayout>
       </StackLayout>
     </ScrollView>
   </GridLayout>

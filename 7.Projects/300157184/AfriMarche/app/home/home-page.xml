@@ -15,6 +15,13 @@
 
     <ScrollView row="2">
       <StackLayout>
+        <!-- État de l'API catalogue -->
+        <GridLayout columns="auto, *, auto" class="etat-api">
+          <ActivityIndicator col="0" busy="{{ chargement }}" visibility="{{ chargement ? 'visible' : 'collapsed' }}" width="20" height="20" marginRight="8" color="#1F4D3A" />
+          <Label col="1" text="{{ etatApi }}" class="etat-api-texte" textWrap="true" verticalAlignment="center" />
+          <Label col="2" text="Réessayer" tap="{{ onReessayer }}" class="etat-api-lien" visibility="{{ apiEnErreur ? 'visible' : 'collapsed' }}" verticalAlignment="center" />
+        </GridLayout>
+
         <!-- Bannière -->
         <StackLayout class="banniere">
           <Label text="Nouveautés du Ghana" class="banniere-titre" />

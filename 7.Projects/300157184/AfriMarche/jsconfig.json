@@ -1,9 +1,10 @@
 {
   "compilerOptions": {
-    "module": "esnext",
-    "target": "es2020",
-    "baseUrl": ".",
-    "paths": { "~/*": ["app/*"] }
+    "baseUrl": "./",
+    "paths": {
+      "~/*": ["app/*"],
+      "@/*": ["app/*"]
+    }
   },
   "include": ["app/**/*"]
 }

@@ -1,0 +1,32 @@
+<main class="services-page">
+  <header><a routerLink="/">← Retour à l'accueil</a><span>INF1083 · ANGULAR</span></header>
+  <section class="heading">
+    <h1>Nos services</h1>
+    <p>Quelques domaines présentés dans cette application Angular.</p>
+  </section>
+  <section class="cards">
+    @for (service of services; track service.titre) {
+      <article class="card">
+        <div class="icon">{{ service.icone }}</div>
+        <h2>{{ service.titre }}</h2>
+        <p>{{ service.description }}</p>
+      </article>
+    }
+  </section>
+
+  <section class="api-section">
+    <h2>Utilisateurs récupérés depuis une API REST</h2>
+    @if (loading) { <p>Chargement des utilisateurs...</p> }
+    @if (error) { <p class="error">{{ error }}</p> }
+    <div class="users">
+      @for (user of users; track user.id) {
+        <article class="user">
+          <strong>{{ user.name }}</strong>
+          <span>{{ user.email }}</span>
+          <small>{{ user.company.name }}</small>
+        </article>
+      }
+    </div>
+  </section>
+  <footer>Projet Angular · 300155909 · Collège Boréal</footer>
+</main>

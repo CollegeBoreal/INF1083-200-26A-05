@@ -13,13 +13,21 @@ class ProduitViewModel extends Observable {
         this.etoiles = etoiles(produit.note);
         this.favori = store.estFavori(produit.id);
         this.choisirFormat(produit.formats[0]);
+        // si les taux arrivent après l'ouverture de la fiche
+        store.on(Observable.propertyChangeEvent, (e) => { if (e.propertyName === 'etatTaux') this.majPrix(); });
     }
     choisirFormat(f) {
         this.set('format', f);
         this.set('formats', this.produit.formats.map((x) => ({ label: x.label, actif: x.label === f.label, format: x })));
         this.majPrix();
     }
-    majPrix() { this.set('prixTexte', formatPrix(this.format.prix * this.quantite)); }
+    majPrix() {
+        const montant = this.format.prix * this.quantite;
+        this.set('prixTexte', formatPrix(montant));
+        // Prix converti dans la monnaie du pays d'origine (API de taux de change)
+        const local = this.produit.devise && this.produit.devise !== 'CAD' ? store.texteConverti(montant, this.produit.devise) : '';
+        this.set('prixLocal', local ? `≈ ${local} au pays d'origine (${this.produit.nomDevise})` : '');
+    }
     onPlus() { this.set('quantite', this.quantite + 1); this.majPrix(); }
     onMoins() {
         if (this.quantite > 1) {

@@ -1,0 +1,46 @@
+<ActionBar title="Aujourd'hui" class="bar"></ActionBar>
+
+<ScrollView class="page">
+  <StackLayout class="content">
+
+    <StackLayout *ngIf="chargement" class="loader">
+      <ActivityIndicator busy="true"></ActivityIndicator>
+      <Label text="Chargement de la météo..." class="loader-txt"></Label>
+    </StackLayout>
+
+    <Label *ngIf="erreur" [text]="erreur" class="erreur" textWrap="true"></Label>
+
+    <StackLayout *ngIf="actuelle">
+      <!-- Carte principale -->
+      <StackLayout class="hero">
+        <Label [text]="ville" class="hero-ville"></Label>
+        <Label [text]="description.emoji" class="hero-emoji"></Label>
+        <Label [text]="actuelle.temperature + '°'" class="hero-temp"></Label>
+        <Label [text]="description.texte" class="hero-desc"></Label>
+      </StackLayout>
+
+      <!-- Détails -->
+      <GridLayout columns="*, *" class="details">
+        <StackLayout col="0" class="detail">
+          <Label text="Vent" class="detail-label"></Label>
+          <Label [text]="actuelle.vent + ' km/h'" class="detail-val"></Label>
+        </StackLayout>
+        <StackLayout col="1" class="detail">
+          <Label text="Humidité" class="detail-label"></Label>
+          <Label [text]="actuelle.humidite + ' %'" class="detail-val"></Label>
+        </StackLayout>
+      </GridLayout>
+
+      <!-- Prochains jours -->
+      <Label text="Prochains jours" class="section-titre"></Label>
+      <GridLayout *ngFor="let j of troisJours" columns="2*, auto, *" class="jour">
+        <Label col="0" [text]="nomJour(j.date)" class="jour-nom"></Label>
+        <Label col="1" [text]="descJour(j).emoji" class="jour-emoji"></Label>
+        <Label col="2" [text]="j.tempMax + '° / ' + j.tempMin + '°'" class="jour-temp"></Label>
+      </GridLayout>
+
+      <Button text="Rafraîchir" class="btn" (tap)="charger()"></Button>
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>

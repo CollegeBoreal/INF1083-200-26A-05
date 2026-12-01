@@ -36,6 +36,10 @@
           </header>
           <div class="kente"></div>
           <div class="defile">
+            <div class="etat-api" id="etat-api">
+              <span id="etat-api-texte">⏳ Chargement du catalogue depuis l'API…</span>
+              <button id="btn-reessayer" hidden>Réessayer</button>
+            </div>
             <div class="banniere">
               <h2>Nouveautés du Ghana</h2>
               <p>Paniers Bolga et kente tissé main</p>
@@ -63,6 +67,7 @@
               <h2 id="fiche-nom"></h2>
               <div><span class="etoiles" id="fiche-etoiles"></span> <span class="gris" id="fiche-avis"></span></div>
               <p class="description" id="fiche-description"></p>
+              <p class="prix-local" id="fiche-prix-local" hidden></p>
               <div class="kente fin"></div>
               <h4>Format</h4>
               <div id="formats" class="formats"></div>
@@ -91,6 +96,7 @@
               <small class="gris">Livraison gratuite dès 50 $</small>
               <hr>
               <div class="ligne-recap total"><span>Total</span><span id="recap-total" class="vert"></span></div>
+              <small class="converti" id="recap-converti" hidden></small>
             </div>
             <button id="btn-commander" class="btn-or large" hidden>Commander</button>
           </div>
@@ -108,8 +114,10 @@
             <button class="menu" data-action="commandes"><span class="pastille rouge">📦</span><span><b>Mes commandes</b><small id="sous-commandes">0 commande</small></span><i>›</i></button>
             <button class="menu" data-action="adresse"><span class="pastille or">🏠</span><span><b>Adresse de livraison</b><small id="sous-adresse">À ajouter</small></span><i>›</i></button>
             <button class="menu" data-action="position"><span class="pastille vert-fond">📍</span><span><b>Utiliser ma position</b><small id="sous-position">GPS</small></span><i>›</i></button>
-            <button class="menu" data-action="artisans"><span class="pastille noir">🤝</span><span><b>Nos artisans</b><small>6 coopératives</small></span><i>›</i></button>
+            <button class="menu" data-action="artisans"><span class="pastille noir">🤝</span><span><b>Nos artisans</b><small id="sous-artisans">7 coopératives</small></span><i>›</i></button>
             <button class="menu" data-action="favoris"><span class="pastille rouge">♥</span><span><b>Mes favoris</b><small id="sous-favoris">0 produit</small></span><i>›</i></button>
+            <button class="menu" data-action="devise"><span class="pastille or">💱</span><span><b>Devise du total</b><small id="sous-devise">CAD</small></span><i>›</i></button>
+            <button class="menu" data-action="api"><span class="pastille vert-fond">🌐</span><span><b>API utilisées</b><small id="sous-api">Chargement…</small></span><i>›</i></button>
           </div>
         </section>
 
