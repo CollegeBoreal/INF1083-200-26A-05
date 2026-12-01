@@ -1,0 +1,14 @@
+<TabView androidTabsPosition="bottom" androidOverflowEdge="top" selectedTabTextColor="#2563eb" tabTextColor="#94a3b8"
+         tabBackgroundColor="#ffffff" androidSelectedTabHighlightColor="#2563eb">
+  <GridLayout *tabItem="{ title: 'Aujourd\'hui' }">
+    <page-router-outlet name="homeTab"></page-router-outlet>
+  </GridLayout>
+
+  <GridLayout *tabItem="{ title: 'Prévisions' }">
+    <page-router-outlet name="browseTab"></page-router-outlet>
+  </GridLayout>
+
+  <GridLayout *tabItem="{ title: 'Villes' }">
+    <page-router-outlet name="searchTab"></page-router-outlet>
+  </GridLayout>
+</TabView>

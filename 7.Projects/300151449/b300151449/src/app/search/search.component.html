@@ -1,0 +1,52 @@
+<ActionBar title="Villes" class="bar"></ActionBar>
+
+<GridLayout rows="auto, *" class="page">
+
+  <!-- Barre de recherche (toujours visible en haut) -->
+  <GridLayout row="0" columns="*, auto" class="search-bar" backgroundColor="#f1f5f9">
+    <TextField col="0" [(ngModel)]="recherche" hint="Chercher une ville..." returnKeyType="search"
+               (returnPress)="chercher()" class="search-input" backgroundColor="#ffffff" color="#1e293b"></TextField>
+    <Button col="1" text="Chercher" class="search-btn" (tap)="chercher()"
+            backgroundColor="#2563eb" color="#ffffff"></Button>
+  </GridLayout>
+
+  <!-- Liste (défilable) -->
+  <ScrollView row="1">
+    <StackLayout class="content">
+
+      <StackLayout *ngIf="chargement" class="loader">
+        <ActivityIndicator busy="true"></ActivityIndicator>
+      </StackLayout>
+
+      <Label *ngIf="message" [text]="message" class="info" textWrap="true"></Label>
+
+      <!-- Résultats de recherche -->
+      <StackLayout *ngIf="resultats.length">
+        <Label text="Résultats" class="section-titre"></Label>
+        <GridLayout *ngFor="let v of resultats" columns="*, auto" class="ville">
+          <StackLayout col="0">
+            <Label [text]="v.nom" class="ville-nom"></Label>
+            <Label [text]="v.pays" class="ville-pays"></Label>
+          </StackLayout>
+          <Button col="1" text="+" class="ville-add" (tap)="ajouter(v)"
+                  backgroundColor="#2563eb" color="#ffffff"></Button>
+        </GridLayout>
+      </StackLayout>
+
+      <!-- Favoris -->
+      <Label text="Mes favoris" class="section-titre"></Label>
+      <Label *ngIf="favoris.length === 0" text="Aucun favori. Cherche une ville et touche +."
+             class="vide" textWrap="true"></Label>
+      <GridLayout *ngFor="let v of favoris" columns="*, auto" class="ville favori">
+        <StackLayout col="0">
+          <Label [text]="v.nom" class="ville-nom"></Label>
+          <Label [text]="v.pays" class="ville-pays"></Label>
+        </StackLayout>
+        <Button col="1" text="Retirer" class="ville-remove" (tap)="retirer(v)"
+                backgroundColor="#fee2e2" color="#dc2626"></Button>
+      </GridLayout>
+
+    </StackLayout>
+  </ScrollView>
+
+</GridLayout>

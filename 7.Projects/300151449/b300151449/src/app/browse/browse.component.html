@@ -1,0 +1,27 @@
+<ActionBar title="Prévisions 7 jours" class="bar"></ActionBar>
+
+<ScrollView class="page">
+  <StackLayout class="content">
+
+    <ActivityIndicator [busy]="chargement" [visibility]="chargement ? 'visible' : 'collapsed'"></ActivityIndicator>
+
+    <Label *ngIf="erreur" [text]="erreur" class="erreur" textWrap="true"></Label>
+
+    <StackLayout *ngIf="!chargement && jours.length">
+      <Label [text]="ville" class="section-titre"></Label>
+
+      <GridLayout *ngFor="let j of jours" columns="auto, 2*, auto, *" class="jour">
+        <Label col="0" [text]="descJour(j).emoji" class="jour-emoji"></Label>
+        <StackLayout col="1">
+          <Label [text]="nomJour(j.date)" class="jour-nom"></Label>
+          <Label [text]="dateCourte(j.date)" class="jour-date"></Label>
+        </StackLayout>
+        <Label col="2" [text]="descJour(j).texte" class="jour-desc"></Label>
+        <Label col="3" [text]="j.tempMax + '° / ' + j.tempMin + '°'" class="jour-temp"></Label>
+      </GridLayout>
+
+      <Button text="Rafraîchir" class="btn" (tap)="charger()"></Button>
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>
