@@ -17,8 +17,12 @@ cd B300153676
 ns run android
 ```
 
-## Test sur Android
+## Liste personnalisée
 
-Au lancement, la page **Computer Scientists** affiche la liste des informaticiens, dont Alan Turing et Grace Hopper.
+La page **Figures du football** présente cinq joueurs et joueuses. Toucher un nom ouvre sa fiche avec sa nationalité et son poste. Par exemple, la fiche de Riyad Mahrez indique « Algérienne » et « Ailier droit ».
+
+## Premier test sur Android (version originale)
+
+Avant la personnalisation, la page **Computer Scientists** affiche la liste des informaticiens, dont Alan Turing et Grace Hopper.
 
 ![Liste Computer Scientists sur Android](./images/Screenshot%202026-11-23%20233218.png)
