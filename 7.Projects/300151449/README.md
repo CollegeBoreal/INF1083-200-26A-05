@@ -10,7 +10,7 @@ MétéoBoréal affiche la météo actuelle et les prévisions pour n'importe que
 
 | Aujourd'hui | Prévisions | Villes |
 |:---:|:---:|:---:|
-| ![Aujourd'hui](b300151449/images/aujourdhui.png) | ![Prévisions](b300151449/images/previsions.png) | ![Villes](b300151449/images/villes.png) |
+| ![Aujourd'hui](images/aujourdhui.png) | ![Prévisions](images/previsions.png) | ![Villes](images/villes.png) |
 | Météo actuelle de Toronto | Prévisions sur 7 jours | Recherche + favoris |
 
 ## Fonctionnalités
