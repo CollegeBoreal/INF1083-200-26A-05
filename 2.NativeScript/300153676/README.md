@@ -19,7 +19,9 @@ ns run android
 
 ## Liste personnalisée
 
-La page **Figures du football** présente cinq joueurs et joueuses. Toucher un nom ouvre sa fiche avec sa nationalité et son poste. Par exemple, la fiche de Riyad Mahrez indique « Algérienne » et « Ailier droit ».
+La page **Figures du football** présente quinze joueurs et joueuses. Toucher un nom ouvre sa fiche avec sa nationalité et son poste. Par exemple, la fiche de Riyad Mahrez indique « Algérienne » et « Ailier droit ».
+
+<img src="images/figures-du-football.png" alt="Les quinze figures du football affichées sur Android" width="320">
 
 ## Premier test sur Android (version originale)
 
