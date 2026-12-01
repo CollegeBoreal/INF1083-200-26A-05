@@ -1,6 +1,7 @@
 # Laboratoire : Introduction à Angular – Participation
 
-**Cours :** INF1083  
+**Cours :** INF1083
+Abdenour Mehani
 **Numéro d'étudiant :** 300157301  
 **Projet :** B300157301
 
