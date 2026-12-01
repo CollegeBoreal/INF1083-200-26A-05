@@ -1,0 +1,83 @@
+<ActionBar [title]="pays ? pays.nom : 'Fiche pays'" class="action-bar">
+  <NavigationButton text="Retour" android.systemIcon="ic_menu_back" (tap)="retour()"></NavigationButton>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page">
+    @if (erreur) {
+      <Label [text]="erreur" class="texte-erreur"></Label>
+    }
+    @if (!pays && !erreur) {
+      <ActivityIndicator busy="true" class="chargement"></ActivityIndicator>
+    }
+
+    @if (pays) {
+      <StackLayout>
+        <!-- En-tête -->
+        <StackLayout class="carte centre">
+          <Image [src]="pays.drapeau" height="150" stretch="aspectFit" class="drapeau-grand"></Image>
+          <Label [text]="pays.nom" class="detail-nom"></Label>
+          <Label [text]="pays.nomOfficiel" textWrap="true" class="detail-officiel"></Label>
+        </StackLayout>
+
+        <!-- Informations -->
+        <GridLayout columns="*, *" rows="auto, auto" class="infos">
+          <StackLayout row="0" col="0" class="info">
+            <Label text="🏛️ Capitale" class="info-libelle"></Label>
+            <Label [text]="pays.capitale" textWrap="true" class="info-valeur"></Label>
+          </StackLayout>
+          <StackLayout row="0" col="1" class="info">
+            <Label text="👥 Population" class="info-libelle"></Label>
+            <Label [text]="population" class="info-valeur"></Label>
+          </StackLayout>
+          <StackLayout row="1" col="0" class="info">
+            <Label text="📍 Région" class="info-libelle"></Label>
+            <Label [text]="pays.sousRegion" textWrap="true" class="info-valeur"></Label>
+          </StackLayout>
+          <StackLayout row="1" col="1" class="info">
+            <Label text="🔤 Code ISO" class="info-libelle"></Label>
+            <Label [text]="pays.code" class="info-valeur"></Label>
+          </StackLayout>
+        </GridLayout>
+
+        <StackLayout class="carte">
+          <Label text="🗣️ Langues" class="carte-surtitre"></Label>
+          <Label [text]="pays.langues.join(', ') || '—'" textWrap="true" class="carte-ligne"></Label>
+          <Label text="💰 Monnaie" class="carte-surtitre espace-haut"></Label>
+          <Label [text]="pays.monnaies.join(', ') || '—'" textWrap="true" class="carte-ligne"></Label>
+        </StackLayout>
+
+        <!-- Météo en direct (API Open-Meteo) -->
+        <StackLayout class="carte carte-meteo">
+          <Label [text]="'🌡️ MÉTÉO EN DIRECT À ' + pays.capitale.toUpperCase()" textWrap="true" class="carte-surtitre blanc"></Label>
+          @if (meteoChargement) {
+            <ActivityIndicator busy="true" color="white"></ActivityIndicator>
+          }
+          @if (meteoErreur) {
+            <Label text="Météo indisponible pour le moment." class="blanc"></Label>
+          }
+          @if (meteo) {
+            <GridLayout columns="auto, *">
+              <Label col="0" [text]="meteo.icone" class="meteo-icone"></Label>
+              <StackLayout col="1" verticalAlignment="center">
+                <Label [text]="meteo.temperature + ' °C'" class="meteo-temp"></Label>
+                <Label [text]="meteo.description" class="blanc"></Label>
+                <Label [text]="'💧 ' + meteo.humidite + ' %   💨 ' + meteo.vent + ' km/h'" class="blanc"></Label>
+              </StackLayout>
+            </GridLayout>
+          }
+        </StackLayout>
+
+        <!-- Actions -->
+        <Button [text]="estFavori ? '💔 Retirer des favoris' : '❤️ Ajouter aux favoris'"
+                (tap)="basculerFavori()" class="bouton" [class.bouton-principal]="!estFavori"
+                [class.bouton-secondaire]="estFavori"></Button>
+        <Button text="📤 Partager" (tap)="partager()" class="bouton bouton-secondaire"></Button>
+        <GridLayout columns="*, *">
+          <Button col="0" text="🗺️ Carte" (tap)="ouvrirCarte()" class="bouton bouton-secondaire"></Button>
+          <Button col="1" text="📖 Wikipédia" (tap)="ouvrirWikipedia()" class="bouton bouton-secondaire"></Button>
+        </GridLayout>
+      </StackLayout>
+    }
+  </StackLayout>
+</ScrollView>

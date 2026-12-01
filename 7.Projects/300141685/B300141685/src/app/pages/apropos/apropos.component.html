@@ -1,0 +1,40 @@
+<ActionBar title="À propos" class="action-bar"></ActionBar>
+
+<GridLayout rows="*, auto">
+  <ScrollView row="0">
+    <StackLayout class="page">
+      <StackLayout class="banniere">
+        <Label text="🌍 AfriGuide" class="banniere-titre"></Label>
+        <Label text="Version 1.0 — Projet mobile INF1083" class="banniere-texte"></Label>
+      </StackLayout>
+
+      <StackLayout class="carte">
+        <Label text="👤 RÉALISÉ PAR" class="carte-surtitre"></Label>
+        <Label text="Souleymane Barry" class="carte-titre"></Label>
+        <Label text="N° étudiant : 300141685" class="carte-ligne"></Label>
+        <Label text="Collège Boréal — Programmation mobile (INF1083)" textWrap="true" class="carte-ligne"></Label>
+      </StackLayout>
+
+      <StackLayout class="carte">
+        <Label text="🛠️ TECHNOLOGIES" class="carte-surtitre"></Label>
+        <Label text="• NativeScript 9 + Angular 22 + TypeScript" class="carte-ligne"></Label>
+        <Label text="• RxJS (Observables) et HttpClient" class="carte-ligne"></Label>
+        <Label text="• Plugin @nativescript/social-share" class="carte-ligne"></Label>
+        <Label text="• Plugin @nativescript/theme" class="carte-ligne"></Label>
+        <Label text="• ApplicationSettings (stockage local)" class="carte-ligne"></Label>
+      </StackLayout>
+
+      <StackLayout class="carte">
+        <Label text="🔗 SOURCES DE DONNÉES (API)" class="carte-surtitre"></Label>
+        @for (s of sources; track s.nom) {
+          <StackLayout class="source" (tap)="ouvrir(s.url)">
+            <Label [text]="s.nom + ' ›'" class="ligne-titre"></Label>
+            <Label [text]="s.role" textWrap="true" class="ligne-sous"></Label>
+          </StackLayout>
+        }
+      </StackLayout>
+    </StackLayout>
+  </ScrollView>
+
+  <app-nav row="1" actif="apropos"></app-nav>
+</GridLayout>

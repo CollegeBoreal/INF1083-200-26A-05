@@ -1,0 +1,71 @@
+<ActionBar title="AfriGuide" class="action-bar"></ActionBar>
+
+<GridLayout rows="*, auto">
+  <ScrollView row="0">
+    <StackLayout class="page">
+      <!-- Bannière -->
+      <StackLayout class="banniere">
+        <Label text="🌍 AfriGuide" class="banniere-titre"></Label>
+        <Label text="Découvre les pays d'Afrique : capitales, drapeaux, langues et météo en direct."
+               textWrap="true" class="banniere-texte"></Label>
+      </StackLayout>
+
+      @if (chargement) {
+        <ActivityIndicator busy="true" class="chargement"></ActivityIndicator>
+      }
+
+      @if (erreur) {
+        <StackLayout class="carte">
+          <Label [text]="erreur" textWrap="true" class="texte-erreur"></Label>
+          <Button text="Réessayer" (tap)="charger()" class="bouton bouton-principal"></Button>
+        </StackLayout>
+      }
+
+      @if (!chargement && !erreur) {
+        <StackLayout>
+          <!-- Statistiques -->
+          <GridLayout columns="*, *, *" class="stats">
+            <StackLayout col="0" class="stat">
+              <Label [text]="nbPays" class="stat-valeur"></Label>
+              <Label text="pays africains" textWrap="true" class="stat-libelle"></Label>
+            </StackLayout>
+            <StackLayout col="1" class="stat">
+              <Label [text]="populationTotale" textWrap="true" class="stat-valeur petit"></Label>
+              <Label text="habitants" class="stat-libelle"></Label>
+            </StackLayout>
+            <StackLayout col="2" class="stat">
+              <Label [text]="nbFavoris" class="stat-valeur"></Label>
+              <Label text="favoris" class="stat-libelle"></Label>
+            </StackLayout>
+          </GridLayout>
+
+          <!-- Pays du jour -->
+          @if (duJour) {
+            <StackLayout class="carte" (tap)="voirFiche()">
+              <Label text="⭐ PAYS DU JOUR" class="carte-surtitre"></Label>
+              <Image [src]="duJour.drapeau" height="130" stretch="aspectFit" class="drapeau-grand"></Image>
+              <Label [text]="duJour.nom" class="carte-titre"></Label>
+              <Label [text]="'🏛️ Capitale : ' + duJour.capitale" class="carte-ligne"></Label>
+              <Label [text]="'👥 Population : ' + populationDuJour" class="carte-ligne"></Label>
+              <Label [text]="'📍 ' + duJour.sousRegion" class="carte-ligne"></Label>
+
+              @if (meteo) {
+                <GridLayout columns="auto, *" class="meteo-mini">
+                  <Label col="0" [text]="meteo.icone" class="meteo-mini-icone"></Label>
+                  <Label col="1" [text]="meteo.temperature + ' °C à ' + duJour.capitale + ' — ' + meteo.description"
+                         textWrap="true" class="meteo-mini-texte"></Label>
+                </GridLayout>
+              }
+
+              <Button text="Voir la fiche complète ›" (tap)="voirFiche()" class="bouton bouton-principal"></Button>
+            </StackLayout>
+          }
+
+          <Button text="🌍 Explorer tous les pays" (tap)="explorer()" class="bouton bouton-secondaire"></Button>
+        </StackLayout>
+      }
+    </StackLayout>
+  </ScrollView>
+
+  <app-nav row="1" actif="accueil"></app-nav>
+</GridLayout>
