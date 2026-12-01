@@ -15,6 +15,7 @@ Discover beauty spaces. Find your treatment. Make time for yourself.
 
 ---
 
+
 ## Overview
 
 BeautyBook is a beauty-appointment booking starter built around a simple experience: discover a salon, choose a treatment, and reserve a time.
