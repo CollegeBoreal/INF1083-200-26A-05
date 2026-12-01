@@ -177,9 +177,5 @@ Les vérifications portent sur :
 - La récupération et l'affichage des exemples depuis l'API.
 
 ## 📌 Conclusion
+Ce projet m'a permis de mettre en pratique mes connaissances en développement mobile avec NativeScript et Angular. J'ai appris à créer plusieurs pages, à configurer la navigation, à ajouter et supprimer des tâches et à récupérer des données depuis une API publique.
 
-Ce projet m'a permis de pratiquer le développement mobile avec NativeScript et Angular.
-
-J'ai appris à créer des composants, organiser plusieurs pages, utiliser les routes, gérer des listes et communiquer avec une API publique.
-
-EasyTasks est une application simple qui met en pratique les principales notions étudiées dans le cours INF1083.
