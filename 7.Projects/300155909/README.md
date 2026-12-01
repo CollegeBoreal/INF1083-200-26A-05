@@ -25,14 +25,11 @@ The project includes a **native iOS/Android client built with NativeScript**, a 
 
 ## Preview
 
-![BeautyBook browser demo showing salon discovery and treatment categories](docs/images/beauty1.png)
-
+![monbeauty](images/beauty1.png)
 <details>
 <summary>View the responsive phone-sized browser demo</summary>
 
-![BeautyBook browser demo at a phone-sized viewport](docs/images/beauty2.png)
-
-</details>
+![monbeauty](images/beauty2.png)
 
 *These screenshots show the browser client, not a running native iOS/Android build.*
 
