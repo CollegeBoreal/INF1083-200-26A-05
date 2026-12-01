@@ -1,0 +1,28 @@
+<main>
+  <h1>👥 {{ titre }}</h1>
+  <p>Découvre les profils de l’annuaire.</p>
+
+  <button
+    type="button"
+    (click)="basculerProfils()"
+    [attr.aria-expanded]="profilsVisibles"
+  >
+    {{ profilsVisibles ? 'Masquer les profils' : 'Afficher les profils' }}
+  </button>
+
+  @if (profilsVisibles) {
+    @if (chargement()) {
+      <p role="status">⏳ Chargement des profils…</p>
+    } @else if (erreur()) {
+      <p role="alert">{{ erreur() }}</p>
+    } @else {
+      <ul>
+        @for (nom of noms; track nom) {
+          <li>{{ nom }}</li>
+        } @empty {
+          <li>Aucun profil à afficher.</li>
+        }
+      </ul>
+    }
+  }
+</main>
