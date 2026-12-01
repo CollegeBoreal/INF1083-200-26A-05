@@ -1,6 +1,6 @@
 # Laboratoire 4 – Angular Forms
 
-**Nom :** Alexia Kabore  
+**Nom :** Wendyam Kabore  
 **Matricule :** 300155109  
 **Cours :** INF1083 – Développement d'applications mobiles
 
