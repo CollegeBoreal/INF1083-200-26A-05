@@ -1,14 +1,15 @@
 import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   NativeScriptCommonModule,
+  NativeScriptFormsModule,
   NativeScriptRouterModule,
 } from '@nativescript/angular';
 
 @Component({
   selector: 'Home',
   templateUrl: './home.component.html',
-  imports: [NativeScriptCommonModule, NativeScriptRouterModule],
+  imports: [NativeScriptCommonModule, NativeScriptFormsModule, NativeScriptRouterModule, ReactiveFormsModule],
   schemas: [NO_ERRORS_SCHEMA],
 })
 export class HomeComponent {
