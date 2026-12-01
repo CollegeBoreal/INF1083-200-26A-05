@@ -21,4 +21,4 @@ ns run android
 
 Au lancement, la page **Computer Scientists** affiche la liste des informaticiens, dont Alan Turing et Grace Hopper.
 
-![Liste Computer Scientists sur Android](./images/Screenshot%202026-11-23%20233218.png)
+![Liste Computer Scientists sur Android](./images/1234.png)
