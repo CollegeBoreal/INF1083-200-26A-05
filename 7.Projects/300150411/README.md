@@ -165,7 +165,6 @@ ns run android
 
 La compilation et l'installation sur l'émulateur Android ont été effectuées avec succès.
 <image src=images/0987.png width=50% height=50% > </image> 
-...........................................................
 <image src=images/099.png width=50% height=50% > </image>
 
 ## 🧪 Tests réalisés
