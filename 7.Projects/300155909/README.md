@@ -30,6 +30,9 @@ The project includes a **native iOS/Android client built with NativeScript**, a 
 <summary>View the responsive phone-sized browser demo</summary>
 
 ![monbeauty](images/beauty2.png)
+![monbeauty](images/beauty3.png)
+![monbeauty](images/beauty4.png)
+
 
 *These screenshots show the browser client, not a running native iOS/Android build.*
 
