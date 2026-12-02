@@ -1,10 +1,10 @@
-INF1083 — Développement d'applications
-Informations sur l'étudiant
-Nom : Abdenour Mehani
-Matricule : 300157301
-Programme : Techniques de soutien en informatique 
-Établissement : Collège Boréal 
-Session : Automne 2026
+INF1083 — Développement d'applications.
+Informations sur l'étudiant.
+Nom : Abdenour Mehani.
+Matricule : 300157301.
+Programme : Techniques des systemes informatiques.
+Établissement : Collège Boréal. 
+Session : Automne 2026.
 
 Présentation
 Ce dépôt contient  mes travaux pratiques du cours Développement d'applications INF1083.
