@@ -1,0 +1,378 @@
+<ActionBar title="Where to?" class="action-bar">
+</ActionBar>
+
+<GridLayout rows="auto, 250, *" class="page">
+
+    <!-- Header -->
+    <StackLayout row="0" class="container">
+
+        <Label text="WHERE TO?" class="brand"></Label>
+
+        <Label
+            text="Your city. Your ride."
+            class="subtitle">
+        </Label>
+
+    </StackLayout>
+
+    <!-- Interactive Map -->
+    <ContentView row="1" height="250" width="100%">
+
+        <Mapbox
+            [accessToken]="mapboxToken"
+            mapStyle="dark"
+            latitude="43.6480"
+            longitude="-79.3832"
+            zoomLevel="12"
+            showUserLocation="false"
+            hideCompass="true"
+            hideLogo="false"
+            hideAttribution="false"
+            disableZoom="false"
+            disableRotation="false"
+            disableScroll="false"
+            disableTilt="false"
+            (mapReady)="onMapReady($event)">
+        </Mapbox>
+
+    </ContentView>
+
+    <!-- Scrollable Form -->
+    <ScrollView row="2">
+
+        <StackLayout class="container" [formGroup]="bookingForm">
+
+            <!-- Personal information -->
+            <Label
+                text="Your profile"
+                class="section-title">
+            </Label>
+
+            <TextField
+                formControlName="username"
+                hint="Username"
+                class="input-field">
+            </TextField>
+
+            <TextField
+                formControlName="email"
+                hint="Email address"
+                keyboardType="email"
+                autocapitalizationType="none"
+                class="input-field">
+            </TextField>
+
+            <!-- Booking -->
+            <Label
+                text="Book your ride"
+                class="section-title">
+            </Label>
+
+            <!-- Pickup -->
+            <GridLayout columns="35, *" class="location-box">
+
+                <Label
+                    col="0"
+                    text="●"
+                    class="pickup-icon">
+                </Label>
+
+                <TextField
+                    col="1"
+                    formControlName="pickup"
+                    hint="Pick-up location"
+                    class="location-input"
+                    (textChange)="searchAddress($event, 'pickup')">
+                </TextField>
+
+            </GridLayout>
+
+            <!-- Pickup suggestions -->
+            @for (item of pickupSuggestions; track item.mapbox_id) {
+
+                 <StackLayout (tap)="selectAddress(item, 'pickup')">
+
+                    <Label
+                        [text]="item.name"
+                        class="suggestion-name">
+                    </Label>
+
+                    <Label
+                        [text]="item.full_address || item.place_formatted"
+                        class="suggestion-address"
+                        textWrap="true">
+                    </Label>
+
+                </StackLayout>
+
+            }
+
+            <!-- Destination -->
+            <GridLayout columns="35, *" class="location-box">
+
+                <Label
+                    col="0"
+                    text="■"
+                    class="destination-icon">
+                </Label>
+
+                <TextField
+                    col="1"
+                    formControlName="destination"
+                    hint="Where to?"
+                    class="location-input"
+                    (textChange)="searchAddress($event, 'destination')">
+                </TextField>
+
+            </GridLayout>
+
+            <!-- Destination suggestions -->
+            @for (item of destinationSuggestions; track item.mapbox_id) {
+
+                  <StackLayout (tap)="selectAddress(item, 'destination')">
+
+                    <Label
+                        [text]="item.name"
+                        class="suggestion-name">
+                    </Label>
+
+                    <Label
+                        [text]="item.full_address || item.place_formatted"
+                        class="suggestion-address"
+                        textWrap="true">
+                    </Label>
+
+                </StackLayout>
+
+            }
+
+            <!-- Find route -->
+            <Button
+                text="FIND ROUTE"
+                class="book-button"
+                (tap)="showRoute()">
+            </Button>
+
+            <Label
+                [text]="'Distance: ' + distance"
+                class="subtitle">
+            </Label>
+
+            <Label
+                [text]="'Duration: ' + duration"
+                class="subtitle">
+            </Label>
+
+           <!-- Vehicle selection -->
+
+<Label
+    text="Choose your ride"
+    class="section-title">
+</Label>
+
+<!-- Economy -->
+
+<GridLayout
+    columns="100, *, auto"
+    class="ride-card"
+    [class.selected]="selectedCar === 'Economy'"
+    (tap)="selectCar('Economy')">
+
+    <Image
+        col="0"
+        src="~/assets/images/economy.jpg"
+        class="ride-image">
+    </Image>
+
+    <StackLayout col="1">
+        <Label text="Economy" class="ride-name"></Label>
+        <Label text="Affordable rides" class="ride-description"></Label>
+        <Label text="4 passengers" class="ride-description"></Label>
+    </StackLayout>
+
+    <Label
+        col="2"
+        [text]="'$' + economyPrice.toFixed(2)"
+        class="ride-price">
+    </Label>
+
+</GridLayout>
+
+<!-- Comfort -->
+
+<GridLayout
+    columns="100, *, auto"
+    class="ride-card"
+    [class.selected]="selectedCar === 'Comfort'"
+    (tap)="selectCar('Comfort')">
+
+    <Image
+        col="0"
+        src="~/assets/images/comfort.jpg"
+        class="ride-image">
+    </Image>
+
+    <StackLayout col="1">
+        <Label text="Comfort" class="ride-name"></Label>
+        <Label text="Extra comfort" class="ride-description"></Label>
+        <Label text="4 passengers" class="ride-description"></Label>
+    </StackLayout>
+
+    <Label
+        col="2"
+        [text]="'$' + comfortPrice.toFixed(2)"
+        class="ride-price">
+    </Label>
+
+</GridLayout>
+
+<!-- Premium -->
+
+<GridLayout
+    columns="100, *, auto"
+    class="ride-card"
+    [class.selected]="selectedCar === 'Premium'"
+    (tap)="selectCar('Premium')">
+
+    <Image
+        col="0"
+        src="~/assets/images/premium.jpg"
+        class="ride-image">
+    </Image>
+
+    <StackLayout col="1">
+        <Label text="Premium" class="ride-name"></Label>
+        <Label text="Luxury experience" class="ride-description"></Label>
+        <Label text="4 passengers" class="ride-description"></Label>
+    </StackLayout>
+
+    <Label
+        col="2"
+        [text]="'$' + premiumPrice.toFixed(2)"
+        class="ride-price">
+    </Label>
+
+</GridLayout>
+
+            <!-- Estimated price -->
+            <GridLayout columns="*, auto" class="price-box">
+
+                <Label
+                    col="0"
+                    text="Estimated price"
+                    class="price-label">
+                </Label>
+
+                <Label
+                    col="1"
+                    [text]="'$' + price.toFixed(2)"
+                    class="total-price">
+                </Label>
+
+            </GridLayout>
+
+            <!-- Booking button -->
+            <Button
+                text="BOOK RIDE"
+                class="book-button"
+                (tap)="onBookRide()">
+            </Button>
+
+            <Label
+                [text]="message"
+                class="message"
+                textWrap="true">
+            </Label>
+
+            <!-- Footer -->
+            <Label
+                text="WHERE TO? © 2026"
+                class="footer">
+            </Label>
+
+        </StackLayout>
+
+    </ScrollView>
+@if (showConfirmation) {
+
+    <GridLayout
+        row="0"
+        rowSpan="3"
+        class="confirmation-overlay">
+
+        <ScrollView verticalAlignment="middle">
+
+            <StackLayout class="confirmation-card">
+
+                <Label
+                    text="✓"
+                    class="confirmation-icon">
+                </Label>
+
+                <Label
+                    text="Ride confirmed!"
+                    class="confirmation-title">
+                </Label>
+
+                <Label
+                    text="Your ride has been successfully booked."
+                    class="confirmation-subtitle"
+                    textWrap="true">
+                </Label>
+
+                <StackLayout class="confirmation-details">
+
+                    <Label text="Pick-up location" class="detail-label"></Label>
+
+                    <Label
+                        [text]="bookingForm.value.pickup"
+                        class="detail-value"
+                        textWrap="true">
+                    </Label>
+
+                    <Label text="Destination" class="detail-label"></Label>
+
+                    <Label
+                        [text]="bookingForm.value.destination"
+                        class="detail-value"
+                        textWrap="true">
+                    </Label>
+
+                    <Label
+                        [text]="'Vehicle: ' + selectedCar"
+                        class="detail-value">
+                    </Label>
+
+                    <Label
+                        [text]="'Distance: ' + distance"
+                        class="detail-value">
+                    </Label>
+
+                    <Label
+                        [text]="'Duration: ' + duration"
+                        class="detail-value">
+                    </Label>
+
+                    <Label text="Total price" class="detail-label"></Label>
+
+                    <Label
+                        [text]="'$' + price.toFixed(2)"
+                        class="confirmation-price">
+                    </Label>
+
+                </StackLayout>
+
+                <Button
+                    text="DONE"
+                    class="book-button"
+                    (tap)="closeConfirmation()">
+                </Button>
+
+            </StackLayout>
+
+        </ScrollView>
+
+    </GridLayout>
+
+}
+</GridLayout>

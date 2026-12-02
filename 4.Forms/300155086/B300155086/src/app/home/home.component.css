@@ -1,0 +1,332 @@
+
+/* Main colors */
+
+.action-bar {
+    background-color: #101010;
+    color: #ffffff;
+}
+
+.page {
+    background-color: #101010;
+    color: #ffffff;
+}
+
+.container {
+    padding: 20;
+    background-color: #101010;
+}
+
+/* Header */
+
+.brand {
+    font-size: 34;
+    font-weight: bold;
+    color: #2DE58A;
+    margin-top: 10;
+}
+
+.subtitle {
+    font-size: 14;
+    color: #999999;
+    margin-bottom: 20;
+}
+
+/* Map preview */
+
+.map-preview {
+    height: 170;
+    background-color: #192C24;
+    border-radius: 20;
+    border-width: 1;
+    border-color: #28563D;
+    margin-bottom: 20;
+}
+
+.map-pin {
+    font-size: 48;
+    horizontal-align: center;
+    vertical-align: center;
+}
+
+.map-location {
+    font-size: 14;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 15;
+}
+
+/* Section titles */
+
+.section-title {
+    font-size: 20;
+    font-weight: bold;
+    color: #ffffff;
+    margin-top: 15;
+    margin-bottom: 12;
+}
+
+/* Form fields */
+
+.input-field {
+    background-color: #242424;
+    color: #ffffff;
+    placeholder-color: #999999;
+    border-radius: 12;
+    border-width: 1;
+    border-color: #333333;
+    padding: 14;
+    height: 55;
+    font-size: 15;
+    margin-bottom: 10;
+}
+
+/* Pickup and destination */
+
+.location-box {
+    background-color: #242424;
+    border-radius: 12;
+    border-width: 1;
+    border-color: #333333;
+    margin-bottom: 10;
+    height: 55;
+    padding-left: 10;
+}
+
+.pickup-icon {
+    color: #2DE58A;
+    font-size: 20;
+    horizontal-align: center;
+    vertical-align: center;
+}
+
+.destination-icon {
+    color: #ffffff;
+    font-size: 17;
+    horizontal-align: center;
+    vertical-align: center;
+}
+
+.location-input {
+    background-color: transparent;
+    color: #ffffff;
+    placeholder-color: #999999;
+    border-bottom-width: 0;
+    font-size: 15;
+    padding: 10;
+}
+
+/* Vehicle cards */
+
+.car-card {
+    background-color: #242424;
+    border-radius: 14;
+    border-width: 1;
+    border-color: #333333;
+    padding: 12;
+    margin: 4;
+}
+
+.car-card.selected {
+    background-color: #19382A;
+    border-color: #2DE58A;
+    border-width: 2;
+}
+
+.car-icon {
+    font-size: 30;
+    text-align: center;
+    margin-bottom: 8;
+}
+
+.car-name {
+    color: #ffffff;
+    font-size: 12;
+    font-weight: bold;
+    text-align: center;
+}
+
+.car-price {
+    color: #2DE58A;
+    font-size: 16;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 5;
+}
+
+/* Estimated price */
+
+.price-box {
+    background-color: #1C1C1C;
+    border-radius: 12;
+    padding: 16;
+    margin-top: 20;
+    margin-bottom: 15;
+}
+
+.price-label {
+    color: #BBBBBB;
+    font-size: 15;
+    vertical-align: center;
+}
+
+.total-price {
+    color: #2DE58A;
+    font-size: 26;
+    font-weight: bold;
+}
+
+/* Booking button */
+
+.book-button {
+    background-color: #2DE58A;
+    color: #101010;
+    border-radius: 14;
+    font-size: 17;
+    font-weight: bold;
+    height: 58;
+    margin: 0;
+}
+
+.book-button:active {
+    background-color: #1BBF70;
+}
+
+/* Confirmation message */
+
+.message {
+    color: #2DE58A;
+    font-size: 14;
+    text-align: center;
+    margin-top: 15;
+}
+
+/* Footer */
+
+.footer {
+    color: #666666;
+    font-size: 11;
+    text-align: center;
+    margin-top: 25;
+    margin-bottom: 15;
+}
+.suggestion-name {
+    color: #FFFFFF;
+    font-size: 15;
+    font-weight: bold;
+    padding: 12 15 3 15;
+    background-color: #242424;
+}
+
+.suggestion-address {
+    color: #AAAAAA;
+    font-size: 12;
+    padding: 3 15 12 15;
+    background-color: #242424;
+    margin-bottom: 3;
+}
+.ride-card {
+    background-color: #242424;
+    border-radius: 15;
+    border-width: 1;
+    border-color: #383838;
+    padding: 12;
+    margin-bottom: 10;
+    min-height: 95;
+}
+
+.ride-card.selected {
+    background-color: #17392A;
+    border-color: #2DE58A;
+    border-width: 2;
+}
+
+.ride-image {
+    width: 90;
+    height: 65;
+    stretch: aspectFit;
+    margin-right: 10;
+}
+
+.ride-name {
+    color: #FFFFFF;
+    font-size: 17;
+    font-weight: bold;
+}
+
+.ride-description {
+    color: #AAAAAA;
+    font-size: 11;
+    margin-top: 4;
+}
+
+.ride-price {
+    color: #2DE58A;
+    font-size: 18;
+    font-weight: bold;
+    vertical-align: middle;
+}
+.confirmation-overlay {
+    background-color: #101010;
+    padding: 20;
+}
+
+.confirmation-card {
+    background-color: #181818;
+    border-radius: 25;
+    padding: 20;
+}
+
+.confirmation-icon {
+    color: #2DE58A;
+    background-color: #17392A;
+    font-size: 40;
+    width: 75;
+    height: 75;
+    border-radius: 40;
+    text-align: center;
+    vertical-align: middle;
+    horizontal-align: center;
+}
+
+.confirmation-title {
+    color: #2DE58A;
+    font-size: 26;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20;
+}
+
+.confirmation-subtitle {
+    color: #AAAAAA;
+    font-size: 13;
+    text-align: center;
+    margin-top: 10;
+    margin-bottom: 20;
+}
+
+.confirmation-details {
+    background-color: #242424;
+    border-radius: 15;
+    padding: 18;
+    margin-bottom: 15;
+}
+
+.detail-label {
+    color: #AAAAAA;
+    font-size: 12;
+    margin-top: 12;
+}
+
+.detail-value {
+    color: #FFFFFF;
+    font-size: 16;
+    margin-top: 6;
+    margin-bottom: 8;
+}
+
+.confirmation-price {
+    color: #2DE58A;
+    font-size: 32;
+    font-weight: bold;
+    margin-top: 8;
+}
