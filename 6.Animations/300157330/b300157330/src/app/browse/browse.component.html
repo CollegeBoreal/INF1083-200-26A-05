@@ -1,0 +1,42 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="🪐 Orbite boréale" colSpan="2"></Label>
+    <Label
+      class="fas"
+      text="&#xf0c9;"
+      accessibilityLabel="Ouvrir le menu"
+      (tap)="onDrawerButtonTap()"
+    ></Label>
+  </GridLayout>
+</ActionBar>
+
+<StackLayout padding="20" backgroundColor="#eef2ff">
+  <AbsoluteLayout
+    width="240"
+    height="220"
+    horizontalAlignment="center"
+    backgroundColor="#1e1b4b"
+    borderRadius="20"
+  >
+    <Image
+      #cible
+      src="res://logo"
+      width="80"
+      height="80"
+      left="80"
+      top="70"
+      stretch="aspectFit"
+      accessibilityLabel="Logo à animer"
+    ></Image>
+  </AbsoluteLayout>
+
+  <Button
+    text="✨ Lancer l’animation"
+    margin="16 0 0"
+    backgroundColor="#0f766e"
+    color="#ffffff"
+    borderRadius="12"
+    (tap)="animate(cible)"
+  ></Button>
+</StackLayout>
