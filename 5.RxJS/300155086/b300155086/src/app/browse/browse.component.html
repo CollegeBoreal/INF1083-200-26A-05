@@ -1,0 +1,100 @@
+<ActionBar title="Browse" class="action-bar">
+</ActionBar>
+
+<GridLayout rows="*" backgroundColor="#09090F">
+
+    <ScrollView *ngIf="selectedRegion === ''">
+
+        <StackLayout padding="25">
+
+            <Label text="Explore Continents"
+                   class="browse-title">
+            </Label>
+
+            <Button text="🌍 Africa"
+                    class="continent-button"
+                    (tap)="selectRegion('africa', 'Africa')">
+            </Button>
+
+            <Button text="🌍 Europe"
+                    class="continent-button"
+                    (tap)="selectRegion('europe', 'Europe')">
+            </Button>
+
+            <Button text="🌏 Asia"
+                    class="continent-button"
+                    (tap)="selectRegion('asia', 'Asia')">
+            </Button>
+
+            <Button text="🌎 North America"
+                    class="continent-button"
+                    (tap)="selectRegion('north america', 'North America')">
+            </Button>
+
+            <Button text="🌎 South America"
+                    class="continent-button"
+                    (tap)="selectRegion('south america', 'South America')">
+            </Button>
+
+            <Button text="🌏 Oceania"
+                    class="continent-button"
+                    (tap)="selectRegion('oceania', 'Oceania')">
+            </Button>
+
+            <Button text="❄ Antarctica"
+                    class="continent-button"
+                    (tap)="selectRegion('antarctic', 'Antarctica')">
+            </Button>
+
+        </StackLayout>
+
+    </ScrollView>
+
+    <GridLayout *ngIf="selectedRegion !== ''"
+                rows="auto, auto, auto, *"
+                padding="20">
+
+        <Button row="0"
+                text="← Back to continents"
+                class="back-button"
+                (tap)="goBack()">
+        </Button>
+
+        <Label row="1"
+               [text]="'Explore ' + selectedRegion"
+               class="browse-title">
+        </Label>
+
+        <Label row="2"
+               [text]="message"
+               color="#A78BFA">
+        </Label>
+
+        <ListView row="3"
+                  [items]="countries"
+                  backgroundColor="#09090F"
+                  separatorColor="transparent">
+
+            <ng-template let-item="item">
+
+                <StackLayout class="browse-card">
+
+                    <Label
+                        [text]="item.flag + ' ' + item.name"
+                        class="browse-country">
+                    </Label>
+
+                    <Label
+                        [text]="'Capital: ' + item.capital"
+                        class="browse-capital">
+                    </Label>
+
+                </StackLayout>
+
+            </ng-template>
+
+        </ListView>
+
+    </GridLayout>
+
+</GridLayout>
