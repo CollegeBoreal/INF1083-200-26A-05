@@ -30,10 +30,4 @@ routerExtensions = inject(RouterExtensions);
   goBack() {
     this.routerExtensions.back();
   }
-
-  formatAchievements(achievements: string[] | undefined | null): string {
-    if (!achievements || !Array.isArray(achievements)) return '';
-    return achievements.map( (a, index) =>  (index + 1) + '. ' + a.trim()).join('\n');
-  }
-
 }
