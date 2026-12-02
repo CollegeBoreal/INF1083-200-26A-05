@@ -1,0 +1,27 @@
+<div class="container mt-4">
+
+  <h1>Liste des suspects</h1>
+
+  <div
+    class="card mt-3"
+    *ngFor="let suspect of suspects">
+
+    <div class="card-body">
+
+      <h3>{{ suspect.nom }}</h3>
+
+      <p>
+        Profession :
+        {{ suspect.profession }}
+      </p>
+
+      <p>
+        Alibi :
+        {{ suspect.alibi }}
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
