@@ -48,7 +48,7 @@ Dans le cadre de cette activité, un environnement complet de développement mob
 
 # 1. Installation de NativeScript
 
-La première étape consistait à vérifier l'installation de la CLI NativeScript, qui permet de créer, exécuter et gérer des applications mobiles multiplateformes.
+La première étape consistait à vérifier l'installation de la CLI NativeScript.
 
 ## Commande utilisée
 
@@ -58,15 +58,17 @@ ns --version
 
 ### Figure 1 – Vérification de l'installation de NativeScript
 
-![Figure 1](images/01-ns-version.png)
+<p align="center">
+  <img src="images/01-ns-version.png" width="900">
+</p>
 
-*La commande `ns --version` confirme que NativeScript est correctement installé sur le système.*
+*La commande `ns --version` confirme que NativeScript est correctement installé.*
 
 ---
 
 # 2. Installation du JDK
 
-Le Java Development Kit est requis pour la compilation des applications Android. Le JDK Eclipse Adoptium version 21 a été installé puis validé.
+Le Java Development Kit est requis pour la compilation des applications Android.
 
 ## Commande utilisée
 
@@ -76,7 +78,9 @@ javac --version
 
 ### Figure 2 – Validation de l'installation du JDK
 
-![Figure 2](images/02-jdk-version.png)
+<p align="center">
+  <img src="images/02-jdk.png" width="900">
+</p>
 
 *Le compilateur Java est correctement détecté par le système.*
 
@@ -84,11 +88,13 @@ javac --version
 
 # 3. Configuration de JAVA_HOME
 
-Après l'installation du JDK, la variable d'environnement JAVA_HOME a été configurée afin de permettre aux outils Android de localiser l'environnement Java.
+Après l'installation du JDK, la variable d'environnement JAVA_HOME a été configurée.
 
 ### Figure 3 – Validation de JAVA_HOME
 
-![Figure 3](images/03-java-home.png)
+<p align="center">
+  <img src="images/03-java-home.png" width="900">
+</p>
 
 *JAVA_HOME pointe correctement vers le répertoire du JDK installé.*
 
@@ -96,28 +102,35 @@ Après l'installation du JDK, la variable d'environnement JAVA_HOME a été conf
 
 # 4. Installation d'Android Studio
 
-Android Studio a été installé afin d'obtenir le SDK Android, les outils de développement ainsi que le gestionnaire d'émulateurs.
+Android Studio a été installé afin d'obtenir le SDK Android et les outils nécessaires.
 
 ### Figure 4 – Installation d'Android Studio
- Studio a été installé avec succès.*
+
+<p align="center">
+  <img src="images/04-android-studio.png" width="900">
+</p>
+
+*Android Studio est installé avec succès.*
 
 ---
 
 # 5. Vérification du SDK Android
 
-Une validation du SDK Android a été effectuée afin de s'assurer que tous les composants requis étaient présents.
+Une validation du SDK Android a été effectuée.
 
-### Figure 5 – Validation du SDK Android
+### Figure 5 – Vérification du SDK Android
 
-images/05-sdk-validation.png
+<p align="center">
+  <img src="images/05-SDK.png" width="900">
+</p>
 
-*Le SDK Android est correctement détecté par le système.*
+*Le SDK Android est correctement détecté.*
 
 ---
 
 # 6. Configuration de ANDROID_HOME
 
-La variable d'environnement ANDROID_HOME a été configurée afin que NativeScript puisse accéder automatiquement aux outils Android.
+La variable d'environnement ANDROID_HOME a été configurée afin de permettre à NativeScript d'accéder au SDK Android.
 
 ## Commande utilisée
 
@@ -127,15 +140,17 @@ echo $env:ANDROID_HOME
 
 ### Figure 6 – Validation de ANDROID_HOME
 
-images/06-android-home.png
+<p align="center">
+  <img src="images/06-android-home.png" width="900">
+</p>
 
-*La variable ANDROID_HOME pointe correctement vers le SDK Android.*
+*La variable ANDROID_HOME est correctement configurée.*
 
 ---
 
 # 7. Vérification de l'environnement NativeScript
 
-Afin de s'assurer que l'ensemble de l'environnement était prêt au développement mobile, l'outil de diagnostic intégré à NativeScript a été exécuté.
+L'outil de diagnostic de NativeScript a été exécuté afin de vérifier la configuration complète.
 
 ## Commande utilisée
 
@@ -145,57 +160,65 @@ ns doctor
 
 ### Figure 7 – Diagnostic complet de l'environnement
 
-images/07-ns-doctor.png
+<p align="center">
+  <img src="images/07-ns-doctor.png" width="900">
+</p>
 
-*Aucune anomalie critique n'a été détectée lors de la vérification de l'environnement.*
+*L'environnement est prêt pour le développement mobile.*
 
 ---
 
 # 8. Création du projet NativeScript
 
-Le projet a été créé à l'aide de la commande suivante :
+Le projet Angular a été créé à partir du modèle Hello World.
+
+## Commande utilisée
 
 ```powershell
 ns create B300155086
 ```
 
-Lors de l'assistant de création, les options **Angular** et **Hello World** ont été sélectionnées.
+### Figure 8 – Création du projet
 
-### Figure 8 – Sélection du type de projet
+<p align="center">
+  <img src="images/08-ns-create-choix.png" width="900">
+</p>
 
-images/08-create-project.png
-
-*Le modèle Angular et le modèle Hello World ont été choisis.*
+*Le modèle Angular et le gabarit Hello World ont été sélectionnés.*
 
 ---
 
 # 9. Génération du projet
 
-Après la sélection des options, NativeScript a généré automatiquement la structure du projet.
+NativeScript génère automatiquement la structure du projet.
 
-### Figure 9 – Création réussie du projet
+### Figure 9 – Génération du projet
 
-images/09-project-generated.png
+<p align="center">
+  <img src="images/09-ns-create-succes.png" width="900">
+</p>
 
-*Le projet B300155086 a été créé avec succès.*
+*Le projet a été généré avec succès.*
 
 ---
 
 # 10. Création de l'émulateur Android
 
-Un appareil virtuel Android a été créé afin de reproduire un environnement mobile réel sans utiliser un téléphone physique.
+Un appareil virtuel Android a été créé afin d'exécuter l'application.
 
 ### Figure 10 – Émulateur Android opérationnel
 
-images/10-emulator.png
+<p align="center">
+  <img src="images/10-emulator.png" width="900">
+</p>
 
-*L'émulateur Android est prêt à recevoir l'application NativeScript.*
+*L'émulateur Android est prêt à être utilisé.*
 
 ---
 
 # 11. Vérification de la connexion ADB
 
-Avant le déploiement, une validation de la connexion entre l'ordinateur et l'émulateur a été réalisée.
+La connexion entre le système et l'émulateur Android a été vérifiée.
 
 ## Commande utilisée
 
@@ -203,17 +226,19 @@ Avant le déploiement, une validation de la connexion entre l'ordinateur et l'é
 adb devices
 ```
 
-### Figure 11 – Détection de l'émulateur par ADB
+### Figure 11 – Détection de l'émulateur
 
-images/11-adb-devices.png
+<p align="center">
+  <img src="images/11-adb-devices.png" width="900">
+</p>
 
-*L'émulateur apparaît correctement dans la liste des périphériques détectés.*
+*L'émulateur est détecté correctement par ADB.*
 
 ---
 
 # 12. Déploiement de l'application
 
-La dernière étape consistait à compiler et exécuter l'application Angular dans l'émulateur Android.
+L'application Angular a été compilée et exécutée dans l'émulateur Android.
 
 ## Commande utilisée
 
@@ -221,17 +246,19 @@ La dernière étape consistait à compiler et exécuter l'application Angular da
 ns run android
 ```
 
-### Figure 12 – Application NativeScript en exécution
+### Figure 12 – Application en exécution
 
-images/12-run-android.png
+<p align="center">
+  <img src="images/12-premier-lancement.png" width="900">
+</p>
 
-*L'application Angular a été compilée, installée et exécutée avec succès sur l'émulateur Android.*
+*L'application Angular fonctionne correctement dans l'émulateur Android.*
 
 ---
 
 # Conclusion
 
-Cette activité a permis d'installer et de configurer l'ensemble des outils nécessaires au développement mobile avec NativeScript. Après l'installation de NativeScript, du JDK, d'Android Studio et du SDK Android, l'environnement a été validé grâce à l'outil `ns doctor`. Finalement, une application Angular a été créée, déployée et exécutée avec succès dans un émulateur Android.
+Cette activité a permis d'installer et de configurer l'ensemble des outils requis pour le développement mobile avec NativeScript. Après l'installation de NativeScript, du JDK, d'Android Studio et du SDK Android, l'environnement a été validé avec succès. Finalement, une application Angular a été créée, compilée et exécutée dans un émulateur Android.
 
 ---
 
