@@ -90,6 +90,9 @@ jobs:
               }
             }
           ''')
+          for component in Path('src/app').rglob('*.component.ts'):
+              if 'standalone:' not in component.read_text(encoding='utf-8'):
+                  update(component, '@Component({', '@Component({\n  standalone: false,')
           PY
           cd ..
           cat > capturer-android.sh <<'CAPTURE'
@@ -113,8 +116,12 @@ jobs:
           def element(label):
               deadline = time.monotonic() + 60
               while time.monotonic() < deadline:
-                  adb('shell','uiautomator','dump','/sdcard/work6.xml')
-                  root = ET.fromstring(adb('exec-out','cat','/sdcard/work6.xml'))
+                  try:
+                      adb('shell','uiautomator','dump','/sdcard/work6.xml')
+                      root = ET.fromstring(adb('exec-out','cat','/sdcard/work6.xml'))
+                  except (subprocess.CalledProcessError, ET.ParseError):
+                      time.sleep(1)
+                      continue
                   for node in root.iter('node'):
                       if label.casefold() in (node.get('text','').casefold(), node.get('content-desc','').casefold()):
                           return node
