@@ -21,7 +21,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          npm install --global nativescript@9.1.0
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+          npm install --global --allow-scripts=nativescript nativescript@9.1.0
           ns create b300151835 --template @nativescript/template-drawer-navigation-ng@9.1.0
           cd b300151835
           python3 - <<'PY'
@@ -89,8 +91,53 @@ jobs:
             }
           ''')
           PY
-          ns build android --compileSdk 36
-          find platforms/android -name '*debug.apk' -type f -print
+          cd ..
+          cat > capturer-android.sh <<'CAPTURE'
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          adb devices
+          (
+            cd b300151835
+            ns build android --compileSdk 36 --copy-to "$GITHUB_WORKSPACE/b300151835.apk"
+          )
+          apk="$GITHUB_WORKSPACE/b300151835.apk"
+          test -f "$apk"
+          adb install -r "$apk"
+          package=$(apkanalyzer manifest application-id "$apk")
+          adb shell monkey -p "$package" -c android.intent.category.LAUNCHER 1
+          mkdir -p captures
+          python3 - <<'PY'
+          import re, subprocess, time, xml.etree.ElementTree as ET
+          def adb(*args):
+              return subprocess.check_output(['adb', *args])
+          def element(label):
+              deadline = time.monotonic() + 60
+              while time.monotonic() < deadline:
+                  adb('shell','uiautomator','dump','/sdcard/work6.xml')
+                  root = ET.fromstring(adb('exec-out','cat','/sdcard/work6.xml'))
+                  for node in root.iter('node'):
+                      if label.casefold() in (node.get('text','').casefold(), node.get('content-desc','').casefold()):
+                          return node
+                  time.sleep(1)
+              raise RuntimeError(f'Élément introuvable : {label}')
+          def tap(label):
+              x1, y1, x2, y2 = map(int, re.findall(r'[0-9]+', element(label).get('bounds')))
+              adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
+          def capture(name):
+              png = adb('exec-out','screencap','-p')
+              assert png.startswith(bytes.fromhex('89504e470d0a1a0a'))
+              with open(f'captures/{name}.png','wb') as file:
+                  file.write(png)
+          element('{N}')
+          time.sleep(3)
+          capture('home')
+          tap('Menu')
+          tap('Browse')
+          tap('Animer')
+          element('Animation terminée.')
+          capture('browse')
+          PY
+          CAPTURE
       - name: Autoriser KVM sur le runner
         run: |
           test -c /dev/kvm
@@ -103,45 +150,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: false
-          script: |
-            set -e
-            apk=$(find b300151835/platforms/android -name '*debug.apk' -type f -print -quit)
-            test -f "$apk"
-            adb install -r "$apk"
-            package=$(apkanalyzer manifest application-id "$apk")
-            adb shell monkey -p "$package" -c android.intent.category.LAUNCHER 1
-            mkdir -p captures
-            python3 - <<'PY'
-            import re, subprocess, time, xml.etree.ElementTree as ET
-            def adb(*args):
-                return subprocess.check_output(['adb', *args])
-            def element(label):
-                deadline = time.monotonic() + 60
-                while time.monotonic() < deadline:
-                    adb('shell','uiautomator','dump','/sdcard/work6.xml')
-                    root = ET.fromstring(adb('exec-out','cat','/sdcard/work6.xml'))
-                    for node in root.iter('node'):
-                        if label.casefold() in (node.get('text','').casefold(), node.get('content-desc','').casefold()):
-                            return node
-                    time.sleep(1)
-                raise RuntimeError(f'Élément introuvable : {label}')
-            def tap(label):
-                x1, y1, x2, y2 = map(int, re.findall(r'[0-9]+', element(label).get('bounds')))
-                adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
-            def capture(name):
-                png = adb('exec-out','screencap','-p')
-                assert png.startswith(bytes.fromhex('89504e470d0a1a0a'))
-                with open(f'captures/{name}.png','wb') as file:
-                    file.write(png)
-            element('{N}')
-            time.sleep(3)
-            capture('home')
-            tap('Menu')
-            tap('Browse')
-            tap('Animer')
-            element('Animation terminée.')
-            capture('browse')
-            PY
+          script: bash ./capturer-android.sh
       - uses: actions/upload-artifact@v4
         with:
           name: INF1083-300151835-captures
