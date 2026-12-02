@@ -59,9 +59,11 @@ jobs:
           (home / 'home.component.scss').write_text('''@keyframes bgAnimation { from { background-color: red; } to { background-color: green; } }
           .background { color: white; animation-name: bgAnimation; animation-duration: 2s; animation-fill-mode: forwards; }
           ''', encoding='utf-8')
+          update(browse / 'browse.component.ts', 'import { Component, OnInit }', 'import { Component, OnInit, ChangeDetectorRef, inject }')
           update(browse / 'browse.component.ts', 'import { Application }', 'import { Application, Image, EventData }')
           update(browse / 'browse.component.ts', 'implements OnInit {', '''implements OnInit {
             private image?: Image;
+            private readonly changeDetector = inject(ChangeDetectorRef);
             animationEnCours = false;
             message = '';
             setImage(event: EventData): void { this.image = event.object as Image; }
@@ -70,6 +72,7 @@ jobs:
               if (!image || this.animationEnCours) return;
               this.animationEnCours = true;
               this.message = 'Animation en cours…';
+              this.changeDetector.detectChanges();
               const duration = 300;
               try {
                 await image.animate({ opacity: 0, duration });
@@ -81,12 +84,14 @@ jobs:
                 await image.animate({ rotate: 180, duration });
                 await image.animate({ rotate: 0, duration });
                 this.message = 'Animation terminée.';
-              } catch {
+              } catch (error) {
+                console.error('Animation interrompue', error);
                 this.message = 'Animation interrompue.';
               } finally {
                 image.opacity = image.scaleX = image.scaleY = 1;
                 image.translateX = image.translateY = image.rotate = 0;
                 this.animationEnCours = false;
+                this.changeDetector.detectChanges();
               }
             }
           ''')
@@ -160,6 +165,7 @@ jobs:
           disable-animations: false
           script: bash ./capturer-android.sh
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: INF1083-300151835-captures
           path: captures/*.png
