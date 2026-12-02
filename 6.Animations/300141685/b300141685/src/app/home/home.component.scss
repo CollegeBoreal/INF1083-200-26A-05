@@ -1,0 +1,34 @@
+﻿// Animation déclarative (CSS Animation)
+@keyframes bgAnimation {
+  from { background-color: red; }
+  to { background-color: green; }
+}
+
+.background {
+  animation-name: bgAnimation;
+  animation-duration: 2s;
+  animation-fill-mode: forwards;
+
+  // mise en forme du bouton
+  color: white;
+  font-size: 40;
+  font-weight: bold;
+  width: 200;
+  height: 200;
+  border-radius: 100;
+  margin: 30;
+  horizontal-align: center;
+}
+
+.conteneur { padding: 20; }
+.titre { font-size: 24; font-weight: bold; color: #2C3E50; text-align: center; }
+.explication { font-size: 16; color: #555555; text-align: center; margin-top: 8; }
+.code {
+  font-family: monospace;
+  font-size: 14;
+  color: #1E8449;
+  background-color: #EAF6EE;
+  padding: 12;
+  border-radius: 8;
+  text-align: center;
+}

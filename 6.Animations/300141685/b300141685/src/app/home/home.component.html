@@ -1,0 +1,19 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Home" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<StackLayout class="page__content conteneur">
+  <Label text="🅱️ Declarative Animation" class="titre"></Label>
+  <Label text="Animation CSS : le bouton passe du rouge au vert en 2 secondes."
+         textWrap="true" class="explication"></Label>
+
+  <!-- Bouton animé par le fichier home.component.scss -->
+  <Button text="{N}" class="background"></Button>
+
+  <Label text="@keyframes bgAnimation — from: red → to: green" textWrap="true" class="code"></Label>
+</StackLayout>
