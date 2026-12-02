@@ -1,0 +1,149 @@
+name: INF1083 300151835 - captures Android
+on:
+  push:
+    branches: [300151835-animation-android]
+    paths: [.github/workflows/inf1083-300151835-captures.yml]
+permissions:
+  contents: read
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Préparer les écrans NativeScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --global nativescript@9.1.0
+          ns create b300151835 --template @nativescript/template-drawer-navigation-ng@9.1.0
+          cd b300151835
+          python3 - <<'PY'
+          from pathlib import Path
+          home = Path('src/app/home')
+          browse = Path('src/app/browse')
+          def update(path, before, after):
+              text = path.read_text(encoding='utf-8')
+              assert before in text, path
+              path.write_text(text.replace(before, after, 1), encoding='utf-8')
+          for folder in (home, browse):
+              name = folder.name
+              path = folder / f'{name}.component.html'
+              original = path.read_text(encoding='utf-8')
+              assert '</ActionBar>' in original, path
+              header = f'''<ActionBar title="{name.capitalize()}">
+            <ActionItem text="Menu" android.position="actionBar" (tap)="onDrawerButtonTap()"></ActionItem>
+          </ActionBar>
+          '''
+              layout = '''<StackLayout class="m-20">
+            <Button text="{N}" class="background"></Button>
+          </StackLayout>
+          ''' if name == 'home' else '''<StackLayout class="m-20">
+            <AbsoluteLayout width="280" height="250" borderRadius="20" backgroundColor="#e8eff8">
+              <Image src="res://icon" left="100" top="85" width="80" height="80" (loaded)="setImage($event)"></Image>
+            </AbsoluteLayout>
+            <Button text="Animer" [isEnabled]="!animationEnCours" (tap)="animate()"></Button>
+            <Label [text]="message" textAlignment="center"></Label>
+          </StackLayout>
+          '''
+              path.write_text(header + layout, encoding='utf-8')
+          update(home / 'home.component.ts', 'templateUrl:', "styleUrls: ['./home.component.scss'],\n  templateUrl:")
+          (home / 'home.component.scss').write_text('''@keyframes bgAnimation { from { background-color: red; } to { background-color: green; } }
+          .background { color: white; animation-name: bgAnimation; animation-duration: 2s; animation-fill-mode: forwards; }
+          ''', encoding='utf-8')
+          update(browse / 'browse.component.ts', 'import { Application }', 'import { Application, Image, EventData }')
+          update(browse / 'browse.component.ts', 'implements OnInit {', '''implements OnInit {
+            private image?: Image;
+            animationEnCours = false;
+            message = '';
+            setImage(event: EventData): void { this.image = event.object as Image; }
+            async animate(): Promise<void> {
+              const image = this.image;
+              if (!image || this.animationEnCours) return;
+              this.animationEnCours = true;
+              this.message = 'Animation en cours…';
+              const duration = 300;
+              try {
+                await image.animate({ opacity: 0, duration });
+                await image.animate({ opacity: 1, duration });
+                await image.animate({ translate: { x: 60, y: 35 }, duration });
+                await image.animate({ translate: { x: 0, y: 0 }, duration });
+                await image.animate({ scale: { x: 1.5, y: 1.5 }, duration });
+                await image.animate({ scale: { x: 1, y: 1 }, duration });
+                await image.animate({ rotate: 180, duration });
+                await image.animate({ rotate: 0, duration });
+                this.message = 'Animation terminée.';
+              } catch {
+                this.message = 'Animation interrompue.';
+              } finally {
+                image.opacity = image.scaleX = image.scaleY = 1;
+                image.translateX = image.translateY = image.rotate = 0;
+                this.animationEnCours = false;
+              }
+            }
+          ''')
+          PY
+          ns build android --compileSdk 36
+          find platforms/android -name '*debug.apk' -type f -print
+      - name: Autoriser KVM sur le runner
+        run: |
+          test -c /dev/kvm
+          sudo setfacl -m "u:$(whoami):rw" /dev/kvm
+      - name: Lancer Android et prendre les captures
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          script: |
+            set -e
+            apk=$(find b300151835/platforms/android -name '*debug.apk' -type f -print -quit)
+            test -f "$apk"
+            adb install -r "$apk"
+            package=$(apkanalyzer manifest application-id "$apk")
+            adb shell monkey -p "$package" -c android.intent.category.LAUNCHER 1
+            mkdir -p captures
+            python3 - <<'PY'
+            import re, subprocess, time, xml.etree.ElementTree as ET
+            def adb(*args):
+                return subprocess.check_output(['adb', *args])
+            def element(label):
+                deadline = time.monotonic() + 60
+                while time.monotonic() < deadline:
+                    adb('shell','uiautomator','dump','/sdcard/work6.xml')
+                    root = ET.fromstring(adb('exec-out','cat','/sdcard/work6.xml'))
+                    for node in root.iter('node'):
+                        if label.casefold() in (node.get('text','').casefold(), node.get('content-desc','').casefold()):
+                            return node
+                    time.sleep(1)
+                raise RuntimeError(f'Élément introuvable : {label}')
+            def tap(label):
+                x1, y1, x2, y2 = map(int, re.findall(r'[0-9]+', element(label).get('bounds')))
+                adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
+            def capture(name):
+                png = adb('exec-out','screencap','-p')
+                assert png.startswith(bytes.fromhex('89504e470d0a1a0a'))
+                with open(f'captures/{name}.png','wb') as file:
+                    file.write(png)
+            element('{N}')
+            time.sleep(3)
+            capture('home')
+            tap('Menu')
+            tap('Browse')
+            tap('Animer')
+            element('Animation terminée.')
+            capture('browse')
+            PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: INF1083-300151835-captures
+          path: captures/*.png
+          if-no-files-found: error
