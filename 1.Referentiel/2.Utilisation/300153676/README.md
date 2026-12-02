@@ -16,3 +16,6 @@ J’ai initialisé le dépôt sur `main`, ajouté le README, puis vérifié avec
 ```
 
 Après la fusion, `git status --short --branch` affiche uniquement `## main`. Les fichiers du projet sont enregistrés dans Git.
+
+
+[Dépôt public MonProjet](https://github.com/lyes-ik/MonProjet)
