@@ -82,9 +82,11 @@ J'ai ajouté la propriété `styleUrls` pour relier le fichier SCSS au composant
 
 ### 💡 Résultat
 
-| Au démarrage (rouge 🔴) | Après 2 secondes (vert 🟢) |
-|:---:|:---:|
-| <img src="images/01-home-rouge.png" width="250"> | <img src="images/02-home-vert.png" width="250"> |
+| 1. Au démarrage (rouge 🔴) | 2. Pendant la transition 🟠 | 3. À la fin (vert 🟢) |
+|:---:|:---:|:---:|
+| <img src="images/01-home-rouge.png" width="230"> | <img src="images/02-home-transition.png" width="230"> | <img src="images/03-home-vert.png" width="230"> |
+
+> 💡 Pour capturer les 3 étapes, j'ai ralenti l'animation à 15 s le temps des captures, puis je l'ai remise à **2 s** comme demandé.
 
 ---
 
@@ -126,9 +128,13 @@ Chaque `.then()` attend la **fin** de l'animation précédente (**Promise**). Le
 
 ### 💡 Résultat
 
-| Avant | Pendant l'animation | Console |
+| 1. Avant | 2. Déplacement (`translate`) | 3. Agrandissement ×5 (`scale`) |
 |:---:|:---:|:---:|
-| <img src="images/03-browse.png" width="250"> | <img src="images/04-browse-animation.png" width="250"> | <img src="images/05-console.png" width="250"> |
+| <img src="images/04-browse.png" width="230"> | <img src="images/05-browse-deplacement.png" width="230"> | <img src="images/06-browse-zoom.png" width="230"> |
+
+À la fin de la suite d'animations, la console affiche **`Animation finished`** (une fois par clic sur « Animate ») :
+
+<img src="images/07-console.png" width="700">
 
 ---
 
