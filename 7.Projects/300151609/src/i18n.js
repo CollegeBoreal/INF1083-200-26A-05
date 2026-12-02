@@ -5,6 +5,19 @@ export const LANGS = [
 ]
 
 const fr = {
+  'online.source': 'Source de données',
+  'online.usdaNotice': 'Les noms USDA sont en anglais. Vérifiez les valeurs sur l’étiquette ; produits incomplets exclus.',
+  'online.missingKey': 'Clé USDA absente. Ajoutez USDA_API_KEY dans le fichier .env puis redémarrez l’application.',
+  'online.title': 'Recherche en ligne',
+  'online.description': 'Recherchez dans Open Food Facts ou USDA FoodData Central.',
+  'online.placeholder': 'Nom du produit (au moins 2 caractères)',
+  'online.search': 'Rechercher',
+  'online.loading': 'Recherche…',
+  'online.privacy': 'Votre recherche est envoyée à',
+  'online.notice': 'Données communautaires : vérifiez l’étiquette. Valeurs indiquées pour 100 g ; les résultats incomplets sont exclus.',
+  'online.error': 'Recherche impossible. Vérifiez votre connexion et réessayez ; les aliments locaux restent disponibles.',
+  'online.empty': 'Aucun produit avec des valeurs nutritionnelles complètes pour « {q} » dans cette page de résultats.',
+
   'brand.name': 'Sahha',
   'brand.tagline': 'Votre assiette algérienne, en chiffres',
 
@@ -191,6 +204,19 @@ const fr = {
 }
 
 const ar = {
+  'online.source': 'مصدر البيانات',
+  'online.usdaNotice': 'أسماء منتجات USDA بالإنجليزية. تحقق من القيم على الملصق؛ تُستبعد النتائج غير المكتملة.',
+  'online.missingKey': 'مفتاح USDA غير موجود. أضف USDA_API_KEY إلى ملف .env ثم أعد تشغيل التطبيق.',
+  'online.title': 'البحث عبر الإنترنت',
+  'online.description': 'ابحث في Open Food Facts أو USDA FoodData Central.',
+  'online.placeholder': 'اسم المنتج (حرفان على الأقل)',
+  'online.search': 'بحث',
+  'online.loading': 'جارٍ البحث…',
+  'online.privacy': 'يُرسل بحثك إلى',
+  'online.notice': 'بيانات مجتمعية: تحقق من الملصق. القيم لكل 100 غ؛ تُستبعد النتائج غير المكتملة.',
+  'online.error': 'تعذر البحث. تحقق من اتصالك وحاول مجددًا؛ الأطعمة المحلية متاحة دائمًا.',
+  'online.empty': 'لا توجد منتجات بقيم غذائية كاملة لـ «{q}» في صفحة النتائج هذه.',
+
   'brand.name': 'صحّة',
   'brand.tagline': 'طبقك الجزائري بالأرقام',
 
@@ -377,6 +403,19 @@ const ar = {
 }
 
 const en = {
+  'online.source': 'Data source',
+  'online.usdaNotice': 'USDA names are in English. Check the label; incomplete results are excluded.',
+  'online.missingKey': 'USDA key is missing. Add USDA_API_KEY to your .env file and restart the app.',
+  'online.title': 'Search online',
+  'online.description': 'Search Open Food Facts or USDA FoodData Central.',
+  'online.placeholder': 'Product name (at least 2 characters)',
+  'online.search': 'Search',
+  'online.loading': 'Searching…',
+  'online.privacy': 'Your search is sent to',
+  'online.notice': 'Community data: check the label. Values shown per 100 g; incomplete results are excluded.',
+  'online.error': 'Search failed. Check your connection and try again; local foods are still available.',
+  'online.empty': 'No products with complete nutrition values for “{q}” on this results page.',
+
   'brand.name': 'Sahha',
   'brand.tagline': 'Your Algerian plate, in numbers',
 

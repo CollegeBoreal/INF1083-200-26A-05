@@ -2459,3 +2459,19 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+.online-search { margin-bottom: 22px; }
+.online-search-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.online-search-head h2 { margin: 0 0 4px; font-size: 18px; }
+.online-search-head p, .online-note, .online-message { margin: 0; color: var(--ink-soft); font-size: 13px; }
+.online-badge { color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.online-search-form { display: flex; gap: 10px; }
+.online-search-form .searchbar { flex: 1; min-width: 0; }
+.online-note { margin-top: 12px; }
+.online-note a { color: var(--green); }
+.online-message, .online-results { margin-top: 16px; }
+@media (max-width: 560px) {
+  .online-search-head { flex-wrap: wrap; }
+  .online-search-form { flex-direction: column; }
+}
+.online-provider { margin-bottom: 12px; width: fit-content; }
