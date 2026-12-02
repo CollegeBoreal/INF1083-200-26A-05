@@ -71,7 +71,7 @@ après la réception des données des continents.
 
 | Algérie | Canada | France |
 |---|---|---|
-| ![Algeria](images/algiers.png) | ![Lativia](images/Riga.png) | ![Lithunia](images/Vilnius.png) |
+| ![Algeria](images/05-algiers.png) | ![Lativia](images/06-Riga.png) | ![Lithunia](images/07-Vilnius.png) |
 
 ## 💻 Installation et exécution
 
