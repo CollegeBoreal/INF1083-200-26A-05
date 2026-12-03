@@ -1,0 +1,66 @@
+
+<ActionBar title="Recherche"></ActionBar>
+
+<ScrollView>
+    <StackLayout class="p-20">
+
+        <Label
+            text="World Explorer"
+            class="h1 text-center">
+        </Label>
+
+        <Label
+            text="Rechercher un pays par son nom"
+            class="h3 text-center">
+        </Label>
+
+        <TextField
+            hint="Exemple : Algeria"
+            [(ngModel)]="name">
+        </TextField>
+
+        <Button
+            text="Rechercher"
+            (tap)="searchCountry()"
+            class="btn btn-primary">
+        </Button>
+
+        <Label
+            *ngIf="errorMessage"
+            [text]="errorMessage"
+            class="text-center p-10">
+        </Label>
+
+        <StackLayout
+            *ngFor="let country of countries"
+            class="p-10"
+            style="border-width: 1; border-color: #cccccc; border-radius: 8; margin-top: 10;">
+
+            <Image
+                [src]="country.flag"
+                width="120"
+                height="75"
+                stretch="aspectFit">
+            </Image>
+
+            <Label
+                [text]="country.name"
+                class="h2 text-center">
+            </Label>
+
+            <Label [text]="'Capitale : ' + country.capital"></Label>
+
+            <Label [text]="'Region : ' + country.region"></Label>
+
+            <Label [text]="'Population : ' + country.population"></Label>
+
+            <Button
+                text="Ajouter aux favoris"
+                (tap)="addFavorite(country)"
+                class="btn btn-primary">
+            </Button>
+
+        </StackLayout>
+
+    </StackLayout>
+</ScrollView>

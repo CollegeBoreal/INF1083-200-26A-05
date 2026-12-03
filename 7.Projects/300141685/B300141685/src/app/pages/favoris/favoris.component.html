@@ -1,0 +1,38 @@
+<ActionBar title="Mes favoris" class="action-bar"></ActionBar>
+
+<GridLayout rows="*, auto">
+  <ScrollView row="0">
+    <StackLayout class="page">
+      @if (chargement) {
+        <ActivityIndicator busy="true" class="chargement"></ActivityIndicator>
+      }
+
+      <!-- Aucun favori -->
+      @if (!chargement && liste.length === 0) {
+        <StackLayout class="carte centre">
+          <Label text="💔" class="vide-icone"></Label>
+          <Label text="Aucun favori pour l'instant" class="carte-titre"></Label>
+          <Label text="Ouvre la fiche d'un pays et touche « Ajouter aux favoris »." textWrap="true" class="carte-ligne centre-texte"></Label>
+          <Button text="🌍 Explorer les pays" (tap)="explorer()" class="bouton bouton-principal"></Button>
+        </StackLayout>
+      }
+
+      @if (liste.length > 0) {
+        <Label [text]="liste.length + ' pays enregistré(s) sur ce téléphone'" class="compteur"></Label>
+      }
+
+      @for (p of liste; track p.code) {
+        <GridLayout columns="70, *, auto" class="ligne carte-ligne-fav" (tap)="ouvrir(p)">
+          <Image col="0" [src]="p.drapeau" width="56" height="38" stretch="aspectFill" class="drapeau-mini"></Image>
+          <StackLayout col="1" verticalAlignment="center">
+            <Label [text]="p.nom" class="ligne-titre"></Label>
+            <Label [text]="'🏛️ ' + p.capitale" class="ligne-sous"></Label>
+          </StackLayout>
+          <Label col="2" text="🗑️" (tap)="retirer(p)" class="bouton-retirer"></Label>
+        </GridLayout>
+      }
+    </StackLayout>
+  </ScrollView>
+
+  <app-nav row="1" actif="favoris"></app-nav>
+</GridLayout>

@@ -1,0 +1,21 @@
+<ActionBar title="🎨 Galerie Boréale"></ActionBar>
+
+<GridLayout rows="auto, *">
+  <Label
+    row="0"
+    [text]="message()"
+    [visibility]="message() ? 'visible' : 'collapse'"
+    padding="16"
+    textWrap="true"
+  ></Label>
+
+  <ListView row="1" [items]="oeuvres()">
+    <ng-template let-oeuvre="item">
+      <StackLayout padding="16">
+        <Image [src]="oeuvre.imageUrl" height="160" stretch="aspectFit"></Image>
+        <Label [text]="oeuvre.titre" textWrap="true" fontWeight="bold"></Label>
+        <Label [text]="oeuvre.artiste" textWrap="true"></Label>
+      </StackLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

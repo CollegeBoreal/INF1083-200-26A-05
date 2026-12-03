@@ -1,0 +1,124 @@
+@import '@nativescript/theme/core';
+@import '@nativescript/theme/default';
+
+// Place any CSS rules you want to apply on both iOS and Android here.
+// This is where the vast majority of your CSS code goes.
+
+// Font icon class
+.fab {
+  font-family: 'Font Awesome 5 Brands', 'fa-brands-400';
+  font-weight: 400;
+}
+
+.fas {
+  font-family: 'Font Awesome 5 Free', 'fa-solid-900';
+  font-weight: 900;
+}
+
+.far {
+  font-family: 'Font Awesome 5 Free', 'fa-regular-400';
+  font-weight: 400;
+}
+
+// Custom tabstrip item class
+.navigation__item {
+  &:active,
+  &:active Label {
+    @include colorize($contrasted-color: complementary background 20% 0%);
+  }
+}
+
+// Common page class
+.page__content {
+  &-icon,
+  &-placeholder {
+    color: const(grey);
+    font-size: 20;
+    vertical-align: center;
+    horizontal-align: center;
+  }
+
+  &-icon {
+    font-size: 72;
+    vertical-align: top;
+    margin-top: 20%;
+  }
+}
+Page {
+    background-color: #09090F;
+    color: #FFFFFF;
+}
+
+ActionBar {
+    background-color: #09090F;
+    color: #A78BFA;
+}
+
+TabView {
+    background-color: #09090F;
+    tab-background-color: #191722;
+    tab-text-color: #A1A1AA;
+    selected-tab-text-color: #A78BFA;
+    android-selected-tab-highlight-color: #7C3AED;
+}
+
+.continent {
+    background-color: #191722;
+    color: #FFFFFF;
+    font-size: 20;
+    font-weight: bold;
+    padding: 20;
+    border-radius: 15;
+    margin-bottom: 15;
+    border-width: 1;
+    border-color: #7C3AED;
+}
+.browse-title {
+    color: #A78BFA;
+    font-size: 28;
+    font-weight: bold;
+    margin-bottom: 25;
+}
+
+.continent-button {
+    background-color: #191722;
+    color: #FFFFFF;
+    border-color: #7C3AED;
+    border-width: 1;
+    border-radius: 15;
+    height: 65;
+    font-size: 20;
+    font-weight: bold;
+    text-transform: none;
+    margin-bottom: 12;
+}
+
+.back-button {
+    background-color: #7C3AED;
+    color: #FFFFFF;
+    border-radius: 15;
+    height: 50;
+    font-size: 15;
+    font-weight: bold;
+    margin-bottom: 20;
+    text-transform: none;
+}
+
+.browse-card {
+    background-color: #191722;
+    border-radius: 15;
+    padding: 20;
+    margin-bottom: 12;
+}
+
+.browse-country {
+    color: #FFFFFF;
+    font-size: 20;
+    font-weight: bold;
+}
+
+.browse-capital {
+    color: #A78BFA;
+    font-size: 15;
+    margin-top: 8;
+}

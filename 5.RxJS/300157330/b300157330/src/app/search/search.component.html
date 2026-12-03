@@ -1,0 +1,27 @@
+<ActionBar title="🌍 Atlas des capitales"></ActionBar>
+
+<GridLayout rows="auto, *">
+  <StackLayout row="0" padding="16">
+    <Label text="Chercher une capitale" textWrap="true"></Label>
+
+    <TextField
+      hint="Ex. Ottawa"
+      accessibilityLabel="Nom de la capitale"
+      [(ngModel)]="capital"
+      returnKeyType="search"
+      (returnPress)="searchCapital()"
+    ></TextField>
+
+    <Button text="🔎 Rechercher" (tap)="searchCapital()"></Button>
+    <Label [text]="state().message" textWrap="true"></Label>
+  </StackLayout>
+
+  <ListView row="1" [items]="state().countries">
+    <ng-template let-item="item">
+      <StackLayout padding="12">
+        <Label [text]="item.name" textWrap="true"></Label>
+        <Label [text]="'📍 ' + item.capital" textWrap="true"></Label>
+      </StackLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

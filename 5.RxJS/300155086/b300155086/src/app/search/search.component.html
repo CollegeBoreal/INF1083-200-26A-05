@@ -1,0 +1,65 @@
+<ActionBar title="World Explorer" class="action-bar">
+</ActionBar>
+
+<GridLayout rows="auto, auto, auto, auto, auto, *"
+            class="page">
+
+    <Label row="0"
+           text="WORLD EXPLORER"
+           class="title">
+    </Label>
+
+    <Label row="1"
+           text="Explore the world, one capital at a time."
+           class="subtitle"
+           textWrap="true">
+    </Label>
+
+    <TextField row="2"
+               hint="Enter a capital city"
+               [(ngModel)]="name"
+               class="search-input">
+    </TextField>
+
+    <Button row="3"
+            text="Search country"
+            (tap)="searchCapital()"
+            class="search-button">
+    </Button>
+
+    <StackLayout row="4">
+
+        <Label text="SEARCH RESULTS"
+               class="section-title">
+        </Label>
+
+        <Label [text]="message"
+               class="message"
+               textWrap="true">
+        </Label>
+
+    </StackLayout>
+
+    <ListView row="5"
+              [items]="countries"
+              class="results-list">
+
+        <ng-template let-item="item">
+
+            <StackLayout class="country-card">
+
+                <Label [text]="item.name"
+                       class="country-name">
+                </Label>
+
+                <Label [text]="'Capital: ' + item.capital"
+                       class="country-capital">
+                </Label>
+
+            </StackLayout>
+
+        </ng-template>
+
+    </ListView>
+
+</GridLayout>

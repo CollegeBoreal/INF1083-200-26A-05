@@ -92,7 +92,7 @@ export default function App() {
   }
 
   function addCustomFood(food) {
-    setCustomFoods((prev) => [...prev, food])
+    setCustomFoods((prev) => prev.some((item) => item.id === food.id) ? prev : [...prev, food])
     setToast(t('custom.saved'))
   }
 

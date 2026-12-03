@@ -1,8 +1,9 @@
-
 import { Component, OnInit } from '@angular/core'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
-import { Application } from '@nativescript/core'
-import { ApplicationSettings } from '@nativescript/core'
+import {
+  Application,
+  ApplicationSettings
+} from '@nativescript/core'
 
 interface Expense {
   id: number
@@ -23,36 +24,50 @@ export class SearchComponent implements OnInit {
   expenses: Expense[] = []
 
   title = ''
-  category = 'Fuel'
   amount = ''
 
-  categories = ['Fuel', 'Maintenance', 'Insurance', 'Repairs', 'Other']
+  categories = [
+    'Fuel',
+    'Maintenance',
+    'Insurance',
+    'Repairs',
+    'Parking',
+    'Car Wash',
+    'Other'
+  ]
 
-  totalExpenses = 0
-
-  constructor() {}
+  selectedCategoryIndex = 0
 
   ngOnInit(): void {
     this.loadExpenses()
   }
 
   loadExpenses(): void {
-    const saved = ApplicationSettings.getString('carcare_expenses', '[]')
+    const saved = ApplicationSettings.getString(
+      'carcare_expenses',
+      '[]'
+    )
 
     try {
       this.expenses = JSON.parse(saved) as Expense[]
     } catch {
       this.expenses = []
     }
+  }
 
-    this.calculateTotal()
+  get selectedCategory(): string {
+    return this.categories[this.selectedCategoryIndex] ?? 'Fuel'
   }
 
   addExpense(): void {
     const expenseAmount = Number(this.amount)
 
-    if (!this.title.trim() || !this.amount.trim() ||
-        !Number.isFinite(expenseAmount) || expenseAmount <= 0) {
+    if (
+      !this.title.trim() ||
+      !this.amount.trim() ||
+      !Number.isFinite(expenseAmount) ||
+      expenseAmount <= 0
+    ) {
       alert('Please enter a valid description and amount.')
       return
     }
@@ -60,21 +75,22 @@ export class SearchComponent implements OnInit {
     const expense: Expense = {
       id: Date.now(),
       title: this.title.trim(),
-      category: this.category,
+      category: this.selectedCategory,
       amount: expenseAmount,
-      date: new Date().toLocaleDateString()
+      date: new Date().toISOString()
     }
 
     this.expenses.unshift(expense)
 
     this.saveExpenses()
-
-    this.title = ''
-    this.amount = ''
+    this.resetForm()
   }
 
   deleteExpense(id: number): void {
-    this.expenses = this.expenses.filter(item => item.id !== id)
+    this.expenses = this.expenses.filter(
+      expense => expense.id !== id
+    )
+
     this.saveExpenses()
   }
 
@@ -83,19 +99,60 @@ export class SearchComponent implements OnInit {
       'carcare_expenses',
       JSON.stringify(this.expenses)
     )
-
-    this.calculateTotal()
   }
 
-  calculateTotal(): void {
-    this.totalExpenses = this.expenses.reduce(
-      (total, expense) => total + expense.amount,
+  resetForm(): void {
+    this.title = ''
+    this.amount = ''
+    this.selectedCategoryIndex = 0
+  }
+
+  get totalExpenses(): number {
+    return this.expenses.reduce(
+      (total, expense) =>
+        total + Number(expense.amount),
       0
     )
   }
 
+  get expenseCount(): number {
+    return this.expenses.length
+  }
+
+  get averageExpense(): number {
+    if (this.expenses.length === 0) {
+      return 0
+    }
+
+    return this.totalExpenses / this.expenses.length
+  }
+
+  get highestExpense(): number {
+    if (this.expenses.length === 0) {
+      return 0
+    }
+
+    return Math.max(
+      ...this.expenses.map(
+        expense => Number(expense.amount)
+      )
+    )
+  }
+
+  formatDate(date: string): string {
+    const parsedDate = new Date(date)
+
+    if (Number.isNaN(parsedDate.getTime())) {
+      return date
+    }
+
+    return parsedDate.toLocaleDateString()
+  }
+
   onDrawerButtonTap(): void {
-    const sideDrawer = <RadSideDrawer>Application.getRootView()
+    const sideDrawer =
+      <RadSideDrawer>Application.getRootView()
+
     sideDrawer.showDrawer()
   }
 }

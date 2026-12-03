@@ -5,5 +5,5 @@
 <StackLayout [formGroup]="signUpForm">
   <TextField formControlName="email" hint="Email" keyboardType="email"></TextField>
   <TextField formControlName="username" hint="Username"></TextField>
-  <Button text="sign up" (tap)="onButtonTap()"></Button>
+  <Button text="sign up" [isEnabled]="signUpForm.valid" (tap)="onButtonTap()"></Button>
 </StackLayout>

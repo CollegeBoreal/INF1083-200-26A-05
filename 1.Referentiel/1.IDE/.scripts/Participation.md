@@ -1,4 +1,4 @@
-# Participation au 01-12-2026 21:25
+# Participation au 03-12-2026 20:27
 
 | Table des matières            | Description                                             |
 |-------------------------------|---------------------------------------------------------|
@@ -31,7 +31,7 @@
 | 12 | [300151835](../300151835/README.md) :point_right: [benhammoucheliza928-eng](https://github.com/benhammoucheliza928-eng) <image src='https://avatars0.githubusercontent.com/u/255944310?s=460&v=4' width=20 height=20></image> | :x: | :x: |
 | 13 | [300153676](../300153676/README.md) :point_right: [lyes-ik](https://github.com/lyes-ik) <image src='https://avatars0.githubusercontent.com/u/255968971?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 14 | [300154023](../300154023/README.md) :point_right: [silaje123](https://github.com/silaje123) <image src='https://avatars0.githubusercontent.com/u/267740367?s=460&v=4' width=20 height=20></image> | :x: | :x: |
-| 15 | [300155086](../300155086/README.md) :point_right: [ynsakliii](https://github.com/ynsakliii) <image src='https://avatars0.githubusercontent.com/u/200866288?s=460&v=4' width=20 height=20></image> | :x: | :x: |
+| 15 | [300155086](../300155086/README.md) :point_right: [ynsakliii](https://github.com/ynsakliii) <image src='https://avatars0.githubusercontent.com/u/200866288?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :x: |
 | 16 | [300155109](../300155109/README.md) :point_right: [alexiakabore](https://github.com/alexiakabore) <image src='https://avatars0.githubusercontent.com/u/231572626?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 17 | [300155466](../300155466/README.md) :point_right: [rekhilahana34-tech](https://github.com/rekhilahana34-tech) <image src='https://avatars0.githubusercontent.com/u/232940163?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 18 | [300155524](../300155524/README.md) :point_right: [Berihan-1995](https://github.com/Berihan-1995) <image src='https://avatars0.githubusercontent.com/u/236676877?s=460&v=4' width=20 height=20></image> | :x: | :x: |

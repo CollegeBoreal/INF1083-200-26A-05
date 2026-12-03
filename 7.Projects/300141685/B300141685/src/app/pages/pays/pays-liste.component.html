@@ -1,0 +1,47 @@
+<ActionBar title="Pays d'Afrique" class="action-bar"></ActionBar>
+
+<GridLayout rows="auto, auto, auto, *, auto">
+  <SearchBar row="0" hint="Rechercher un pays ou une capitale…"
+             (textChange)="onRecherche($event)" (clear)="onEffacer()" class="recherche"></SearchBar>
+
+  <!-- Filtres par région -->
+  <ScrollView row="1" orientation="horizontal" scrollBarIndicatorVisible="false">
+    <StackLayout orientation="horizontal" class="puces">
+      @for (r of regions; track r) {
+        <Label [text]="r" (tap)="choisirRegion(r)" class="puce" [class.puce-active]="r === region"></Label>
+      }
+    </StackLayout>
+  </ScrollView>
+
+  @if (!chargement && !erreur) {
+    <Label row="2" [text]="filtres.length + ' résultat(s)  •  ' + (paysService.enLigne ? '🟢 API en ligne' : '🟠 mode hors ligne')" class="compteur"></Label>
+  }
+
+  @if (chargement) {
+    <ActivityIndicator row="3" busy="true" class="chargement" verticalAlignment="top"></ActivityIndicator>
+  }
+
+  @if (erreur) {
+    <StackLayout row="3" class="carte" verticalAlignment="top">
+      <Label [text]="erreur" textWrap="true" class="texte-erreur"></Label>
+      <Button text="Réessayer" (tap)="charger()" class="bouton bouton-principal"></Button>
+    </StackLayout>
+  }
+
+  @if (!chargement && !erreur) {
+    <ListView row="3" [items]="filtres" (itemTap)="ouvrir($event)" class="liste">
+      <ng-template let-p="item">
+        <GridLayout columns="70, *, auto" class="ligne">
+          <Image col="0" [src]="p.drapeau" width="56" height="38" stretch="aspectFill" class="drapeau-mini"></Image>
+          <StackLayout col="1" verticalAlignment="center">
+            <Label [text]="p.nom" class="ligne-titre"></Label>
+            <Label [text]="'🏛️ ' + p.capitale + '  •  ' + p.sousRegion" class="ligne-sous"></Label>
+          </StackLayout>
+          <Label col="2" [text]="favoris.estFavori(p.code) ? '❤️' : '›'" class="ligne-fleche"></Label>
+        </GridLayout>
+      </ng-template>
+    </ListView>
+  }
+
+  <app-nav row="4" actif="pays"></app-nav>
+</GridLayout>

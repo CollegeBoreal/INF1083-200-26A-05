@@ -1,35 +1,45 @@
-<ActionBar class="action-bar">
-  <NavigationButton visibility="hidden"></NavigationButton>
+<ActionBar title="Expenses">
+  <NavigationButton
+    ios:visibility="collapsed"
+    icon="res://menu"
+    (tap)="onDrawerButtonTap()">
+  </NavigationButton>
 
-  <GridLayout columns="50, *">
-    <Label
-      class="fas menu-icon"
-      text="&#xf0c9;"
-      (tap)="onDrawerButtonTap()">
-    </Label>
-
-    <Label
-      col="1"
-      class="action-bar-title"
-      text="Expenses">
-    </Label>
-  </GridLayout>
+  <ActionItem
+    icon="res://menu"
+    android:visibility="collapsed"
+    ios.position="left"
+    (tap)="onDrawerButtonTap()">
+  </ActionItem>
 </ActionBar>
 
 <ScrollView>
   <StackLayout class="expenses-page">
 
-    <Label text="💰 Expenses" class="brand-title"></Label>
+    <!-- HEADER -->
+    <Label
+      text="CARCARE"
+      class="brand-title">
+    </Label>
 
     <Label
-      text="Track every dollar spent on your vehicle."
-      textWrap="true"
+      text="Track and manage your vehicle expenses."
       class="subtitle">
     </Label>
 
-    <!-- TOTAL -->
-    <StackLayout class="total-card">
-      <Label text="TOTAL EXPENSES" class="section-label"></Label>
+
+    <!-- EXPENSE OVERVIEW -->
+    <Label
+      text="Expense Overview"
+      class="section-title">
+    </Label>
+
+    <StackLayout class="summary-card">
+
+      <Label
+        text="TOTAL EXPENSES"
+        class="section-label">
+      </Label>
 
       <Label
         [text]="'$' + totalExpenses.toFixed(2)"
@@ -37,71 +47,94 @@
       </Label>
 
       <Label
-        text="All recorded expenses • CAD"
-        class="card-description">
+        [text]="expenseCount + ' expense(s) recorded'"
+        class="summary-description">
       </Label>
+
     </StackLayout>
 
+
+    <!-- STATISTICS -->
+    <GridLayout
+      columns="*, *"
+      class="stats-grid">
+
+      <StackLayout
+        col="0"
+        class="stat-card">
+
+        <Label
+          text="AVERAGE"
+          class="stat-label">
+        </Label>
+
+        <Label
+          [text]="'$' + averageExpense.toFixed(2)"
+          class="stat-value">
+        </Label>
+
+      </StackLayout>
+
+      <StackLayout
+        col="1"
+        class="stat-card">
+
+        <Label
+          text="HIGHEST"
+          class="stat-label">
+        </Label>
+
+        <Label
+          [text]="'$' + highestExpense.toFixed(2)"
+          class="stat-value">
+        </Label>
+
+      </StackLayout>
+
+    </GridLayout>
+
+
     <!-- ADD EXPENSE -->
-    <Label text="Add New Expense" class="section-title"></Label>
+    <Label
+      text="Add Expense"
+      class="section-title">
+    </Label>
 
-    <StackLayout class="form-card">
+    <StackLayout class="expense-form">
 
-      <Label text="DESCRIPTION" class="field-label"></Label>
+      <Label
+        text="DESCRIPTION"
+        class="field-label">
+      </Label>
 
       <TextField
-        hint="Example: Shell gasoline"
         [(ngModel)]="title"
+        hint="Example: Gas Station"
         class="expense-input">
       </TextField>
 
-      <Label text="CATEGORY" class="field-label"></Label>
-
-      <WrapLayout class="category-list">
-
-        <Button
-          text="Fuel"
-          class="category-button"
-          (tap)="category = 'Fuel'">
-        </Button>
-
-        <Button
-          text="Maintenance"
-          class="category-button"
-          (tap)="category = 'Maintenance'">
-        </Button>
-
-        <Button
-          text="Insurance"
-          class="category-button"
-          (tap)="category = 'Insurance'">
-        </Button>
-
-        <Button
-          text="Repairs"
-          class="category-button"
-          (tap)="category = 'Repairs'">
-        </Button>
-
-        <Button
-          text="Other"
-          class="category-button"
-          (tap)="category = 'Other'">
-        </Button>
-
-      </WrapLayout>
 
       <Label
-        [text]="'Selected: ' + category"
-        class="selected-category">
+        text="CATEGORY"
+        class="field-label">
       </Label>
 
-      <Label text="AMOUNT (CAD)" class="field-label"></Label>
+      <ListPicker
+        [items]="categories"
+        [(ngModel)]="selectedCategoryIndex"
+        class="category-picker">
+      </ListPicker>
+
+
+      <Label
+        text="AMOUNT ($)"
+        class="field-label">
+      </Label>
 
       <TextField
-        hint="Enter amount"
-        keyboardType="decimal"
         [(ngModel)]="amount"
+        hint="Example: 75.50"
+        keyboardType="number"
         class="expense-input">
       </TextField>
 
@@ -113,84 +146,101 @@
 
     </StackLayout>
 
-    <!-- HISTORY -->
-    <GridLayout columns="*, auto" class="history-heading">
 
-      <Label
-        text="Expense History"
-        class="section-title">
-      </Label>
+    <!-- EXPENSE HISTORY -->
+    <Label
+      text="Expense History"
+      class="section-title">
+    </Label>
 
-      <Label
-        col="1"
-        [text]="expenses.length + ' items'"
-        class="history-count">
-      </Label>
 
-    </GridLayout>
-
-    <!-- EMPTY -->
+    <!-- EMPTY STATE -->
     <StackLayout
       *ngIf="expenses.length === 0"
       class="empty-card">
 
-      <Label text="📭" class="empty-icon"></Label>
-
       <Label
         text="No expenses yet"
-        class="empty-title">
+        class="expense-title">
       </Label>
 
       <Label
-        text="Your vehicle expenses will appear here."
+        text="Add your first vehicle expense using the form above."
         textWrap="true"
-        class="card-description">
+        class="expense-description">
       </Label>
 
     </StackLayout>
+
 
     <!-- EXPENSE LIST -->
     <StackLayout
       *ngFor="let expense of expenses"
       class="expense-card">
 
-      <GridLayout columns="*, auto" rows="auto, auto">
+      <GridLayout
+        columns="*, auto">
 
         <Label
-          row="0"
           col="0"
           [text]="expense.title"
-          class="expense-name">
+          class="expense-title">
         </Label>
 
         <Label
-          row="0"
           col="1"
           [text]="'$' + expense.amount.toFixed(2)"
-          class="expense-price">
+          class="expense-amount">
         </Label>
-
-        <Label
-          row="1"
-          col="0"
-          [text]="expense.category + ' • ' + expense.date"
-          class="expense-details">
-        </Label>
-
-        <Button
-          row="1"
-          col="1"
-          text="DELETE"
-          (tap)="deleteExpense(expense.id)"
-          class="delete-button">
-        </Button>
 
       </GridLayout>
 
+      <GridLayout
+        columns="*, auto">
+
+        <Label
+          col="0"
+          [text]="expense.category"
+          class="expense-category">
+        </Label>
+
+        <Label
+          col="1"
+          [text]="formatDate(expense.date)"
+          class="expense-date">
+        </Label>
+
+      </GridLayout>
+
+      <Button
+        text="DELETE"
+        (tap)="deleteExpense(expense.id)"
+        class="delete-button">
+      </Button>
+
     </StackLayout>
 
+
+    <!-- INFORMATION -->
+    <StackLayout class="expense-tip">
+
+      <Label
+        text="💡 Dynamic Expense Tracking"
+        class="expense-title">
+      </Label>
+
+      <Label
+        text="Every expense is stored locally. Total, average and highest expenses are calculated automatically from your data."
+        textWrap="true"
+        class="expense-description">
+      </Label>
+
+    </StackLayout>
+
+
+    <!-- FOOTER -->
     <Label
-      text="CARCARE • DRIVE WITH CONFIDENCE"
+      text="CARCARE • SMART VEHICLE MANAGEMENT"
       class="footer-text">
     </Label>
 

@@ -1,0 +1,33 @@
+<GridLayout rows="*, auto">
+
+    <page-router-outlet row="0"></page-router-outlet>
+
+    <GridLayout row="1" columns="*,*,*" backgroundColor="#1976D2">
+
+        <Button
+            col="0"
+            text="Accueil"
+            color="white"
+            backgroundColor="#1976D2"
+            (tap)="goTo('/home')">
+        </Button>
+
+        <Button
+            col="1"
+            text="Mes tâches"
+            color="white"
+            backgroundColor="#1976D2"
+            (tap)="goTo('/tasks')">
+        </Button>
+
+        <Button
+            col="2"
+            text="Exemples"
+            color="white"
+            backgroundColor="#1976D2"
+            (tap)="goTo('/examples')">
+        </Button>
+
+    </GridLayout>
+
+</GridLayout>

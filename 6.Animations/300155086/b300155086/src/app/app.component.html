@@ -1,0 +1,199 @@
+
+<RadSideDrawer [drawerTransition]="sideDrawerTransition"
+               drawerLocation="Left"
+               drawerContentSize="290">
+
+    <GridLayout tkDrawerContent
+                rows="auto, *, auto"
+                backgroundColor="#11111B">
+
+        <!-- Logo et image -->
+
+        <StackLayout row="0" padding="20">
+
+            <Image src="~/assets/images/saturn.png"
+                   height="140"
+                   stretch="aspectFill"
+                   borderRadius="15">
+            </Image>
+
+            <Label text="O R B I T"
+                   color="#A78BFA"
+                   fontSize="25"
+                   fontWeight="bold"
+                   marginTop="18">
+            </Label>
+
+            <Label text="Beyond the Earth"
+                   color="#A1A1AA"
+                   fontSize="13"
+                   marginTop="5">
+            </Label>
+
+            <StackLayout height="1"
+                         backgroundColor="#292938"
+                         marginTop="20">
+            </StackLayout>
+
+        </StackLayout>
+
+        <!-- Menu de navigation -->
+
+        <ScrollView row="1">
+
+            <StackLayout padding="0 15">
+
+                <Label text="NAVIGATION"
+                       color="#A78BFA"
+                       fontSize="11"
+                       margin="5 12 15 12">
+                </Label>
+
+                <!-- Home -->
+
+                <GridLayout columns="40, *"
+                            class="orbit-menu"
+                            [class.orbit-selected]="isComponentSelected('/home')"
+                            (tap)="onNavItemTap('/home')">
+
+                    <Label col="0" text="&#xf015;"
+                           class="orbit-icon">
+                    </Label>
+
+                    <Label col="1" text="Home"
+                           class="orbit-label">
+                    </Label>
+
+                </GridLayout>
+
+                <!-- Mission -->
+
+                <GridLayout columns="40, *"
+                            class="orbit-menu"
+                            [class.orbit-selected]="isComponentSelected('/browse')"
+                            (tap)="onNavItemTap('/browse')">
+
+                    <Label col="0" text="&#xf135;"
+                           class="orbit-icon">
+                    </Label>
+
+                    <Label col="1" text="Mission"
+                           class="orbit-label">
+                    </Label>
+
+                </GridLayout>
+
+                <!-- Explore -->
+
+                <GridLayout columns="40, *"
+                            class="orbit-menu"
+                            [class.orbit-selected]="isComponentSelected('/search')"
+                            (tap)="onNavItemTap('/search')">
+
+                    <Label col="0" text="&#xf002;"
+                           class="orbit-icon">
+                    </Label>
+
+                    <Label col="1" text="Explore"
+                           class="orbit-label">
+                    </Label>
+
+                </GridLayout>
+
+                <!-- Planets -->
+
+                <GridLayout columns="40, *"
+                            class="orbit-menu"
+                            [class.orbit-selected]="isComponentSelected('/featured')"
+                            (tap)="onNavItemTap('/featured')">
+
+                    <Label col="0" text="&#xf0ac;"
+                           class="orbit-icon">
+                    </Label>
+
+                    <Label col="1" text="Planets"
+                           class="orbit-label">
+                    </Label>
+
+                </GridLayout>
+
+                <!-- About -->
+
+                <GridLayout columns="40, *"
+                            class="orbit-menu"
+                            [class.orbit-selected]="isComponentSelected('/settings')"
+                            (tap)="onNavItemTap('/settings')">
+
+                    <Label col="0" text="&#xf05a;"
+                           class="orbit-icon">
+                    </Label>
+
+                    <Label col="1" text="About"
+                           class="orbit-label">
+                    </Label>
+
+                </GridLayout>
+
+            </StackLayout>
+
+        </ScrollView>
+
+        <!-- Informations du développeur -->
+
+        <StackLayout row="2" padding="20">
+
+            <StackLayout height="1"
+                         backgroundColor="#292938"
+                         marginBottom="15">
+            </StackLayout>
+
+            <GridLayout columns="50, *">
+
+                <Label col="0"
+                       text="TA"
+                       width="40"
+                       height="40"
+                       backgroundColor="#292044"
+                       color="#A78BFA"
+                       borderRadius="20"
+                       fontSize="16"
+                       fontWeight="bold"
+                       textAlignment="center"
+                       verticalAlignment="center">
+                </Label>
+
+                <StackLayout col="1">
+
+                    <Label text="Tarek Akli"
+                           color="white"
+                           fontSize="16"
+                           fontWeight="bold">
+                    </Label>
+
+                    <Label text="300155086"
+                           color="#A1A1AA"
+                           fontSize="12">
+                    </Label>
+
+                </StackLayout>
+
+            </GridLayout>
+
+            <Label text="ORBIT EXPLORER • V1.0"
+                   color="#A78BFA"
+                   fontSize="10"
+                   textAlignment="center"
+                   marginTop="20">
+            </Label>
+
+        </StackLayout>
+
+    </GridLayout>
+
+    <GridLayout tkMainContent>
+
+        <page-router-outlet></page-router-outlet>
+
+    </GridLayout>
+
+</RadSideDrawer>
