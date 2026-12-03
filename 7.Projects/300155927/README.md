@@ -30,17 +30,7 @@ La **répartition** montre où est placé l'argent :
 - 🟠 Crypto — 15,9 %
 - ⚪ Liquidités — 12,3 %
 
-
-
-![Présentation du projet](images/etape-01-presentation.png)
-
-
-
-
-
-
-![Présentation du projet](images/etape-01(1)-presentation.png)
-
+![Présentation du projet](images/etape-01-presentation-projet.png)
 ### 2️⃣ 📊 Marchés
 
 L'écran **Marchés** montre les indices, avec les prix en direct :
