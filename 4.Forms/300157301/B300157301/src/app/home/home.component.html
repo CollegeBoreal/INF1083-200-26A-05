@@ -1,0 +1,25 @@
+
+<ActionBar>
+  <Label text="Formulaire d'inscription"></Label>
+</ActionBar>
+
+<StackLayout [formGroup]="signUpForm" class="p-4">
+  <TextField
+    formControlName="email"
+    hint="Email"
+    keyboardType="email"
+    class="border-b m-2 p-2">
+  </TextField>
+
+  <TextField
+    formControlName="username"
+    hint="Username"
+    class="border-b m-2 p-2">
+  </TextField>
+
+  <Button
+    text="Sign up"
+    (tap)="onButtonTap()"
+    class="btn btn-primary m-2">
+  </Button>
+</StackLayout>
