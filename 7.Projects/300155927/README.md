@@ -22,7 +22,7 @@ Un investisseur débutant passe souvent d'une application à l'autre pour voir s
 
 ### 1️⃣ 💼 Portefeuille
 
-L'écran d'accueil montre la **valeur totale du portefeuille** (par exemple 18550.03 $), ce qui a bougé aujourd'hui (−20,62 $, −0,13 %), un graphique (périodes 1S, 1M, 3M, 1A), le **gain total** (+3 553,03 $, +27,93 %) et les **liquidités** disponibles pour investir (2 273,54 $).
+L'écran d'accueil montre la **valeur totale du portefeuille** (par exemple 18550.03$), ce qui a bougé aujourd'hui (−20,62 $, −0,13 %), un graphique (périodes 1S, 1M, 3M, 1A), le **gain total** (+3 553,03 $, +27,93 %) et les **liquidités** disponibles pour investir (2 273,54 $).
 
 La **répartition** montre où est placé l'argent :
 - 🟢 Actions — 50,4 %
