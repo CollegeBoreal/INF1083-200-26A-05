@@ -1,0 +1,12 @@
+<h1>{{titre}}</h1>
+<button (click)="saluer()">
+  Cliquez-moi
+</button>
+
+<h2>Liste des utilisateurs</h2>
+
+<ul>
+  @for (nom of noms; track nom) {
+    <li>{{ nom }}</li>
+  }
+</ul>
