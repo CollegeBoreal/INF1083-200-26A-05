@@ -1,0 +1,152 @@
+
+
+<ActionBar backgroundColor="#09090F" color="white">
+
+    <NavigationButton visibility="collapsed"></NavigationButton>
+
+    <GridLayout columns="45, *" width="100%">
+
+        <StackLayout col="0"
+                     width="40"
+                     height="44"
+                     padding="7 5"
+                     verticalAlignment="center"
+                     (tap)="onDrawerButtonTap()">
+
+            <StackLayout width="22"
+                         height="3"
+                         backgroundColor="#A78BFA"
+                         borderRadius="2"
+                         horizontalAlignment="left"
+                         marginTop="6">
+            </StackLayout>
+
+            <StackLayout width="14"
+                         height="3"
+                         backgroundColor="#A78BFA"
+                         borderRadius="2"
+                         horizontalAlignment="left"
+                         marginTop="7">
+            </StackLayout>
+
+        </StackLayout>
+
+    </GridLayout>
+
+</ActionBar>
+
+<ScrollView backgroundColor="#09090F">
+
+    <StackLayout padding="25">
+
+        <Label text="OUR SOLAR SYSTEM"
+               color="#A78BFA"
+               fontSize="14"
+               fontWeight="bold">
+        </Label>
+
+        <Label text="Meet the Planets."
+               color="white"
+               fontSize="30"
+               fontWeight="bold"
+               marginTop="10">
+        </Label>
+
+        <Label text="Eight planets. One dwarf planet. An extraordinary universe."
+               color="#A1A1AA"
+               textWrap="true"
+               marginTop="10"
+               marginBottom="25">
+        </Label>
+
+        <StackLayout *ngFor="let planet of planets"
+             backgroundColor="#181824"
+             borderRadius="20"
+             padding="15"
+             marginBottom="20">
+
+           <Image [src]="'~/assets/planets/' + planet.name.toLowerCase() + '.png'"
+       width="100%"
+       height="260"
+       stretch="aspectFill"
+       borderRadius="16"
+       marginBottom="20">
+</Image>
+
+            <Label [text]="planet.name"
+                   color="white"
+                   fontSize="26"
+                   fontWeight="bold">
+            </Label>
+
+            <Label [text]="planet.type"
+                   color="#A78BFA"
+                   fontSize="13"
+                   marginTop="5">
+            </Label>
+
+            <Label [text]="planet.description"
+                   color="#A1A1AA"
+                   fontSize="14"
+                   textWrap="true"
+                   marginTop="15"
+                   marginBottom="20">
+            </Label>
+
+            <GridLayout columns="*, *">
+
+                <StackLayout col="0"
+                             backgroundColor="#09090F"
+                             borderRadius="10"
+                             padding="12"
+                             marginRight="5">
+
+                    <Label text="DIAMETER"
+                           color="#A1A1AA"
+                           fontSize="10">
+                    </Label>
+
+                    <Label [text]="planet.diameter"
+                           color="#A78BFA"
+                           fontSize="17"
+                           fontWeight="bold"
+                           marginTop="5">
+                    </Label>
+
+                </StackLayout>
+
+                <StackLayout col="1"
+                             backgroundColor="#09090F"
+                             borderRadius="10"
+                             padding="12"
+                             marginLeft="5">
+
+                    <Label text="ORBITAL PERIOD"
+                           color="#A1A1AA"
+                           fontSize="10">
+                    </Label>
+
+                    <Label [text]="planet.orbit"
+                           color="#A78BFA"
+                           fontSize="17"
+                           fontWeight="bold"
+                           marginTop="5">
+                    </Label>
+
+                </StackLayout>
+
+            </GridLayout>
+
+        </StackLayout>
+
+        <Label text="ORBIT EXPLORER • SOLAR SYSTEM"
+               color="#A78BFA"
+               fontSize="11"
+               textAlignment="center"
+               marginTop="15"
+               marginBottom="20">
+        </Label>
+
+    </StackLayout>
+
+</ScrollView>
