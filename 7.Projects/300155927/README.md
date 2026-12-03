@@ -32,7 +32,7 @@ La **répartition** montre où est placé l'argent :
 
 En bas, **Mes positions (6)** liste les placements, par exemple iShares Core Equity et Bitcoin.
 
-![Présentation du projet](images/etape-01-presentation-projet.png)
+![Présentation du projet](images/etape-01-presentation.png)
 
 ### 2️⃣ 📊 Marchés
 
