@@ -36,6 +36,9 @@ En bas, **Mes positions (6)** liste les placements, par exemple iShares Core Equ
 
 
 
+
+
+
 ![Présentation du projet](images/etape-01(1)-presentation.png)
 
 ### 2️⃣ 📊 Marchés
