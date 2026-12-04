@@ -1,0 +1,21 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="✨ Aurore boréale" colSpan="2"></Label>
+    <Label
+      class="fas"
+      text="&#xf0c9;"
+      accessibilityLabel="Ouvrir le menu"
+      (tap)="onDrawerButtonTap()"
+    ></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout>
+  <Button
+    text="🌌 Aurore"
+    class="background"
+    horizontalAlignment="center"
+    verticalAlignment="center"
+  ></Button>
+</GridLayout>

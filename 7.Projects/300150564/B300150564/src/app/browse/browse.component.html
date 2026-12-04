@@ -1,90 +1,324 @@
+<ActionBar title="Maintenance">
+  <NavigationButton
+    ios:visibility="collapsed"
+    icon="res://menu"
+    (tap)="onDrawerButtonTap()">
+  </NavigationButton>
 
-<ActionBar class="action-bar">
-  <NavigationButton visibility="hidden"></NavigationButton>
-  <GridLayout columns="50, *">
-    <Label class="fas menu-icon" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
-    <Label col="1" class="action-bar-title" text="Maintenance"></Label>
-  </GridLayout>
+  <ActionItem
+    icon="res://menu"
+    android:visibility="collapsed"
+    ios.position="left"
+    (tap)="onDrawerButtonTap()">
+  </ActionItem>
 </ActionBar>
 
 <ScrollView>
   <StackLayout class="maintenance-page">
 
-    <Label text="🔧 Maintenance" class="brand-title"></Label>
-    <Label text="Keep your Porsche in perfect condition." class="subtitle"></Label>
+    <!-- HEADER -->
+    <Label
+      text="CARCARE"
+      class="brand-title">
+    </Label>
 
-    <StackLayout class="maintenance-summary">
-      <Label text="NEXT SCHEDULED SERVICE" class="section-label"></Label>
-      <Label text="Oil Change" class="vehicle-name"></Label>
-      <Label text="30,000 km" class="service-km"></Label>
-      <Label text="1,550 km remaining" class="service-remaining"></Label>
-    </StackLayout>
+    <Label
+      text="Keep your vehicle healthy and road-ready."
+      class="subtitle">
+    </Label>
 
-    <Label text="Maintenance Checklist" class="section-title"></Label>
 
-    <StackLayout class="service-card">
-      <GridLayout columns="55, *, auto">
-        <Label col="0" text="🛢️" class="service-icon"></Label>
-        <StackLayout col="1">
-          <Label text="Oil Change" class="service-name"></Label>
-          <Label text="Engine oil and filter replacement" textWrap="true" class="service-description"></Label>
-        </StackLayout>
-        <Label col="2" text="UPCOMING" class="status-upcoming"></Label>
-      </GridLayout>
-    </StackLayout>
+    <!-- CURRENT VEHICLE -->
+    <StackLayout
+      *ngIf="vehicle"
+      class="maintenance-summary">
 
-    <StackLayout class="service-card">
-      <GridLayout columns="55, *, auto">
-        <Label col="0" text="🛞" class="service-icon"></Label>
-        <StackLayout col="1">
-          <Label text="Tire Rotation" class="service-name"></Label>
-          <Label text="Tire inspection and rotation" textWrap="true" class="service-description"></Label>
-        </StackLayout>
-        <Label col="2" text="PENDING" class="status-pending"></Label>
-      </GridLayout>
-    </StackLayout>
-
-    <StackLayout class="service-card">
-      <GridLayout columns="55, *, auto">
-        <Label col="0" text="🛑" class="service-icon"></Label>
-        <StackLayout col="1">
-          <Label text="Brake Inspection" class="service-name"></Label>
-          <Label text="Brake pads and disc inspection" textWrap="true" class="service-description"></Label>
-        </StackLayout>
-        <Label col="2" text="PENDING" class="status-pending"></Label>
-      </GridLayout>
-    </StackLayout>
-
-    <StackLayout class="service-card">
-      <GridLayout columns="55, *, auto">
-        <Label col="0" text="🔋" class="service-icon"></Label>
-        <StackLayout col="1">
-          <Label text="Battery Check" class="service-name"></Label>
-          <Label text="Battery health and voltage test" textWrap="true" class="service-description"></Label>
-        </StackLayout>
-        <Label col="2" text="PENDING" class="status-pending"></Label>
-      </GridLayout>
-    </StackLayout>
-
-    <StackLayout class="service-card">
-      <GridLayout columns="55, *, auto">
-        <Label col="0" text="💨" class="service-icon"></Label>
-        <StackLayout col="1">
-          <Label text="Air Filter" class="service-name"></Label>
-          <Label text="Engine air filter replacement" textWrap="true" class="service-description"></Label>
-        </StackLayout>
-        <Label col="2" text="PENDING" class="status-pending"></Label>
-      </GridLayout>
-    </StackLayout>
-
-    <StackLayout class="maintenance-tip">
-      <Label text="💡 Maintenance Tip" class="activity-title"></Label>
       <Label
-        text="Regular maintenance helps improve vehicle performance, safety and reliability."
+        text="CURRENT VEHICLE"
+        class="section-label">
+      </Label>
+
+      <Label
+        [text]="vehicleName"
+        class="vehicle-name">
+      </Label>
+
+      <Label
+        [text]="currentMileage.toLocaleString() + ' km'"
+        class="service-km">
+      </Label>
+
+      <Label
+        text="Current mileage"
+        class="service-remaining">
+      </Label>
+
+    </StackLayout>
+
+
+    <!-- NO VEHICLE -->
+    <StackLayout
+      *ngIf="!vehicle"
+      class="maintenance-summary">
+
+      <Label
+        text="NO VEHICLE"
+        class="section-label">
+      </Label>
+
+      <Label
+        text="No vehicle selected"
+        class="vehicle-name">
+      </Label>
+
+      <Label
+        text="Add a vehicle from My Vehicles to calculate maintenance automatically."
+        textWrap="true"
+        class="service-remaining">
+      </Label>
+
+    </StackLayout>
+
+
+    <!-- NEXT SERVICE -->
+    <StackLayout
+      *ngIf="nextService"
+      class="maintenance-summary">
+
+      <Label
+        text="NEXT SERVICE"
+        class="section-label">
+      </Label>
+
+      <Label
+        [text]="nextService.name"
+        class="vehicle-name">
+      </Label>
+
+      <Label
+        [text]="nextService.targetKm.toLocaleString() + ' km'"
+        class="service-km">
+      </Label>
+
+      <Label
+        [text]="remainingKm.toLocaleString() + ' km remaining'"
+        class="service-remaining">
+      </Label>
+
+    </StackLayout>
+
+
+    <!-- OVERVIEW -->
+    <Label
+      text="Maintenance Overview"
+      class="section-title">
+    </Label>
+
+    <GridLayout
+      columns="*, *"
+      class="vehicle-actions">
+
+      <StackLayout
+        col="0"
+        class="service-card">
+
+        <Label
+          text="PENDING"
+          class="section-label">
+        </Label>
+
+        <Label
+          [text]="pendingCount"
+          class="service-km">
+        </Label>
+
+      </StackLayout>
+
+      <StackLayout
+        col="1"
+        class="service-card">
+
+        <Label
+          text="COMPLETED"
+          class="section-label">
+        </Label>
+
+        <Label
+          [text]="completedCount"
+          class="service-km">
+        </Label>
+
+      </StackLayout>
+
+    </GridLayout>
+
+
+    <!-- CHECKLIST -->
+    <Label
+      text="Maintenance Checklist"
+      class="section-title">
+    </Label>
+
+    <StackLayout
+      *ngFor="let service of services"
+      class="service-card">
+
+      <GridLayout
+        columns="*, auto">
+
+        <StackLayout col="0">
+
+          <Label
+            [text]="service.name"
+            class="service-name">
+          </Label>
+
+          <Label
+            [text]="service.description"
+            textWrap="true"
+            class="service-description">
+          </Label>
+
+        </StackLayout>
+
+        <Label
+          col="1"
+          [text]="getServiceStatus(service)"
+          [class.status-upcoming]="getServiceStatus(service) === 'UPCOMING'"
+          [class.status-pending]="getServiceStatus(service) === 'PENDING'"
+          [class.status-completed]="getServiceStatus(service) === 'COMPLETED'"
+          [class.status-overdue]="getServiceStatus(service) === 'OVERDUE'"
+          class="service-status">
+        </Label>
+
+      </GridLayout>
+
+
+      <!-- TARGET KM -->
+      <Label
+        [text]="'Target: ' + service.targetKm.toLocaleString() + ' km'"
+        class="service-km">
+      </Label>
+
+      <Label
+        *ngIf="!service.completed && service.targetKm >= currentMileage"
+        [text]="getRemainingKm(service).toLocaleString() + ' km remaining'"
+        class="service-remaining">
+      </Label>
+
+      <Label
+        *ngIf="!service.completed && service.targetKm < currentMileage"
+        [text]="(currentMileage - service.targetKm).toLocaleString() + ' km overdue'"
+        class="service-remaining">
+      </Label>
+
+      <Label
+        *ngIf="service.completed"
+        text="Maintenance completed"
+        class="service-remaining">
+      </Label>
+
+
+      <!-- ACTIONS -->
+      <GridLayout
+        columns="*, *"
+        class="vehicle-actions">
+
+        <Button
+          col="0"
+          [text]="service.completed ? 'MARK PENDING' : 'MARK COMPLETE'"
+          (tap)="toggleCompleted(service)"
+          class="edit-button">
+        </Button>
+
+        <Button
+          col="1"
+          text="DELETE"
+          (tap)="deleteService(service.id)"
+          class="delete-button">
+        </Button>
+
+      </GridLayout>
+
+    </StackLayout>
+
+
+    <!-- ADD MAINTENANCE -->
+    <Label
+      text="Add Maintenance"
+      class="section-title">
+    </Label>
+
+    <StackLayout class="service-card">
+
+      <Label
+        text="SERVICE NAME"
+        class="section-label">
+      </Label>
+
+      <TextField
+        [(ngModel)]="serviceName"
+        hint="Example: Coolant Check"
+        class="vehicle-input">
+      </TextField>
+
+
+      <Label
+        text="DESCRIPTION"
+        class="section-label">
+      </Label>
+
+      <TextField
+        [(ngModel)]="serviceDescription"
+        hint="Example: Inspect coolant level"
+        class="vehicle-input">
+      </TextField>
+
+
+      <Label
+        text="TARGET MILEAGE (KM)"
+        class="section-label">
+      </Label>
+
+      <TextField
+        [(ngModel)]="serviceTargetKm"
+        hint="Example: 36000"
+        keyboardType="number"
+        class="vehicle-input">
+      </TextField>
+
+
+      <Button
+        text="+ ADD MAINTENANCE"
+        (tap)="addService()"
+        class="add-button">
+      </Button>
+
+    </StackLayout>
+
+
+    <!-- INFORMATION -->
+    <StackLayout class="maintenance-tip">
+
+      <Label
+        text="💡 Dynamic Maintenance"
+        class="activity-title">
+      </Label>
+
+      <Label
+        text="Maintenance status and remaining distance are calculated automatically using your vehicle's current mileage."
         textWrap="true"
         class="activity-description">
       </Label>
+
     </StackLayout>
+
+
+    <!-- FOOTER -->
+    <Label
+      text="CARCARE • SMART VEHICLE MANAGEMENT"
+      class="footer-text">
+    </Label>
 
   </StackLayout>
 </ScrollView>

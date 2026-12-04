@@ -46,46 +46,42 @@ class Store extends Observable {
     }
 
     async mettreAJourCrypto() {
+    try {
 
-        try {
+        const prix = await obtenirPrixCrypto();
 
-            const prix = await obtenirPrixCrypto();
+        if (!prix) {
+            return;
+        }
 
-            if (!prix) {
+        const mettreAJourHistorique = (ticker, valeur) => {
+            if (!this.marche[ticker] || valeur === undefined) {
                 return;
             }
 
-            if (this.marche.BTC && prix.bitcoin) {
+            const historique = this.marche[ticker].historique;
 
-                const historiqueBTC = this.marche.BTC.historique;
+            historique.push(valeur);
 
-                historiqueBTC.push(prix.bitcoin.usd);
-
-                if (historiqueBTC.length > 366) {
-                    historiqueBTC.shift();
-                }
+            if (historique.length > 366) {
+                historique.shift();
             }
+        };
 
-            if (this.marche.ETH && prix.ethereum) {
+        mettreAJourHistorique("BTC", prix.bitcoin?.usd);
+        mettreAJourHistorique("ETH", prix.ethereum?.usd);
+        mettreAJourHistorique("SOL", prix.solana?.usd);
+        mettreAJourHistorique("XRP", prix.ripple?.usd);
+        mettreAJourHistorique("ADA", prix.cardano?.usd);
 
-                const historiqueETH = this.marche.ETH.historique;
+        this.set("version", this.version + 1);
 
-                historiqueETH.push(prix.ethereum.usd);
+    } catch (err) {
 
-                if (historiqueETH.length > 366) {
-                    historiqueETH.shift();
-                }
-            }
+        console.log("Erreur mise à jour crypto :", err);
 
-            this.set('version', this.version + 1);
-
-        } catch (err) {
-
-            console.log('Erreur mise à jour crypto :', err);
-
-        }
     }
-
+}
     demarrer() {
 
         if (this.minuterie) {

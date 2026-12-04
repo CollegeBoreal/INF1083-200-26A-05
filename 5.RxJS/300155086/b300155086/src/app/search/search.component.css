@@ -1,0 +1,81 @@
+.page {
+    background-color: #09090F;
+    padding: 20;
+}
+
+.action-bar {
+    background-color: #09090F;
+    color: #A78BFA;
+}
+
+.title {
+    color: #A78BFA;
+    font-size: 28;
+    font-weight: bold;
+    margin-top: 20;
+    margin-bottom: 10;
+}
+
+.subtitle {
+    color: #A1A1AA;
+    font-size: 14;
+    margin-bottom: 30;
+}
+
+.search-input {
+    background-color: #191722;
+    color: #FFFFFF;
+    placeholder-color: #A1A1AA;
+    border-color: #7C3AED;
+    border-width: 1;
+    border-radius: 15;
+    padding: 15;
+    font-size: 16;
+    margin-bottom: 15;
+}
+
+.search-button {
+    background-color: #7C3AED;
+    color: #FFFFFF;
+    border-radius: 15;
+    font-size: 16;
+    font-weight: bold;
+    height: 55;
+    margin-bottom: 25;
+}
+
+.section-title {
+    color: #A78BFA;
+    font-size: 13;
+    font-weight: bold;
+    margin-bottom: 15;
+}
+
+.results-list {
+    background-color: #09090F;
+    separator-color: transparent;
+}
+
+.country-card {
+    background-color: #191722;
+    border-radius: 15;
+    padding: 20;
+    margin-bottom: 12;
+}
+
+.country-name {
+    color: #FFFFFF;
+    font-size: 23;
+    font-weight: bold;
+}
+
+.country-capital {
+    color: #A78BFA;
+    font-size: 15;
+    margin-top: 8;
+}
+
+.message {
+    color: #F87171;
+    font-size: 14;
+}

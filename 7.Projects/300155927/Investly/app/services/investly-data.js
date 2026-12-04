@@ -7,6 +7,9 @@ export const TYPES = ['Crypto'];
 export const ACTIFS = [
   { ticker: 'BTC', nom: 'Bitcoin', type: 'Crypto', secteur: 'Crypto', prix: 98450, vol: 0.035, tendance: 0.0012, couleur: '#F7931A' },
   { ticker: 'ETH', nom: 'Ethereum', type: 'Crypto', secteur: 'Crypto', prix: 4320, vol: 0.040, tendance: 0.0008, couleur: '#627EEA' },
+  { ticker: 'SOL', nom: 'Solana', type: 'Crypto', secteur: 'Crypto', prix: 320, vol: 0.050, tendance: 0.0010, couleur: '#14F195' },
+  { ticker: 'XRP', nom: 'XRP', type: 'Crypto', secteur: 'Crypto', prix: 3.5, vol: 0.045, tendance: 0.0007, couleur: '#23292F' },
+  { ticker: 'ADA', nom: 'Cardano', type: 'Crypto', secteur: 'Crypto', prix: 1.2, vol: 0.050, tendance: 0.0006, couleur: '#0033AD' },
 ];
 
 export const INDICES = [

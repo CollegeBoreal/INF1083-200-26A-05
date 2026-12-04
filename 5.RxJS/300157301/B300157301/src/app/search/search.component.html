@@ -1,0 +1,46 @@
+<ActionBar title="Recherche par capitale"></ActionBar>
+
+<GridLayout rows="auto, auto, auto, *" class="page__content">
+
+  <StackLayout row="0" orientation="horizontal" padding="10">
+    <TextField
+      hint="Entrez le nom d'une capitale"
+      [(ngModel)]="name"
+      returnKeyType="search"
+      (returnPress)="searchCapital()"
+      width="70%">
+    </TextField>
+
+    <Button
+      text="Rechercher"
+      (tap)="searchCapital()"
+      width="30%">
+    </Button>
+  </StackLayout>
+
+  <Label
+    row="1"
+    [text]="errorMessage"
+    color="red"
+    textWrap="true"
+    margin="10">
+  </Label>
+
+  <Label
+    row="2"
+    text="Résultats de la recherche"
+    fontSize="18"
+    fontWeight="bold"
+    margin="10">
+  </Label>
+
+  <ListView row="3" [items]="countries">
+    <ng-template let-country="item">
+      <GridLayout columns="*, *" padding="10">
+        <Label col="0" [text]="country.name" fontWeight="bold"></Label>
+        <Label col="1" [text]="country.capital"></Label>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+
+</GridLayout>

@@ -1,0 +1,25 @@
+<ActionBar title="⭐ Mes favoris"></ActionBar>
+
+<GridLayout rows="auto, *">
+  <Label
+    row="0"
+    text="Ajoute une œuvre depuis l’onglet Rechercher pour la retrouver ici."
+    [visibility]="favoris.oeuvres().length ? 'collapse' : 'visible'"
+    padding="16"
+    textWrap="true"
+  ></Label>
+
+  <ListView row="1" [items]="favoris.oeuvres()">
+    <ng-template let-oeuvre="item">
+      <StackLayout padding="16">
+        <Image [src]="oeuvre.imageUrl" height="160" stretch="aspectFit"></Image>
+        <Label [text]="oeuvre.titre" textWrap="true" fontWeight="bold"></Label>
+        <Label [text]="oeuvre.artiste" textWrap="true"></Label>
+        <Button
+          text="★ Retirer des favoris"
+          (tap)="favoris.basculer(oeuvre)"
+        ></Button>
+      </StackLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

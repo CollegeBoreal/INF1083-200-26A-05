@@ -41,7 +41,7 @@ Le formulaire utilise les éléments NativeScript suivants :
 
 **Capture 1 – Formulaire affiché sur l'émulateur Android**
 
-![Formulaire d'inscription](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/main/4.Forms/300155109/imges/Screenshot%202026-11-30%20200407.png?raw=true)
+![Formulaire d'inscription](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/main/4.Forms/300155109/images/Screenshot%202026-11-30%20200407.png?raw=true)
 
 ## 5. Configuration du formulaire réactif
 
@@ -64,7 +64,7 @@ Lorsque le formulaire est valide, les données sont transformées en JSON avec `
 
 **Capture 2 – Résultat des données dans PowerShell**
 
-![Résultat JSON](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/main/4.Forms/300155109/imges/Screenshot%202026-11-30%20200747.png?raw=true)
+![Résultat JSON](https://github.com/CollegeBoreal/INF1083-200-26A-05/blob/main/4.Forms/300155109/images/Screenshot%202026-11-30%20200747.png?raw=true)
 
 ## 7. Test de validation
 

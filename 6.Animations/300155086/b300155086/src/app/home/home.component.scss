@@ -1,0 +1,106 @@
+.page {
+    background-color: #050816;
+}
+
+.container {
+    padding: 18 20 25 20;
+}
+
+.hero-card {
+    height: 280;
+    border-radius: 22;
+    margin-top: 8;
+    margin-bottom: 18;
+    background-color: #181824;
+}
+
+.hero-image {
+    border-radius: 22;
+    width: 100%;
+    height: 100%;
+}
+
+.subtitle {
+    color: #A78BFA;
+    font-size: 13;
+    margin-bottom: 10;
+}
+
+.title {
+    color: #FFFFFF;
+    font-size: 30;
+    font-weight: bold;
+    margin-bottom: 10;
+}
+
+.description {
+    color: #C7C9D3;
+    font-size: 14;
+    margin-bottom: 15;
+}
+
+@keyframes launchAnimation {
+    from {
+        background-color: #7C3AED;
+    }
+
+    to {
+        background-color: #9333EA;
+    }
+}
+
+.launch-button {
+    background-color: #4F46E5;
+    color: white;
+    font-size: 16;
+    font-weight: bold;
+    border-radius: 12;
+    height: 52;
+    margin: 0 0 10 0;
+
+    animation-name: launchAnimation;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes launchAnimation {
+    from {
+        background-color: #4F46E5;
+    }
+
+    to {
+        background-color: #7C3AED;
+    }
+}
+
+.stats-grid {
+    margin-top: 10;
+}
+
+.stat-card {
+    background-color: #171A2A;
+    border-radius: 16;
+    padding: 18 10;
+    margin: 4;
+}
+
+.stat-icon {
+    color: #A78BFA;
+    font-size: 16;
+    text-align: center;
+    margin-bottom: 8;
+}
+
+.stat-number {
+    color: #FFFFFF;
+    font-size: 28;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 8;
+}
+
+.stat-label {
+    color: #FFFFFF;
+    font-size: 14;
+    text-align: center;
+}

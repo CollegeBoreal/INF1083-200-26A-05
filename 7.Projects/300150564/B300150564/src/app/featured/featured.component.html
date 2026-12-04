@@ -19,44 +19,97 @@
 <ScrollView>
   <StackLayout class="vehicles-page">
 
-    <Label text="🚘 My Vehicles" class="brand-title"></Label>
+    <!-- HEADER -->
+    <Label
+      text="🚘 My Vehicles"
+      class="brand-title">
+    </Label>
 
     <Label
-      text="Manage the vehicles in your CarCare garage."
+      text="Manage the vehicles connected to CarCare."
       textWrap="true"
       class="subtitle">
     </Label>
 
-    <!-- SUMMARY -->
-    <StackLayout class="garage-summary">
-      <Label text="MY GARAGE" class="section-label"></Label>
+    <!-- VEHICLE OVERVIEW -->
+    <Label
+      text="Garage Overview"
+      class="section-title">
+    </Label>
 
-      <Label
-        [text]="vehicles.length + (vehicles.length === 1 ? ' vehicle' : ' vehicles')"
-        class="garage-count">
-      </Label>
+    <GridLayout
+      columns="*, *"
+      class="summary-card">
 
-      <Label
-        text="Your vehicle information is saved locally."
-        class="card-description">
-      </Label>
-    </StackLayout>
+      <StackLayout col="0">
 
-    <!-- VEHICLE LIST -->
-    <Label text="Garage" class="section-title"></Label>
-
-    <StackLayout
-      *ngFor="let vehicle of vehicles"
-      class="vehicle-card">
-
-      <GridLayout columns="55, *">
         <Label
-          col="0"
-          text="🚗"
-          class="vehicle-icon">
+          text="VEHICLES"
+          class="section-label">
         </Label>
 
-        <StackLayout col="1">
+        <Label
+          [text]="vehicleCount.toString()"
+          class="summary-value">
+        </Label>
+
+      </StackLayout>
+
+      <StackLayout col="1">
+
+        <Label
+          text="TOTAL MILEAGE"
+          class="section-label">
+        </Label>
+
+        <Label
+          [text]="totalMileage.toLocaleString() + ' km'"
+          class="summary-value">
+        </Label>
+
+      </StackLayout>
+
+    </GridLayout>
+
+    <!-- VEHICLE LIST -->
+    <Label
+      text="Your Vehicles"
+      class="section-title">
+    </Label>
+
+    <!-- EMPTY STATE -->
+    <StackLayout
+      *ngIf="vehicles.length === 0"
+      class="empty-card">
+
+      <Label
+        text="🚗 No vehicles"
+        class="vehicle-name">
+      </Label>
+
+      <Label
+        text="Add your first vehicle below to start using CarCare."
+        textWrap="true"
+        class="vehicle-details">
+      </Label>
+
+    </StackLayout>
+
+    <!-- DYNAMIC VEHICLES -->
+    <StackLayout
+      *ngFor="let vehicle of vehicles; let i = index"
+      class="vehicle-card">
+
+      <GridLayout columns="*, auto">
+
+        <StackLayout col="0">
+
+          <Label
+            *ngIf="i === 0"
+            text="ACTIVE VEHICLE"
+            class="section-label">
+          </Label>
+
           <Label
             [text]="vehicle.make + ' ' + vehicle.model"
             class="vehicle-name">
@@ -66,10 +119,20 @@
             [text]="vehicle.year + ' • ' + vehicle.mileage.toLocaleString() + ' km'"
             class="vehicle-details">
           </Label>
+
         </StackLayout>
+
+        <Label
+          col="1"
+          text="🚘"
+          class="vehicle-icon">
+        </Label>
+
       </GridLayout>
 
-      <GridLayout columns="*, *" class="vehicle-actions">
+      <GridLayout
+        columns="*, *"
+        class="vehicle-actions">
 
         <Button
           col="0"
@@ -89,49 +152,40 @@
 
     </StackLayout>
 
-    <StackLayout
-      *ngIf="vehicles.length === 0"
-      class="empty-card">
-
-      <Label text="🚙" class="empty-icon"></Label>
-
-      <Label
-        text="Your garage is empty"
-        class="empty-title">
-      </Label>
-
-      <Label
-        text="Add your first vehicle below."
-        class="card-description">
-      </Label>
-
-    </StackLayout>
-
-    <!-- FORM -->
+    <!-- ADD / EDIT FORM -->
     <Label
       [text]="editingId !== null ? 'Edit Vehicle' : 'Add Vehicle'"
-      class="section-title form-title">
+      class="section-title">
     </Label>
 
-    <StackLayout class="form-card">
+    <StackLayout class="vehicle-form">
 
-      <Label text="MAKE" class="field-label"></Label>
+      <Label
+        text="MAKE"
+        class="field-label">
+      </Label>
 
       <TextField
-        hint="Example: Porsche"
+        hint="Example: Toyota"
         [(ngModel)]="make"
         class="vehicle-input">
       </TextField>
 
-      <Label text="MODEL" class="field-label"></Label>
+      <Label
+        text="MODEL"
+        class="field-label">
+      </Label>
 
       <TextField
-        hint="Example: Macan"
+        hint="Example: Corolla"
         [(ngModel)]="model"
         class="vehicle-input">
       </TextField>
 
-      <Label text="YEAR" class="field-label"></Label>
+      <Label
+        text="YEAR"
+        class="field-label">
+      </Label>
 
       <TextField
         hint="Example: 2024"
@@ -140,10 +194,13 @@
         class="vehicle-input">
       </TextField>
 
-      <Label text="MILEAGE (KM)" class="field-label"></Label>
+      <Label
+        text="MILEAGE (KM)"
+        class="field-label">
+      </Label>
 
       <TextField
-        hint="Example: 28450"
+        hint="Example: 28500"
         keyboardType="number"
         [(ngModel)]="mileage"
         class="vehicle-input">
@@ -159,13 +216,29 @@
         *ngIf="editingId !== null"
         text="CANCEL EDIT"
         (tap)="resetForm()"
-        class="cancel-button">
+        class="delete-button">
       </Button>
 
     </StackLayout>
 
+    <!-- CONNECTION INFO -->
+    <StackLayout class="vehicle-tip">
+
+      <Label
+        text="🔄 Connected Data"
+        class="vehicle-name">
+      </Label>
+
+      <Label
+        text="The first vehicle in your garage is your active vehicle. Its mileage is automatically used by Dashboard and Maintenance."
+        textWrap="true"
+        class="vehicle-details">
+      </Label>
+
+    </StackLayout>
+
     <Label
-      text="CARCARE • YOUR GARAGE, YOUR CONTROL"
+      text="CARCARE • MY GARAGE"
       class="footer-text">
     </Label>
 

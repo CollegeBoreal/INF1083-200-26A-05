@@ -1,0 +1,21 @@
+.background {
+  padding: 14 24;
+  border-radius: 16;
+  background-color: #4338ca;
+  color: #ffffff;
+  font-size: 20;
+  font-weight: bold;
+  animation-name: couleurs-aurore;
+  animation-duration: 2s;
+  animation-fill-mode: forwards;
+}
+
+@keyframes couleurs-aurore {
+  from {
+    background-color: #4338ca;
+  }
+
+  to {
+    background-color: #0f766e;
+  }
+}

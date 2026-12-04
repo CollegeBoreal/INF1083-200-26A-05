@@ -1,0 +1,222 @@
+
+
+<ActionBar backgroundColor="#09090F" color="white">
+
+    <NavigationButton visibility="collapsed"></NavigationButton>
+
+    <GridLayout columns="45, *" width="100%">
+
+        <StackLayout col="0"
+                     width="40"
+                     height="44"
+                     padding="7 5"
+                     verticalAlignment="center"
+                     (tap)="onDrawerButtonTap()">
+
+            <StackLayout width="22"
+                         height="3"
+                         backgroundColor="#A78BFA"
+                         borderRadius="2"
+                         horizontalAlignment="left"
+                         marginTop="6">
+            </StackLayout>
+
+            <StackLayout width="14"
+                         height="3"
+                         backgroundColor="#A78BFA"
+                         borderRadius="2"
+                         horizontalAlignment="left"
+                         marginTop="7">
+            </StackLayout>
+
+        </StackLayout>
+
+    </GridLayout>
+
+</ActionBar>
+
+
+<ScrollView class="page">
+
+    <StackLayout class="container">
+
+        <Label text="SPACE MISSION" class="subtitle"></Label>
+
+        <Label text="Ready for Launch?" class="title"></Label>
+
+        <Label text="Your journey beyond Earth starts here."
+               class="description"
+               textWrap="true">
+        </Label>
+
+        <!-- Scene spatiale -->
+
+        <GridLayout height="330" class="scene">
+
+            <Image src="~/assets/mission/space.png"
+                   stretch="aspectFill"
+                   width="100%"
+                   height="100%"
+                   borderRadius="20">
+            </Image>
+
+            <Label text="● LIVE MISSION"
+                   color="#A78BFA"
+                   fontSize="11"
+                   margin="15"
+                   verticalAlignment="top"
+                   horizontalAlignment="left">
+            </Label>
+
+            <!-- Fusee et propulsion -->
+
+           
+
+<GridLayout #cible
+            width="160"
+            height="300"
+            zIndex="2"
+            horizontalAlignment="center"
+            verticalAlignment="bottom">
+
+    <Image #flame
+           src="~/assets/mission/flame.png"
+           width="90"
+           height="130"
+           marginTop="155"
+           originY="0"
+           opacity="0"
+           stretch="aspectFit"
+           horizontalAlignment="center"
+           verticalAlignment="top">
+    </Image>
+
+    <Image src="~/assets/mission/rocket.png"
+           width="120"
+           height="190"
+           zIndex="1"
+           stretch="aspectFit"
+           horizontalAlignment="center"
+           verticalAlignment="top">
+    </Image>
+
+</GridLayout>
+
+
+            
+<!-- Compte a rebours -->
+
+<Label [text]="countdown"
+       [visibility]="countdown === '✧ IN SPACE ✧' ? 'collapse' : 'visible'"
+       color="#FFFFFF"
+       fontSize="85"
+       fontWeight="bold"
+       zIndex="3"
+       horizontalAlignment="center"
+       verticalAlignment="center">
+</Label>
+
+<!-- Message final -->
+
+<Label text="✧ IN SPACE ✧"
+       [visibility]="countdown === '✧ IN SPACE ✧' ? 'visible' : 'collapse'"
+       color="#C4B5FD"
+       fontSize="26"
+       fontWeight="bold"
+       textAlignment="center"
+       width="100%"
+       zIndex="3"
+       horizontalAlignment="center"
+       verticalAlignment="center">
+</Label>
+
+
+
+        </GridLayout>
+
+        <!-- Informations -->
+
+        <GridLayout columns="*, *, *" class="stats">
+
+            <StackLayout col="0" class="stat-card">
+
+                <Label text="MISSION" class="stat-label"></Label>
+
+                <Label text="Explore" class="stat-value"></Label>
+
+            </StackLayout>
+
+            <StackLayout col="1" class="stat-card">
+
+                <Label text="DESTINATION" class="stat-label"></Label>
+
+                <Label text="Space" class="stat-value"></Label>
+
+            </StackLayout>
+
+            <StackLayout col="2" class="stat-card">
+
+                <Label text="ALTITUDE" class="stat-label"></Label>
+
+                <Label [text]="altitude + ' km'"
+                       class="stat-value">
+                </Label>
+
+            </StackLayout>
+
+        </GridLayout>
+
+        <!-- Progression -->
+
+        <GridLayout columns="*, *, *" marginTop="20">
+
+            <StackLayout col="0">
+
+                <Label text="●"
+                       [color]="stage >= 1 ? '#A78BFA' : '#52525B'"
+                       class="step-icon">
+                </Label>
+
+                <Label text="Prepare" class="step-label"></Label>
+
+            </StackLayout>
+
+            <StackLayout col="1">
+
+                <Label text="●"
+                       [color]="stage >= 2 ? '#A78BFA' : '#52525B'"
+                       class="step-icon">
+                </Label>
+
+                <Label text="Launch" class="step-label"></Label>
+
+            </StackLayout>
+
+            <StackLayout col="2">
+
+                <Label text="●"
+                       [color]="stage >= 3 ? '#A78BFA' : '#52525B'"
+                       class="step-icon">
+                </Label>
+
+                <Label text="Explore" class="step-label"></Label>
+
+            </StackLayout>
+
+        </GridLayout>
+
+        <Label [text]="status" class="status"></Label>
+
+        <Button [text]="buttonText"
+                [isEnabled]="!animationEnCours"
+                (tap)="animate($any(cible), $any(flame))"
+                class="launch-button">
+        </Button>
+
+        <Label text="ORBIT EXPLORER • MISSION CONTROL"
+               class="footer">
+        </Label>
+
+    </StackLayout>
+
+</ScrollView>
