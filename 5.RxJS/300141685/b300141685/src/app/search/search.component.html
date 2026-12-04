@@ -1,0 +1,31 @@
+<ActionBar>
+  <Label text="Search"></Label>
+</ActionBar>
+
+<StackLayout class="form" padding="20">
+  <Label text="🔎 Recherche de pays par capitale" class="h2 text-center"></Label>
+  <Label text="Angular HttpClient + RxJS (Observable)" class="text-center" color="#777777" marginBottom="10"></Label>
+
+  <TextField class="input" hint="Capital (ex. Dakar, Paris, Ottawa)" [(ngModel)]="name"
+             returnKeyType="search" (returnPress)="searchCapital()"></TextField>
+
+  <Button text="Search" class="btn btn-primary" (tap)="searchCapital()"></Button>
+
+  @if (chargement) {
+    <ActivityIndicator busy="true" marginTop="10"></ActivityIndicator>
+  }
+  <Label [text]="message" textWrap="true" class="text-center" marginTop="10" fontSize="16"></Label>
+
+  <ListView [items]="countries" height="650" marginTop="10">
+    <ng-template let-item="item">
+      <GridLayout columns="90, *" padding="12">
+        <Image col="0" [src]="item.flag" width="72" height="48" stretch="aspectFit"></Image>
+        <StackLayout col="1" marginLeft="12" verticalAlignment="center">
+          <Label [text]="item.name" fontSize="20" fontWeight="bold"></Label>
+          <Label [text]="'🏛️ Capitale : ' + item.capital" fontSize="16"></Label>
+          <Label [text]="'📍 ' + item.region" fontSize="14" color="#777777"></Label>
+        </StackLayout>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>
