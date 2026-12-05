@@ -1,34 +1,49 @@
-# 🚗 CarCare
+# 🚗 CarCare — Smart Vehicle Management
 
 **Étudiant :** Ouassim Ahmed Benamira  
 **Numéro étudiant :** 300150564  
-**Cours :** INF1083 – Développement d'applications  
+**Cours :** INF1083 — Développement d'applications  
+**Collège :** Collège Boréal  
 **Projet :** 7.Projects  
 
 ---
 
 ## 📱 Présentation
 
-**CarCare** est une application mobile développée avec **NativeScript et Angular** pour faciliter la gestion d'un véhicule.
+**CarCare** est une application mobile développée avec **NativeScript et Angular** permettant de gérer les informations importantes liées à un véhicule.
 
-L'application permet de consulter les informations principales d'un véhicule, suivre les entretiens, enregistrer les dépenses et gérer plusieurs véhicules dans un garage virtuel.
+L'application permet notamment de :
 
-Les données importantes sont sauvegardées localement afin d'être conservées après le redémarrage de l'application.
+- gérer ses véhicules ;
+- suivre le kilométrage ;
+- planifier les entretiens ;
+- ajouter et compléter des opérations de maintenance ;
+- enregistrer les dépenses automobiles ;
+- calculer automatiquement les coûts ;
+- afficher le prochain entretien ;
+- calculer un **Vehicle Health Score** ;
+- conserver les données localement ;
+- configurer les préférences de l'application.
+
+L'application utilise des données partagées entre les différentes pages. Une modification effectuée dans une page peut donc avoir un impact automatiquement sur les autres pages.
 
 ---
 
-## 🎯 Objectif
+## 🎯 Objectif du projet
 
-L'objectif du projet est de créer une application mobile fonctionnelle avec plusieurs pages accessibles à partir d'un menu de navigation.
+L'objectif était de créer une application mobile complète utilisant les concepts étudiés pendant le cours INF1083.
 
-CarCare propose notamment :
+CarCare a été conçue comme une application **dynamique et interactive**.
 
-- 🚘 gestion des véhicules ;
-- 🔧 suivi des entretiens ;
-- 💰 gestion des dépenses ;
-- 📊 tableau de bord ;
-- ⚙️ préférences de l'application ;
-- 💾 sauvegarde locale des données.
+Les informations affichées ne sont pas simplement statiques : elles sont calculées à partir des données enregistrées par l'utilisateur.
+
+Par exemple :
+
+- modifier le kilométrage d'un véhicule met à jour les informations du Dashboard ;
+- le kilométrage influence automatiquement les échéances de maintenance ;
+- compléter une maintenance modifie le prochain entretien ;
+- ajouter une dépense met à jour automatiquement les statistiques ;
+- les données sont conservées après le redémarrage de l'application.
 
 ---
 
@@ -49,73 +64,84 @@ La maquette présente :
 
 ---
 
-## 🧰 Technologies utilisées
+## 🛠️ Technologies utilisées
 
-| Technologie | Version / utilisation |
-|---|---|
-| NativeScript | 9.1 |
-| Angular | 22 |
-| TypeScript | 6 |
-| RxJS | 7.8 |
-| NativeScript Theme | 3.1 |
-| Android Runtime | 9.1.1 |
+Le projet utilise :
+
+- NativeScript ;
+- Angular ;
+- TypeScript ;
+- HTML ;
+- SCSS ;
+- RxJS ;
+- NativeScript Forms ;
+- ApplicationSettings ;
+- NativeScript UI SideDrawer ;
+- Android Emulator.
 
 ---
 
 ## 🧩 Template utilisé
 
-Le projet a été créé à partir du template NativeScript avec navigation par menu latéral :
+Le projet utilise une architecture NativeScript Angular avec plusieurs pages.
 
-```text
-@nativescript/template-drawer-navigation-ng
-```
-
-Ce template permet d'utiliser un **SideDrawer** pour naviguer entre les différentes pages de l'application.
+La navigation principale est organisée avec un **SideDrawer**, ce qui permet d'accéder facilement aux différentes sections de l'application.
 
 ---
 
 ## 🔌 Plugin utilisé
 
-### NativeScript UI SideDrawer
+Le projet utilise :
 
-```text
-nativescript-ui-sidedrawer ~15.2.0
-```
+`nativescript-ui-sidedrawer`
 
-Ce plugin est utilisé pour créer le menu latéral principal de CarCare.
+Ce plugin permet d'intégrer un menu latéral de navigation dans l'application.
 
-Le menu permet d'accéder rapidement aux pages :
+Marketplace NativeScript :
 
-- Dashboard
-- Maintenance
-- Expenses
-- My Vehicles
-- Settings
+https://market.nativescript.org/
 
 ---
 
-## 🗂️ Pages de l'application
+# 📱 Pages de l'application
 
-### 🏠 1. Dashboard
+CarCare possède cinq pages principales.
 
-Le Dashboard affiche un résumé rapide de l'état du véhicule :
+---
 
-- véhicule principal ;
-- année ;
-- kilométrage actuel ;
-- prochain entretien ;
-- dépenses mensuelles ;
-- activité récente.
+## 🏠 1. Dashboard
+
+Le Dashboard donne une vue générale de l'état du véhicule.
+
+Il affiche dynamiquement :
+
+- le véhicule principal ;
+- l'année du véhicule ;
+- le kilométrage actuel ;
+- la distance avant le prochain entretien ;
+- le prochain service recommandé ;
+- le **Vehicle Health Score** ;
+- le coût total enregistré ;
+- le nombre de dépenses ;
+- la dernière dépense.
+
+Le Dashboard utilise les données enregistrées dans les autres sections de l'application.
+
+Par exemple, après avoir modifié le kilométrage du véhicule à **29 000 km**, les calculs du Dashboard sont automatiquement actualisés.
+
+Le prochain entretien affiché est actuellement **Tire Rotation à 32 000 km**, soit **3 000 km restants**.
+
+Le Vehicle Health Score actuel est de **100/100**.
 
 ![Dashboard](images/01-dashboard.png)
 
 ---
 
-### 🔧 2. Maintenance
+## 🔧 2. Maintenance
 
-La page **Maintenance** permet de consulter les entretiens importants du véhicule.
+La page Maintenance permet de gérer les opérations d'entretien du véhicule.
 
-Elle présente notamment :
+Elle contient plusieurs services comme :
 
 - Oil Change ;
 - Tire Rotation ;
@@ -123,47 +149,80 @@ Elle présente notamment :
 - Battery Check ;
 - Air Filter.
 
-L'application indique également le prochain entretien et la distance restante avant celui-ci.
+Chaque maintenance possède :
+
+- un nom ;
+- une description ;
+- un kilométrage cible ;
+- un statut ;
+- une distance restante ;
+- une action pour compléter ou réactiver la maintenance ;
+- une action pour supprimer la maintenance.
+
+Les statuts sont calculés automatiquement :
+
+- `PENDING` ;
+- `UPCOMING` ;
+- `COMPLETED` ;
+- `OVERDUE`.
+
+L'utilisateur peut également ajouter une nouvelle opération de maintenance avec :
+
+- Service Name ;
+- Description ;
+- Target Mileage.
+
+Lorsque le kilométrage du véhicule change, les distances restantes sont recalculées automatiquement.
+
+Lorsqu'une maintenance est marquée comme terminée, le prochain service est également recalculé.
+
+Dans l'état actuel de l'application :
+
+- Oil Change est terminé ;
+- 4 opérations sont en attente ;
+- 1 opération est complétée ;
+- Tire Rotation est le prochain entretien.
 
 ![Maintenance](images/02-maintenance.png)
 
 ---
 
-### 💰 3. Expenses
+## 💰 3. Expenses
 
-La page **Expenses** permet d'enregistrer les dépenses liées au véhicule.
+La page Expenses permet d'enregistrer et d'analyser les dépenses liées au véhicule.
 
-L'utilisateur peut :
+L'utilisateur peut ajouter :
 
-- ajouter une description ;
-- sélectionner une catégorie ;
-- entrer un montant ;
-- ajouter une dépense ;
-- consulter l'historique ;
-- supprimer une dépense ;
-- consulter le montant total.
+- une description ;
+- une catégorie ;
+- un montant.
 
-Les catégories disponibles comprennent :
+Les catégories disponibles comprennent notamment :
 
 - Fuel ;
 - Maintenance ;
 - Insurance ;
 - Repairs ;
+- Parking ;
+- Car Wash ;
 - Other.
 
-Les dépenses sont sauvegardées localement avec `ApplicationSettings`.
+L'application calcule automatiquement :
 
-Clé utilisée :
+- Total Expenses ;
+- Number of Expenses ;
+- Average Expense ;
+- Highest Expense.
 
-```text
-carcare_expenses
-```
+Une dépense de carburant de **75,50 $** a été enregistrée pour tester le fonctionnement de la page.
+
+Après l'ajout, les statistiques sont recalculées automatiquement.
 
 ![Expenses](images/03-expenses-history.png)
 
 ---
 
-### 🚘 4. My Vehicles
+## 🚘 4. My Vehicles
 
 La page **My Vehicles** permet de gérer les véhicules enregistrés dans CarCare.
 
@@ -172,190 +231,291 @@ L'utilisateur peut :
 - ajouter un véhicule ;
 - modifier un véhicule ;
 - supprimer un véhicule ;
-- enregistrer la marque ;
-- enregistrer le modèle ;
-- enregistrer l'année ;
-- enregistrer le kilométrage.
+- modifier son kilométrage.
 
-Les véhicules restent disponibles après le redémarrage de l'application grâce au stockage local.
+Chaque véhicule contient :
+
+- Make ;
+- Model ;
+- Year ;
+- Mileage.
+
+Le garage affiche également automatiquement :
+
+- le nombre de véhicules ;
+- le kilométrage total.
+
+Le véhicule utilisé pour tester l'application est :
+
+**Porsche Macan — 2024 — 29 000 km**
+
+La modification du kilométrage est automatiquement utilisée par les pages Dashboard et Maintenance.
 
 ![My Vehicles](images/04-my-vehicles.png)
 
 ---
 
-### ☰ 5. Navigation
+## ⚙️ 5. Settings
 
-CarCare utilise un menu latéral pour naviguer entre les différentes fonctionnalités.
+La page Settings permet de personnaliser certaines préférences de CarCare.
 
-Le menu contient :
+Elle permet notamment de gérer :
 
-- 🏠 Dashboard
-- 🔧 Maintenance
-- 💰 Expenses
-- 🚘 My Vehicles
-- ⚙️ Settings
+### Notifications
 
-![Navigation](images/05-navigation-menu.png)
+Activation ou désactivation des rappels de maintenance.
 
----
+### Preferred Unit
 
-### ⚙️ 6. Settings
+L'utilisateur peut choisir entre :
 
-La page **Settings** permet de personnaliser certaines préférences de CarCare.
+- Kilometers ;
+- Miles.
 
-Fonctionnalités :
+La préférence sélectionnée est sauvegardée localement.
 
-- activer ou désactiver les rappels de maintenance ;
-- choisir entre **Kilometers** et **Miles** ;
-- sauvegarder automatiquement les préférences ;
-- réinitialiser les paramètres.
+### Application
 
-Le bouton **Reset Settings** réinitialise uniquement les préférences. Les véhicules et les dépenses ne sont pas supprimés.
+La page affiche également :
 
-Les préférences sont sauvegardées avec `ApplicationSettings`.
+- CarCare ;
+- Version 1.0.0.
+
+### Developer
+
+Les informations du développeur sont affichées :
+
+**Ouassim Ahmed Benamira**  
+**Student #300150564**  
+**INF1083 — Développement d'applications**  
+**Collège Boréal**
+
+Un bouton permet également de réinitialiser les paramètres.
 
 ![Settings](images/06-settings.png)
 
 ---
 
-## 💾 Sauvegarde locale
+# 🧭 Navigation
 
-CarCare utilise `ApplicationSettings` de `@nativescript/core` pour conserver les données localement sur l'appareil.
+CarCare utilise un **SideDrawer** pour permettre la navigation entre les différentes pages.
 
-Cette méthode est utilisée pour sauvegarder notamment :
+Le menu contient :
 
-- les dépenses ;
-- les véhicules ;
-- les rappels de maintenance ;
-- l'unité de distance sélectionnée.
+- Dashboard ;
+- Maintenance ;
+- Expenses ;
+- My Vehicles ;
+- Settings.
 
-Cela permet de conserver les informations même après avoir fermé et relancé l'application.
+Cette navigation permet de passer rapidement d'une fonctionnalité à une autre.
 
----
-
-## 🎨 Interface
-
-L'application utilise un thème automobile sombre personnalisé.
-
-Principales couleurs :
-
-- fond principal : `#101820`
-- cartes : `#1d2a36`
-- accent orange : `#ff8c42`
-- texte principal : blanc
-- texte secondaire : bleu-gris
-
-Les cartes arrondies et l'accent orange permettent de conserver une interface cohérente sur toutes les pages.
+![Navigation](images/05-navigation-menu.png)
 
 ---
 
-## 🧪 Tests réalisés
+# 🔄 Fonctionnement dynamique
 
-Plusieurs tests ont été effectués sur l'émulateur Android.
+Un des objectifs principaux de CarCare est de faire communiquer les différentes sections de l'application.
 
-### 💰 Expenses
+Les données ne sont donc pas indépendantes.
 
-- ajout d'une dépense : ✅
-- affichage dans l'historique : ✅
-- calcul du total : ✅
-- suppression : ✅
-- conservation après redémarrage : ✅
+### Exemple
 
-### 🚘 My Vehicles
+Si le kilométrage du véhicule passe de :
 
-- ajout d'un véhicule : ✅
-- modification du kilométrage : ✅
-- suppression d'un véhicule : ✅
-- conservation après redémarrage : ✅
+`28 450 km`
 
-### ⚙️ Settings
+à :
 
-- changement Kilometers / Miles : ✅
-- activation/désactivation des rappels : ✅
-- conservation des préférences après redémarrage : ✅
-- Reset Settings : ✅
+`29 000 km`
 
-### ☰ Navigation
+CarCare met automatiquement à jour :
 
-- ouverture du SideDrawer : ✅
-- navigation entre les différentes pages : ✅
+- le Dashboard ;
+- la distance avant le prochain entretien ;
+- les statuts Maintenance ;
+- le Vehicle Health Score.
+
+De la même manière, lorsqu'un entretien est marqué comme complété, le prochain entretien disponible est automatiquement sélectionné.
 
 ---
 
-## ▶️ Exécution
+# 📝 Gestion dynamique des données
 
-À partir du dossier du projet :
+CarCare permet plusieurs opérations de type CRUD.
+
+## Vehicles
+
+- Create → ajouter un véhicule ;
+- Read → afficher les véhicules ;
+- Update → modifier un véhicule ;
+- Delete → supprimer un véhicule.
+
+## Maintenance
+
+- Create → ajouter une maintenance ;
+- Read → afficher les maintenances ;
+- Update → modifier le statut Completed/Pending ;
+- Delete → supprimer une maintenance.
+
+## Expenses
+
+- Create → ajouter une dépense ;
+- Read → afficher l'historique ;
+- Delete → supprimer une dépense.
+
+Ces opérations rendent l'application interactive et permettent à l'utilisateur de modifier réellement les informations affichées.
+
+---
+
+# 💾 Sauvegarde locale
+
+Les données sont enregistrées avec **ApplicationSettings** de NativeScript.
+
+Les principales données sauvegardées sont :
+
+- véhicules ;
+- kilométrage ;
+- maintenance ;
+- dépenses ;
+- préférences ;
+- unité de distance ;
+- rappels de maintenance.
+
+Cela permet de conserver les informations même après la fermeture ou le redémarrage de l'application.
+
+Un test de redémarrage a été effectué avec succès.
+
+Après redémarrage, CarCare conservait notamment :
+
+- Porsche Macan ;
+- 29 000 km ;
+- Oil Change complété ;
+- la dépense de 75,50 $ ;
+- Kilometers comme unité préférée.
+
+---
+
+# 🧮 Calculs automatiques
+
+CarCare effectue plusieurs calculs dynamiques.
+
+### Distance avant maintenance
+
+La distance restante est calculée à partir de :
+
+`Target Mileage - Current Mileage`
+
+Exemple :
+
+`32 000 - 29 000 = 3 000 km`
+
+---
+
+### Statistiques Expenses
+
+Les statistiques sont calculées à partir des dépenses enregistrées :
+
+- somme totale ;
+- moyenne ;
+- dépense maximale ;
+- nombre de dépenses.
+
+---
+
+### Vehicle Health Score
+
+Le Dashboard calcule également un **Vehicle Health Score**.
+
+Le score dépend de l'état des opérations de maintenance.
+
+Les services en retard ou proches de leur échéance peuvent réduire le score.
+
+Une fois les opérations importantes complétées, le score est automatiquement recalculé.
+
+Dans le test actuel :
+
+`Vehicle Health Score = 100 / 100`
+
+---
+
+# 🎨 Interface utilisateur
+
+L'interface de CarCare utilise un thème sombre inspiré des applications automobiles modernes.
+
+Palette principale :
+
+- Background : `#101820`
+- Cards : `#1d2a36`
+- Accent : `#ff8c42`
+- Texte principal : blanc
+- Texte secondaire : bleu-gris
+- Completed : vert
+- Overdue : rouge
+
+Les éléments principaux utilisent :
+
+- cartes arrondies ;
+- grands titres ;
+- boutons d'action ;
+- indicateurs de statut ;
+- informations regroupées par sections.
+
+---
+
+# 🧪 Tests effectués
+
+Plusieurs tests ont été réalisés pendant le développement.
+
+### Navigation
+
+- ouverture du SideDrawer ;
+- navigation entre les cinq pages ;
+- retour au Dashboard.
+
+### Vehicles
+
+- ajout ;
+- modification ;
+- changement du kilométrage ;
+- suppression ;
+- persistance.
+
+### Maintenance
+
+- affichage des services ;
+- ajout d'une maintenance ;
+- suppression d'une maintenance ;
+- passage de Pending à Completed ;
+- recalcul du prochain entretien ;
+- recalcul de la distance restante.
+
+### Expenses
+
+- ajout d'une dépense ;
+- sélection de catégorie ;
+- calcul du total ;
+- calcul de la moyenne ;
+- calcul de la dépense maximale.
+
+### Settings
+
+- changement d'unité ;
+- sauvegarde de Kilometers ;
+- vérification après redémarrage.
+
+### Persistance
+
+L'application a été complètement arrêtée puis relancée.
+
+Les données étaient toujours disponibles après le redémarrage.
+
+---
+
+# ▶️ Exécution du projet
+
+Depuis le dossier du projet :
 
 ```powershell
 ns run android
-```
-
-L'application est ensuite compilée et lancée sur l'émulateur Android.
-
----
-
-## 📂 Structure principale
-
-```text
-300150564
-│
-├── B300150564
-│   ├── src
-│   │   └── app
-│   │       ├── home
-│   │       ├── browse
-│   │       ├── search
-│   │       ├── featured
-│   │       └── settings
-│   │
-│   └── package.json
-│
-├── images
-│   ├── 01-dashboard.png
-│   ├── 02-maintenance.png
-│   ├── 03-expenses-history.png
-│   ├── 04-my-vehicles.png
-│   ├── 05-navigation-menu.png
-│   ├── 06-settings.png
-│   └── 07-maquette-carcare.png
-│
-└── README.md
-```
-
----
-
-## 🛠️ Difficultés rencontrées
-
-### 💾 Sauvegarde des données
-
-Au départ, les informations ajoutées dans l'application pouvaient être perdues après un redémarrage.
-
-**Solution :** utilisation de `ApplicationSettings` pour sauvegarder les véhicules, les dépenses et les préférences localement.
-
-### 📝 Gestion des formulaires
-
-Les pages Expenses, My Vehicles et Settings utilisent des champs et des contrôles liés aux propriétés Angular.
-
-**Solution :** ajout de `NativeScriptFormsModule` dans les modules concernés.
-
-### 📱 Interface mobile
-
-Certains textes étaient trop longs pour l'espace disponible sur l'écran.
-
-**Solution :** réduction de certains titres et adaptation de la mise en page pour améliorer la lisibilité.
-
----
-
-## ✅ Résultat final
-
-CarCare est une application mobile fonctionnelle comportant plusieurs pages et une navigation par menu latéral.
-
-Le projet dépasse le minimum de **3 pages** demandé et intègre plusieurs fonctionnalités interactives : gestion des véhicules, suivi des dépenses, préférences et sauvegarde locale.
-
-La maquette permet également de présenter clairement la conception générale et l'organisation des différentes pages de l'application.
-
-L'application offre une interface cohérente et adaptée à la gestion quotidienne d'un véhicule.
-
----
-
-**CarCare — Drive with confidence 🚗**

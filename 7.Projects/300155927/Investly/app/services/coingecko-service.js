@@ -2,7 +2,7 @@ export async function obtenirPrixCrypto() {
     try {
 
         const response = await fetch(
-            "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd"
+            "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,ripple,cardano&vs_currencies=usd"
         );
 
         if (!response.ok) {
@@ -18,5 +18,3 @@ export async function obtenirPrixCrypto() {
         return null;
     }
 }
-
-

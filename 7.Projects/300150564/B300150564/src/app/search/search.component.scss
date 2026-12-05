@@ -16,21 +16,32 @@
   margin-bottom: 25;
 }
 
-.total-card {
-  background-color: #1d2a36;
-  border-radius: 18;
-  padding: 20;
-  margin-bottom: 25;
-  border-left-width: 4;
-  border-left-color: #ff8c42;
+.section-title {
+  color: #ffffff;
+  font-size: 21;
+  font-weight: bold;
+  margin-top: 10;
+  margin-bottom: 15;
 }
 
 .section-label,
-.field-label {
+.field-label,
+.stat-label {
   color: #9aabba;
   font-size: 10;
   font-weight: bold;
   letter-spacing: 1;
+}
+
+/* EXPENSE SUMMARY */
+
+.summary-card {
+  background-color: #1d2a36;
+  border-radius: 18;
+  padding: 20;
+  margin-bottom: 15;
+  border-left-width: 4;
+  border-left-color: #ff8c42;
 }
 
 .total-value {
@@ -40,20 +51,35 @@
   margin-top: 8;
 }
 
-.card-description {
+.summary-description {
   color: #aab7c4;
   font-size: 12;
   margin-top: 5;
 }
 
-.section-title {
-  color: #ffffff;
-  font-size: 21;
-  font-weight: bold;
-  margin-bottom: 12;
+/* STATISTICS */
+
+.stats-grid {
+  margin-bottom: 25;
 }
 
-.form-card {
+.stat-card {
+  background-color: #1d2a36;
+  border-radius: 14;
+  padding: 15;
+  margin: 5;
+}
+
+.stat-value {
+  color: #ffffff;
+  font-size: 19;
+  font-weight: bold;
+  margin-top: 7;
+}
+
+/* ADD EXPENSE FORM */
+
+.expense-form {
   background-color: #1d2a36;
   border-radius: 16;
   padding: 18;
@@ -72,27 +98,16 @@
   border-radius: 10;
   padding: 12;
   margin-bottom: 10;
+  font-size: 13;
 }
 
-.category-list {
-  margin-top: 5;
-  margin-bottom: 5;
-}
-
-.category-button {
-  background-color: #2b3a47;
+.category-picker {
   color: #ffffff;
+  background-color: #243442;
   border-radius: 10;
-  font-size: 10;
-  margin: 3;
-  padding: 8 10;
-}
-
-.selected-category {
-  color: #ff9b54;
-  font-size: 11;
-  font-weight: bold;
-  margin: 5 0 10 3;
+  margin-top: 5;
+  margin-bottom: 10;
+  height: 100;
 }
 
 .add-button {
@@ -102,19 +117,10 @@
   font-size: 13;
   font-weight: bold;
   margin-top: 15;
-  padding: 12;
+  height: 48;
 }
 
-.history-heading {
-  margin-top: 5;
-  margin-bottom: 5;
-}
-
-.history-count {
-  color: #aab7c4;
-  font-size: 11;
-  vertical-align: middle;
-}
+/* EMPTY STATE */
 
 .empty-card {
   background-color: #1d2a36;
@@ -124,18 +130,15 @@
   margin-bottom: 15;
 }
 
-.empty-icon {
-  font-size: 30;
+.empty-card .expense-title {
   text-align: center;
 }
 
-.empty-title {
-  color: #ffffff;
-  font-size: 16;
-  font-weight: bold;
+.empty-card .expense-description {
   text-align: center;
-  margin-top: 8;
 }
+
+/* EXPENSE HISTORY */
 
 .expense-card {
   background-color: #1d2a36;
@@ -144,36 +147,66 @@
   margin-bottom: 10;
 }
 
-.expense-name {
+.expense-title {
   color: #ffffff;
   font-size: 15;
   font-weight: bold;
 }
 
-.expense-price {
+.expense-amount {
   color: #ff9b54;
   font-size: 16;
   font-weight: bold;
+  text-align: right;
 }
 
-.expense-details {
+.expense-category {
   color: #aab7c4;
   font-size: 11;
   margin-top: 7;
 }
 
+.expense-date {
+  color: #82919e;
+  font-size: 10;
+  margin-top: 7;
+  text-align: right;
+}
+
 .delete-button {
   background-color: #3b2428;
   color: #ff7b7b;
-  border-radius: 8;
-  font-size: 8;
-  padding: 5 8;
+  border-radius: 9;
+  font-size: 9;
+  font-weight: bold;
+  margin-top: 12;
+  height: 38;
 }
+
+/* INFORMATION */
+
+.expense-tip {
+  background-color: #243442;
+  border-radius: 14;
+  padding: 17;
+  margin-top: 15;
+  margin-bottom: 20;
+  border-left-width: 4;
+  border-left-color: #ff8c42;
+}
+
+.expense-description {
+  color: #b9c5d0;
+  font-size: 12;
+  margin-top: 6;
+}
+
+/* FOOTER */
 
 .footer-text {
   color: #657583;
   font-size: 10;
   text-align: center;
-  margin-top: 25;
-  margin-bottom: 20;
+  margin-top: 20;
+  margin-bottom: 25;
 }

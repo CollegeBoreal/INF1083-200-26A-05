@@ -34,19 +34,20 @@ export class FeaturedComponent implements OnInit {
     this.loadVehicles()
   }
 
+  // -----------------------------
+  // LOAD VEHICLES
+  // -----------------------------
+
   loadVehicles(): void {
-    const saved = ApplicationSettings.getString('carcare_vehicles', '')
 
-    if (saved) {
-      try {
-        this.vehicles = JSON.parse(saved) as Vehicle[]
-      } catch {
-        this.vehicles = []
-      }
-    }
+    const saved = ApplicationSettings.getString(
+      'carcare_vehicles',
+      '__NOT_INITIALIZED__'
+    )
 
-    // First launch: create the default Porsche
-    if (this.vehicles.length === 0) {
+    // First application launch only
+    if (saved === '__NOT_INITIALIZED__') {
+
       this.vehicles = [
         {
           id: Date.now(),
@@ -58,10 +59,22 @@ export class FeaturedComponent implements OnInit {
       ]
 
       this.saveVehicles()
+      return
+    }
+
+    try {
+      this.vehicles = JSON.parse(saved) as Vehicle[]
+    } catch {
+      this.vehicles = []
     }
   }
 
+  // -----------------------------
+  // ADD / UPDATE
+  // -----------------------------
+
   addOrUpdateVehicle(): void {
+
     const vehicleYear = Number(this.year)
     const vehicleMileage = Number(this.mileage)
 
@@ -78,6 +91,7 @@ export class FeaturedComponent implements OnInit {
     }
 
     if (this.editingId !== null) {
+
       const vehicle = this.vehicles.find(
         item => item.id === this.editingId
       )
@@ -88,21 +102,31 @@ export class FeaturedComponent implements OnInit {
         vehicle.year = vehicleYear
         vehicle.mileage = vehicleMileage
       }
+
     } else {
-      this.vehicles.unshift({
+
+      const vehicle: Vehicle = {
         id: Date.now(),
         make: this.make.trim(),
         model: this.model.trim(),
         year: vehicleYear,
         mileage: vehicleMileage
-      })
+      }
+
+      // Newest vehicle becomes the active vehicle
+      this.vehicles.unshift(vehicle)
     }
 
     this.saveVehicles()
     this.resetForm()
   }
 
+  // -----------------------------
+  // EDIT
+  // -----------------------------
+
   editVehicle(vehicle: Vehicle): void {
+
     this.editingId = vehicle.id
 
     this.make = vehicle.make
@@ -111,7 +135,12 @@ export class FeaturedComponent implements OnInit {
     this.mileage = vehicle.mileage.toString()
   }
 
+  // -----------------------------
+  // DELETE
+  // -----------------------------
+
   deleteVehicle(id: number): void {
+
     this.vehicles = this.vehicles.filter(
       vehicle => vehicle.id !== id
     )
@@ -123,23 +152,58 @@ export class FeaturedComponent implements OnInit {
     }
   }
 
-  resetForm(): void {
-    this.make = ''
-    this.model = ''
-    this.year = ''
-    this.mileage = ''
-    this.editingId = null
-  }
+  // -----------------------------
+  // STORAGE
+  // -----------------------------
 
   saveVehicles(): void {
+
     ApplicationSettings.setString(
       'carcare_vehicles',
       JSON.stringify(this.vehicles)
     )
   }
 
+  // -----------------------------
+  // FORM
+  // -----------------------------
+
+  resetForm(): void {
+
+    this.make = ''
+    this.model = ''
+    this.year = ''
+    this.mileage = ''
+
+    this.editingId = null
+  }
+
+  // -----------------------------
+  // INFORMATION
+  // -----------------------------
+
+  get vehicleCount(): number {
+    return this.vehicles.length
+  }
+
+  get totalMileage(): number {
+
+    return this.vehicles.reduce(
+      (total, vehicle) =>
+        total + Number(vehicle.mileage),
+      0
+    )
+  }
+
+  // -----------------------------
+  // NAVIGATION
+  // -----------------------------
+
   onDrawerButtonTap(): void {
-    const sideDrawer = <RadSideDrawer>Application.getRootView()
+
+    const sideDrawer =
+      <RadSideDrawer>Application.getRootView()
+
     sideDrawer.showDrawer()
   }
 }

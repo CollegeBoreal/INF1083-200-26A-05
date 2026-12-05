@@ -1,0 +1,23 @@
+<div class="container mt-4">
+
+  <h1>Interrogatoires</h1>
+
+  <div
+    class="card mt-3"
+    *ngFor="let personne of interrogatoires">
+
+    <div class="card-body">
+
+      <h3>
+        {{ personne.suspect }}
+      </h3>
+
+      <p>
+        {{ personne.reponse }}
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

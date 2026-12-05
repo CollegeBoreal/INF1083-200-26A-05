@@ -1,0 +1,45 @@
+
+<ActionBar title="Mes tâches"></ActionBar>
+
+<ScrollView>
+    <StackLayout padding="20">
+
+        <Label
+            text="Ma liste de tâches"
+            class="h1 text-center"
+            style="color: #1976D2;">
+        </Label>
+
+        <TextField
+            hint="Entrez une nouvelle tâche"
+            [(ngModel)]="newTask">
+        </TextField>
+
+        <Button
+            text="Ajouter une tâche"
+            (tap)="addTask()"
+            class="btn btn-primary">
+        </Button>
+
+        <Label
+            text="Mes tâches"
+            class="h2"
+            style="margin-top: 25;">
+        </Label>
+
+        <StackLayout *ngFor="let task of tasks; let i = index">
+
+            <Label
+                [text]="task"
+                style="font-size: 18; margin-top: 10;">
+            </Label>
+
+            <Button
+                text="Supprimer"
+                (tap)="removeTask(i)">
+            </Button>
+
+        </StackLayout>
+
+    </StackLayout>
+</ScrollView>

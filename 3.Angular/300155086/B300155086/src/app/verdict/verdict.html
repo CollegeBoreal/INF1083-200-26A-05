@@ -1,0 +1,57 @@
+<div class="container mt-5">
+
+  <div class="card shadow">
+
+    <div class="card-body">
+
+      <h1>Verdict Final</h1>
+
+      <p>
+        Choisissez le suspect que vous croyez coupable.
+      </p>
+
+      <select
+        class="form-select"
+        [(ngModel)]="suspectChoisi">
+
+        <option value="">
+          Sélectionner un suspect
+        </option>
+
+        <option value="Sarah Dubois">
+          Sarah Dubois
+        </option>
+
+        <option value="Marc Tremblay">
+          Marc Tremblay
+        </option>
+
+        <option value="Julie Gagnon">
+          Julie Gagnon
+        </option>
+
+      </select>
+
+      <button
+        class="btn btn-danger mt-3"
+        (click)="verifier()">
+
+        Résoudre l'affaire
+
+      </button>
+
+      <div class="mt-4">
+
+        <h4>{{ resultat }}</h4>
+
+        <h5 *ngIf="score > 0">
+          Score : {{ score }}/100
+        </h5>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

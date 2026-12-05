@@ -1,73 +1,307 @@
-
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
+
   <GridLayout columns="50, *">
-    <Label class="fas menu-icon" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
-    <Label col="1" class="action-bar-title" text="CarCare"></Label>
+    <Label
+      class="fas menu-icon"
+      text="&#xf0c9;"
+      (tap)="onDrawerButtonTap()">
+    </Label>
+
+    <Label
+      col="1"
+      class="action-bar-title"
+      text="CarCare">
+    </Label>
   </GridLayout>
 </ActionBar>
 
 <ScrollView>
   <StackLayout class="dashboard-page">
 
-    <Label text="🚗 CARCARE" class="brand-title"></Label>
-    <Label text="Your vehicle, always in good hands." class="subtitle"></Label>
+    <!-- HEADER -->
+    <Label
+      text="🚗 CARCARE"
+      class="brand-title">
+    </Label>
 
-    <StackLayout class="vehicle-card">
-      <Label text="MY VEHICLE" class="section-label"></Label>
-      <Label [text]="vehicleName" class="vehicle-name"></Label>
-      <Label [text]="'' + vehicleYear + ' MODEL'" class="vehicle-year"></Label>
+    <Label
+      text="Your vehicle, always in good hands."
+      class="subtitle">
+    </Label>
 
-      <GridLayout columns="*, *" class="vehicle-stats">
+    <!-- VEHICLE -->
+    <StackLayout
+      *ngIf="vehicle"
+      class="vehicle-card">
+
+      <Label
+        text="MY VEHICLE"
+        class="section-label">
+      </Label>
+
+      <Label
+        [text]="vehicleName"
+        class="vehicle-name">
+      </Label>
+
+      <Label
+        [text]="vehicleYear + ' MODEL'"
+        class="vehicle-year">
+      </Label>
+
+      <GridLayout
+        columns="*, *"
+        class="vehicle-stats">
+
         <StackLayout col="0">
-          <Label text="MILEAGE" class="stat-label"></Label>
-          <Label [text]="mileage.toLocaleString() + ' km'" class="stat-value"></Label>
+
+          <Label
+            text="MILEAGE"
+            class="stat-label">
+          </Label>
+
+          <Label
+            [text]="mileage.toLocaleString() + ' km'"
+            class="stat-value">
+          </Label>
+
         </StackLayout>
 
         <StackLayout col="1">
-          <Label text="NEXT SERVICE" class="stat-label"></Label>
-          <Label [text]="remainingKm.toLocaleString() + ' km'" class="stat-value"></Label>
+
+          <Label
+            text="NEXT SERVICE"
+            class="stat-label">
+          </Label>
+
+          <Label
+            *ngIf="nextMaintenance"
+            [text]="remainingKm.toLocaleString() + ' km'"
+            class="stat-value">
+          </Label>
+
+          <Label
+            *ngIf="!nextMaintenance"
+            text="None"
+            class="stat-value">
+          </Label>
+
         </StackLayout>
+
       </GridLayout>
+
     </StackLayout>
 
-    <Label text="Overview" class="section-title"></Label>
+    <!-- NO VEHICLE -->
+    <StackLayout
+      *ngIf="!vehicle"
+      class="activity-card">
 
-    <GridLayout columns="*, *" rows="auto, auto" class="overview-grid">
+      <Label
+        text="🚘 No vehicle registered"
+        class="activity-title">
+      </Label>
 
-      <StackLayout row="0" col="0" class="info-card">
-        <Label text="🔧" class="card-icon"></Label>
-        <Label text="MAINTENANCE" class="stat-label"></Label>
-        <Label [text]="nextService" class="card-value"></Label>
-        <Label [text]="'Due at ' + serviceDueKm.toLocaleString() + ' km'" class="card-description"></Label>
+      <Label
+        text="Open My Vehicles and add a vehicle to start using CarCare."
+        textWrap="true"
+        class="activity-description">
+      </Label>
+
+    </StackLayout>
+
+    <!-- HEALTH SCORE -->
+    <Label
+      text="Vehicle Health"
+      class="section-title">
+    </Label>
+
+    <StackLayout
+      *ngIf="vehicle"
+      class="vehicle-card">
+
+      <Label
+        text="VEHICLE HEALTH SCORE"
+        class="section-label">
+      </Label>
+
+      <Label
+        [text]="vehicleHealthScore + ' / 100'"
+        class="vehicle-name">
+      </Label>
+
+      <Label
+        [text]="healthStatus"
+        class="service-remaining">
+      </Label>
+
+      <Label
+        *ngIf="overdueServices === 0"
+        text="✓ No overdue maintenance"
+        class="card-description">
+      </Label>
+
+      <Label
+        *ngIf="overdueServices > 0"
+        [text]="overdueServices + (overdueServices === 1 ? ' overdue service' : ' overdue services')"
+        class="card-description">
+      </Label>
+
+    </StackLayout>
+
+    <!-- OVERVIEW -->
+    <Label
+      text="Overview"
+      class="section-title">
+    </Label>
+
+    <GridLayout
+      columns="*, *"
+      class="overview-grid">
+
+      <!-- MAINTENANCE -->
+      <StackLayout
+        col="0"
+        class="info-card">
+
+        <Label
+          text="🔧"
+          class="card-icon">
+        </Label>
+
+        <Label
+          text="MAINTENANCE"
+          class="stat-label">
+        </Label>
+
+        <Label
+          [text]="nextService"
+          textWrap="true"
+          class="card-value">
+        </Label>
+
+        <Label
+          *ngIf="nextMaintenance"
+          [text]="'Due at ' + serviceDueKm.toLocaleString() + ' km'"
+          textWrap="true"
+          class="card-description">
+        </Label>
+
+        <Label
+          *ngIf="!nextMaintenance"
+          text="Nothing scheduled"
+          textWrap="true"
+          class="card-description">
+        </Label>
+
       </StackLayout>
 
-      <StackLayout row="0" col="1" class="info-card">
-        <Label text="💰" class="card-icon"></Label>
-        <Label text="MONTHLY COST" class="stat-label"></Label>
-        <Label [text]="'$' + monthlyExpenses.toFixed(2)" class="card-value"></Label>
-        <Label text="Total this month" class="card-description"></Label>
+      <!-- EXPENSES -->
+      <StackLayout
+        col="1"
+        class="info-card">
+
+        <Label
+          text="💰"
+          class="card-icon">
+        </Label>
+
+        <Label
+          text="TOTAL COST"
+          class="stat-label">
+        </Label>
+
+        <Label
+          [text]="'$' + totalExpenses.toFixed(2)"
+          class="card-value">
+        </Label>
+
+        <Label
+          [text]="expenses.length + (expenses.length === 1 ? ' expense' : ' expenses')"
+          class="card-description">
+        </Label>
+
       </StackLayout>
 
     </GridLayout>
 
-    <Label text="Recent Activity" class="section-title"></Label>
+    <!-- RECENT ACTIVITY -->
+    <Label
+      text="Recent Activity"
+      class="section-title">
+    </Label>
 
     <StackLayout class="activity-card">
-      <Label text="⛽ Recent expense" class="activity-title"></Label>
-      <Label [text]="lastExpense" class="activity-description"></Label>
-    </StackLayout>
 
-    <StackLayout class="reminder-card">
-      <Label text="💡 Maintenance reminder" class="activity-title"></Label>
       <Label
-        [text]="'Your next oil change is in ' + remainingKm.toLocaleString() + ' km.'"
+        text="⛽ Recent expense"
+        class="activity-title">
+      </Label>
+
+      <Label
+        [text]="lastExpense"
         textWrap="true"
         class="activity-description">
       </Label>
+
     </StackLayout>
 
-    <Label text="CARCARE • DRIVE WITH CONFIDENCE" class="footer-text"></Label>
+    <!-- MAINTENANCE REMINDER -->
+    <StackLayout
+      *ngIf="nextMaintenance"
+      class="reminder-card">
+
+      <Label
+        text="💡 Maintenance reminder"
+        class="activity-title">
+      </Label>
+
+      <Label
+        [text]="nextService + ' is scheduled in ' + remainingKm.toLocaleString() + ' km.'"
+        textWrap="true"
+        class="activity-description">
+      </Label>
+
+    </StackLayout>
+
+    <StackLayout
+      *ngIf="!nextMaintenance"
+      class="reminder-card">
+
+      <Label
+        text="💡 Maintenance"
+        class="activity-title">
+      </Label>
+
+      <Label
+        text="No upcoming maintenance is currently scheduled."
+        textWrap="true"
+        class="activity-description">
+      </Label>
+
+    </StackLayout>
+
+    <!-- DYNAMIC DATA INFO -->
+    <StackLayout class="activity-card">
+
+      <Label
+        text="🔄 Live CarCare Data"
+        class="activity-title">
+      </Label>
+
+      <Label
+        text="Dashboard information is automatically calculated from your vehicles, expenses and maintenance records."
+        textWrap="true"
+        class="activity-description">
+      </Label>
+
+    </StackLayout>
+
+    <Label
+      text="CARCARE • DRIVE WITH CONFIDENCE"
+      class="footer-text">
+    </Label>
 
   </StackLayout>
 </ScrollView>

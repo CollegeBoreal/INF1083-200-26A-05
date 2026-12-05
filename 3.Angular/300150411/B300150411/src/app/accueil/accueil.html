@@ -1,0 +1,56 @@
+
+<div class="page">
+  <header class="header">
+    <h1>DRIVE NOW</h1>
+    <p>Find your perfect car and enjoy your journey.</p>
+  </header>
+
+  <div class="card">
+    <h2>Car Rental Booking</h2>
+    <p>Complete the form below to reserve your vehicle.</p>
+
+    <form [formGroup]="bookingForm" (ngSubmit)="onBookNow()">
+
+      <label>Full Name</label>
+      <input type="text" formControlName="fullName">
+
+      <label>Email</label>
+      <input type="email" formControlName="email">
+
+      <label>Username</label>
+      <input type="text" formControlName="username">
+
+      <label>Phone</label>
+      <input type="tel" formControlName="phone">
+
+      <label>Car Type</label>
+      <select formControlName="carType">
+        <option value="">Select a car</option>
+        <option value="Sedan">Sedan</option>
+        <option value="SUV">SUV</option>
+        <option value="Compact">Compact</option>
+        <option value="Luxury">Luxury</option>
+      </select>
+
+      <label>Pick-up Location</label>
+      <input type="text" formControlName="pickupLocation">
+
+      <label>Pick-up Date</label>
+      <input type="date" formControlName="pickupDate">
+
+      <label>Return Date</label>
+      <input type="date" formControlName="returnDate">
+
+      <label class="insurance">
+        <input type="checkbox" formControlName="insurance">
+        Additional insurance
+      </label>
+
+      <button type="submit">BOOK NOW</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>© 2026 DRIVE NOW - Car Rental Service</p>
+  </footer>
+</div>

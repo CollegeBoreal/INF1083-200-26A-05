@@ -120,7 +120,7 @@ json
 
 {"email":"test@test.com","username":"idir"}
 📸 Captures
-![Formulaire](images/form.jpeg)
+![Formulaire](images/correction.png)
 
 ⚠️ Remarque sur le nom du projet
 Le projet s'appelle B300156187 et le dossier aussi.

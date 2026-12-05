@@ -1,0 +1,44 @@
+ActionBar {
+  background-color: #0c2942;
+  color: #e7fbff;
+}
+
+GridLayout {
+  background-color: #eaf6fa;
+}
+
+GridLayout > StackLayout {
+  background-color: #0c2942;
+  animation-name: apparition;
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+}
+
+GridLayout > StackLayout > Label {
+  color: #e7fbff;
+}
+
+TextField {
+  margin: 10 0;
+  padding: 10;
+  border-radius: 8;
+  background-color: #ffffff;
+  color: #0c2942;
+  placeholder-color: #52657a;
+}
+
+Button {
+  border-radius: 8;
+  background-color: #76eed5;
+  color: #0c2942;
+  font-weight: bold;
+}
+
+ListView Label {
+  color: #0c2942;
+}
+
+@keyframes apparition {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

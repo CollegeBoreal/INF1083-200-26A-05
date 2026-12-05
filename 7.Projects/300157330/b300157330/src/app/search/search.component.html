@@ -1,0 +1,35 @@
+<ActionBar title="🔎 Rechercher une œuvre"></ActionBar>
+
+<GridLayout rows="auto, *">
+  <StackLayout row="0" padding="16">
+    <TextField
+      hint="Ex. Monet"
+      accessibilityLabel="Mot-clé de recherche"
+      [(ngModel)]="motCle"
+      returnKeyType="search"
+      (returnPress)="rechercher()"
+    ></TextField>
+
+    <Button text="🔎 Rechercher" (tap)="rechercher()"></Button>
+
+    <Label
+      [text]="resultat().message"
+      [visibility]="resultat().message ? 'visible' : 'collapse'"
+      textWrap="true"
+    ></Label>
+  </StackLayout>
+
+  <ListView row="1" [items]="resultat().oeuvres">
+    <ng-template let-oeuvre="item">
+      <StackLayout padding="16">
+        <Image [src]="oeuvre.imageUrl" height="160" stretch="aspectFit"></Image>
+        <Label [text]="oeuvre.titre" textWrap="true" fontWeight="bold"></Label>
+        <Label [text]="oeuvre.artiste" textWrap="true"></Label>
+        <Button
+          [text]="favoris.estFavori(oeuvre.id) ? '★ Retirer des favoris' : '☆ Ajouter aux favoris'"
+          (tap)="favoris.basculer(oeuvre)"
+        ></Button>
+      </StackLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

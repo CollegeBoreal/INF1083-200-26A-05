@@ -1,0 +1,97 @@
+<ActionBar backgroundColor="#050816" color="white">
+    <NavigationButton visibility="collapsed"></NavigationButton>
+
+    <GridLayout columns="45, *, auto" width="100%">
+
+        <StackLayout col="0"
+                     width="40"
+                     height="44"
+                     padding="7, 5"
+                     verticalAlignment="center"
+                     (tap)="onDrawerButtonTap()">
+
+            <StackLayout width="22"
+                         height="3"
+                         backgroundColor="#A78BFA"
+                         borderRadius="2"
+                         horizontalAlignment="left"
+                         marginTop="6">
+            </StackLayout>
+
+            <StackLayout width="14"
+                         height="3"
+                         backgroundColor="#A78BFA"
+                         borderRadius="2"
+                         horizontalAlignment="left"
+                         marginTop="7">
+            </StackLayout>
+
+        </StackLayout>
+
+      <Label col="1"
+       text="O R B I T"
+       color="#A78BFA"
+       fontSize="17"
+       fontWeight="bold"
+       horizontalAlignment="left"
+       verticalAlignment="center">
+</Label>
+
+    </GridLayout>
+</ActionBar>
+
+<ScrollView class="page">
+    <StackLayout class="container">
+
+       <GridLayout class="hero-card">
+
+    <Image src="~/assets/images/saturn.png"
+           stretch="aspectFill"
+           class="hero-image">
+    </Image>
+
+</GridLayout>
+
+        <Label text="BEYOND THE EARTH"
+               class="subtitle">
+        </Label>
+
+        <Label text="Explore the Universe."
+               class="title"
+               textWrap="true">
+        </Label>
+
+        <Label text="Discover planets, galaxies and the mysteries of our solar system."
+               class="description"
+               textWrap="true">
+        </Label>
+
+        <Button text="Launch Mission"
+        (tap)="launchMission()"
+        class="launch-button">
+</Button>
+
+        <GridLayout columns="*, *, *" class="stats-grid">
+
+            <StackLayout col="0" class="stat-card">
+    <Label text="⊕" class="stat-icon"></Label>
+    <Label text="9" class="stat-number"></Label>
+    <Label text="Worlds" class="stat-label"></Label>
+</StackLayout>
+
+            <StackLayout col="1" class="stat-card">
+                <Label text="✦" class="stat-icon"></Label>
+                <Label text="1" class="stat-number"></Label>
+                <Label text="Solar System" class="stat-label"></Label>
+            </StackLayout>
+
+            <StackLayout col="2" class="stat-card">
+                <Label text="◎" class="stat-icon"></Label>
+                <Label text="∞" class="stat-number"></Label>
+                <Label text="Discoveries" class="stat-label"></Label>
+            </StackLayout>
+
+        </GridLayout>
+
+    </StackLayout>
+</ScrollView>

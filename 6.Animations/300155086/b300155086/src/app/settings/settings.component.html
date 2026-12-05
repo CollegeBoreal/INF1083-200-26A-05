@@ -1,0 +1,186 @@
+
+
+<ActionBar backgroundColor="#09090F" color="white">
+
+    <NavigationButton visibility="collapsed"></NavigationButton>
+
+    <GridLayout columns="45, *" width="100%">
+
+        <StackLayout col="0"
+                     width="40"
+                     height="44"
+                     padding="7 5"
+                     verticalAlignment="center"
+                     (tap)="onDrawerButtonTap()">
+
+            <StackLayout width="22"
+                         height="3"
+                         backgroundColor="#A78BFA"
+                         borderRadius="2"
+                         horizontalAlignment="left"
+                         marginTop="6">
+            </StackLayout>
+
+            <StackLayout width="14"
+                         height="3"
+                         backgroundColor="#A78BFA"
+                         borderRadius="2"
+                         horizontalAlignment="left"
+                         marginTop="7">
+            </StackLayout>
+
+        </StackLayout>
+
+    </GridLayout>
+
+</ActionBar>
+
+
+<ScrollView backgroundColor="#09090F">
+
+    <StackLayout padding="25">
+
+        <Image src="~/assets/images/saturn.png"
+               height="200"
+               stretch="aspectFill"
+               borderRadius="20">
+        </Image>
+
+        <Label text="O R B I T"
+               color="#A78BFA"
+               fontSize="18"
+               fontWeight="bold"
+               textAlignment="center"
+               marginTop="25">
+        </Label>
+
+        <Label text="Orbit Explorer"
+               color="white"
+               fontSize="32"
+               fontWeight="bold"
+               textAlignment="center"
+               marginTop="10">
+        </Label>
+
+        <Label text="Version 1.0.0"
+               color="#A1A1AA"
+               textAlignment="center"
+               marginBottom="25">
+        </Label>
+
+        <StackLayout backgroundColor="#181824"
+                     borderRadius="18"
+                     padding="20"
+                     marginBottom="15">
+
+            <Label text="ABOUT THE PROJECT"
+                   color="#A78BFA"
+                   fontSize="13"
+                   fontWeight="bold">
+            </Label>
+
+            <Label text="Orbit Explorer is a mobile application designed to discover the solar system through interactive animations, planet information and AI-generated illustrations."
+                   color="#FFFFFF"
+                   fontSize="14"
+                   textWrap="true"
+                   marginTop="15">
+            </Label>
+
+        </StackLayout>
+
+        <StackLayout backgroundColor="#181824"
+                     borderRadius="18"
+                     padding="20"
+                     marginBottom="15">
+
+            <Label text="DEVELOPER"
+                   color="#A78BFA"
+                   fontSize="13"
+                   fontWeight="bold">
+            </Label>
+
+            <Label text="Tarek Akli"
+                   color="white"
+                   fontSize="24"
+                   fontWeight="bold"
+                   marginTop="12">
+            </Label>
+
+            <Label text="Student ID: 300155086"
+                   color="#A1A1AA"
+                   marginTop="8">
+            </Label>
+
+            <Label text="College Boreal"
+                   color="#A1A1AA"
+                   marginTop="5">
+            </Label>
+
+            <Label text="INF1083 - Lab 6: Animations"
+                   color="#A1A1AA"
+                   marginTop="5">
+            </Label>
+
+        </StackLayout>
+
+        <StackLayout backgroundColor="#181824"
+                     borderRadius="18"
+                     padding="20"
+                     marginBottom="15">
+
+            <Label text="TECHNOLOGIES"
+                   color="#A78BFA"
+                   fontSize="13"
+                   fontWeight="bold"
+                   marginBottom="15">
+            </Label>
+
+            <Label text="NativeScript"
+                   color="white"
+                   fontSize="17"
+                   marginBottom="10">
+            </Label>
+
+            <Label text="Angular"
+                   color="white"
+                   fontSize="17"
+                   marginBottom="10">
+            </Label>
+
+            <Label text="TypeScript"
+                   color="white"
+                   fontSize="17"
+                   marginBottom="10">
+            </Label>
+
+            <Label text="HTML &amp; SCSS"
+                   color="white"
+                   fontSize="17"
+                   marginBottom="10">
+            </Label>
+
+            <Label text="AI-generated illustrations"
+                   color="white"
+                   fontSize="17">
+            </Label>
+
+        </StackLayout>
+
+        <Label text="DESIGNED FOR SPACE EXPLORERS"
+               color="#A78BFA"
+               fontSize="11"
+               textAlignment="center"
+               marginTop="25">
+        </Label>
+
+        <Label text="Copyright © 2026 Tarek Akli"
+               color="#A1A1AA"
+               fontSize="12"
+               textAlignment="center"
+               marginTop="10"
+               marginBottom="20">
+        </Label>
+
+    </StackLayout>
+
+</ScrollView>

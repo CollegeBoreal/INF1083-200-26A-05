@@ -1,0 +1,43 @@
+
+<ActionBar title="Exemples de tâches"></ActionBar>
+
+<ScrollView>
+    <StackLayout padding="20">
+
+        <Label
+            text="Exemples de tâches"
+            class="h1 text-center"
+            style="color: #1976D2;">
+        </Label>
+
+        <Label
+            text="Ces tâches sont récupérées depuis Internet."
+            class="text-center"
+            textWrap="true"
+            style="margin-top: 15;">
+        </Label>
+
+        <Label
+            *ngIf="errorMessage"
+            [text]="errorMessage"
+            class="text-center">
+        </Label>
+
+        <StackLayout *ngFor="let task of tasks"
+            style="margin-top: 15; padding: 10; border-width: 1; border-color: #cccccc; border-radius: 8;">
+
+            <Label
+                [text]="task.title"
+                textWrap="true"
+                style="font-size: 16;">
+            </Label>
+
+            <Label
+                [text]="task.completed ? 'Terminée' : 'À faire'"
+                style="color: #1976D2; margin-top: 5;">
+            </Label>
+
+        </StackLayout>
+
+    </StackLayout>
+</ScrollView>

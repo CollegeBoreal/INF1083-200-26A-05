@@ -1,0 +1,9 @@
+node_modules/
+platforms/
+hooks/
+__pycache__/
+*.sqlite3*
+.env
+.DS_Store
+desktop-preview.png
+mobile-web-preview.png

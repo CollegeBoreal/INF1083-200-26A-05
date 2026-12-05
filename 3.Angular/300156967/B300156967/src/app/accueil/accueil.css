@@ -1,0 +1,31 @@
+﻿.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #e0f2fe, #eef2ff);
+  font-family: system-ui, sans-serif;
+}
+
+.carte {
+  padding: 40px;
+  border-radius: 20px;
+  background: white;
+  color: #172554;
+  text-align: center;
+  box-shadow: 0 16px 40px #17255422;
+}
+
+button {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e3a8a;
+}
