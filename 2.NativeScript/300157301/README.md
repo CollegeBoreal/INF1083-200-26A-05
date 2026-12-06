@@ -1,4 +1,4 @@
-# Projet NativeScript – MEHANI ABDENOUR 300157301
+# Projet NativeScript – MEHANI ABDENOUR
 
 **Cours :** INF1083  
 **Numéro d'étudiant :** 300157301  
@@ -40,3 +40,7 @@ ns run android
 ## Objectif
 
 L'objectif est de se familiariser avec NativeScript, de découvrir la structure d'un projet Angular et de réaliser une première application mobile fonctionnelle.
+
+## Captures d'écran
+
+Les captures d'écran du travail sont disponibles dans le répertoire `images`. Elles présentent les étapes de réalisation et les commandes utilisées avec NativeScript.
