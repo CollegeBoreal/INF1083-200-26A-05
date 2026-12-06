@@ -6,19 +6,21 @@ Comprendre les formulaires ReactiveForms d'Angular dans une application NativeSc
 
 ## 🚀 Réalisation prévue
 
-- Créer le projet B300155466 avec NativeScript.
-- Modifier le fichier home.component.html.
-- Ajouter les champs Email et Username.
-- Ajouter le bouton Sign up.
-- Configurer le formulaire avec FormBuilder.
-- Utiliser Validators.required pour les champs obligatoires.
-- Importer NativeScriptFormsModule et ReactiveFormsModule.
+- Création du projet B300155466.
+- Création du formulaire avec StackLayout.
+- Ajout des champs Email et Username.
+- Ajout du bouton Sign up.
+- Configuration du formulaire avec FormBuilder.
+- Utilisation de Validators.required.
+- Importation de NativeScriptFormsModule et ReactiveFormsModule.
 
 ## ✅ Résultat attendu
 
-Afficher le courriel et le nom de l'utilisateur dans la console après avoir cliqué sur Sign up.
+Après avoir cliqué sur Sign up, les informations saisies doivent s'afficher dans la console :
 
-## 🖼️ Captures d'écran
+`{"email":"testtest.com","username":"hana"}`
+
+## 🖼️ Exemples illustratifs
 
 ### Interface de l'application
 
