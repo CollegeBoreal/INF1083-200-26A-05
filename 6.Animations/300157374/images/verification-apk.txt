@@ -1,0 +1,16 @@
+INF1083 - Labo 6 - Animations - 300157374
+Verification du fichier APK compile
+
+Application : org.nativescript.b300157374.animation
+APK : app-debug.apk
+Taille en octets : 119948652
+SHA-256 : 326EAD08E6042DA7045882FE73ECD0137151A41AF2D84012BBDE1879287D9A3F
+
+Sortie de apksigner verify --verbose :
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+
+Execution Android non verifiee.
