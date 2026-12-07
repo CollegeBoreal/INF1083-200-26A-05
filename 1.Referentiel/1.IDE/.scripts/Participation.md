@@ -1,4 +1,4 @@
-# Participation au 06-12-2026 16:57
+# Participation au 07-12-2026 00:38
 
 | Table des matières            | Description                                             |
 |-------------------------------|---------------------------------------------------------|
@@ -17,7 +17,7 @@
 |:hash:| Boréal :id:                | README.md    | images |
 |------|----------------------------|--------------|--------|
 | 0 | [300141685](../300141685/README.md) :point_right: [soulemaneBRY](https://github.com/soulemaneBRY) <image src='https://avatars0.githubusercontent.com/u/157196575?s=460&v=4' width=20 height=20></image> | :x: | :x: |
-| 1 | [300147065](../300147065/README.md) :point_right: [ahmedboreal](https://github.com/ahmedboreal) <image src='https://avatars0.githubusercontent.com/u/266599103?s=460&v=4' width=20 height=20></image> | :x: | :x: |
+| 1 | [300147065](../300147065/README.md) :point_right: [ahmedboreal](https://github.com/ahmedboreal) <image src='https://avatars0.githubusercontent.com/u/266599103?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 2 | [300150411](../300150411/README.md) :point_right: [brhnkess](https://github.com/brhnkess) <image src='https://avatars0.githubusercontent.com/u/211593030?s=460&v=4' width=20 height=20></image> | :x: | :x: |
 | 3 | [300150477](../300150477/README.md) :point_right: [Trafalgar-D-Low](https://github.com/Trafalgar-D-Low) <image src='https://avatars0.githubusercontent.com/u/195692630?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
 | 4 | [300150564](../300150564/README.md) :point_right: [wassimbnr](https://github.com/wassimbnr) <image src='https://avatars0.githubusercontent.com/u/102555452?s=460&v=4' width=20 height=20></image> | :heavy_check_mark: | :heavy_check_mark: |
@@ -49,4 +49,4 @@
 | 30 | [300157374](../300157374/README.md) :point_right: [yanisna](https://github.com/yanisna) <image src='https://avatars0.githubusercontent.com/u/255961683?s=460&v=4' width=20 height=20></image> | :x: | :x: |
 | 31 | [300157416](../300157416/README.md) :point_right: [lounisyounes](https://github.com/lounisyounes) <image src='https://avatars0.githubusercontent.com/u/232939450?s=460&v=4' width=20 height=20></image> | :x: | :x: |
 | 32 | [300157424](../300157424/README.md) :point_right: [MA-JID-06](https://github.com/MA-JID-06) <image src='https://avatars0.githubusercontent.com/u/258873685?s=460&v=4' width=20 height=20></image> | :x: | :x: |
-| :abacus: | \$\\frac{17}{33}\$ = 51.52% | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 17 |
+| :abacus: | \$\\frac{18}{33}\$ = 54.55% | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 18 |
