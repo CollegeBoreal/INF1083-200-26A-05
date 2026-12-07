@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="880" viewBox="0 0 570 880" font-family="Segoe UI, sans-serif" role="img" aria-label="Maquette Ticket Assist — Accueil">
+<rect width="570" height="880" fill="#edf2f8"/>
+<rect width="570" height="175" fill="#153e63"/>
+<text x="35" y="48" font-size="19" fill="#bee5ff" font-weight="600">TICKET ASSIST</text>
+<text x="35" y="105" font-size="38" fill="white" font-weight="600">Accueil</text>
+<text x="35" y="145" font-size="18" fill="#bee5ff" font-weight="600">INF1083 · MAQUETTE</text>
+<rect x="35" y="221" width="500" height="115" rx="15" fill="white"/><text x="57" y="266" font-size="25" fill="#14263b" font-weight="600">1 ticket ouvert</text><text x="57" y="302" font-size="20" fill="#42566c" font-weight="400">Suivi des demandes de soutien</text>
+<rect x="35" y="354" width="500" height="79" rx="15" fill="white"/><text x="57" y="399" font-size="25" fill="#14263b" font-weight="600">Créer un ticket</text>
+<rect x="35" y="451" width="500" height="79" rx="15" fill="white"/><text x="57" y="496" font-size="25" fill="#14263b" font-weight="600">Voir les tickets</text>
+<path d="M35 784H535" stroke="#bdcbd9"/>
+<text x="35" y="820" font-size="22" fill="#14263b" font-weight="600">Maquette de conception</text>
+<text x="35" y="850" font-size="18" fill="#42566c" font-weight="400">Aucune exécution Android représentée</text>
+</svg>
