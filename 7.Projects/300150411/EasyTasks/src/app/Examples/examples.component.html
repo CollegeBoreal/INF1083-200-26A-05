@@ -1,43 +1,14 @@
-
-<ActionBar title="Exemples de tâches"></ActionBar>
+﻿<ActionBar title="Exemples de tâches"></ActionBar>
 
 <ScrollView>
-    <StackLayout padding="20">
-
-        <Label
-            text="Exemples de tâches"
-            class="h1 text-center"
-            style="color: #1976D2;">
-        </Label>
-
-        <Label
-            text="Ces tâches sont récupérées depuis Internet."
-            class="text-center"
-            textWrap="true"
-            style="margin-top: 15;">
-        </Label>
-
-        <Label
-            *ngIf="errorMessage"
-            [text]="errorMessage"
-            class="text-center">
-        </Label>
-
-        <StackLayout *ngFor="let task of tasks"
-            style="margin-top: 15; padding: 10; border-width: 1; border-color: #cccccc; border-radius: 8;">
-
-            <Label
-                [text]="task.title"
-                textWrap="true"
-                style="font-size: 16;">
-            </Label>
-
-            <Label
-                [text]="task.completed ? 'Terminée' : 'À faire'"
-                style="color: #1976D2; margin-top: 5;">
-            </Label>
-
-        </StackLayout>
-
+  <StackLayout padding="20">
+    <Label text="Exemples de tâches" class="h1" style="color: #1976D2;"></Label>
+    <Label text="Ces exemples sont chargés depuis une API publique." textWrap="true" style="margin-top: 8;"></Label>
+    <ActivityIndicator *ngIf="isLoading" busy="true" style="margin-top: 20;"></ActivityIndicator>
+    <Label *ngIf="errorMessage" [text]="errorMessage" textWrap="true" class="text-center" style="margin-top: 20;"></Label>
+    <StackLayout *ngFor="let task of tasks" style="margin-top: 14; padding: 12; border-width: 1; border-color: #dddddd; border-radius: 8;">
+      <Label [text]="task.title" textWrap="true" style="font-size: 16;"></Label>
+      <Label [text]="task.completed ? 'Terminée' : 'À faire'" style="color: #1976D2; margin-top: 5;"></Label>
     </StackLayout>
+  </StackLayout>
 </ScrollView>

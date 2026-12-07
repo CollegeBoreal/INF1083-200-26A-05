@@ -1,45 +1,22 @@
-
-<ActionBar title="Mes tâches"></ActionBar>
+﻿<ActionBar title="Mes tâches"></ActionBar>
 
 <ScrollView>
-    <StackLayout padding="20">
+  <StackLayout padding="20">
+    <Label text="Mes tâches" class="h1" style="color: #1976D2;"></Label>
+    <Label text="Ajoutez un devoir, puis cochez-le lorsqu'il est terminé. Vos tâches restent enregistrées sur cet appareil." textWrap="true" style="margin-bottom: 18;"></Label>
 
-        <Label
-            text="Ma liste de tâches"
-            class="h1 text-center"
-            style="color: #1976D2;">
-        </Label>
+    <TextField hint="Ex. Lire le chapitre 3" [(ngModel)]="newTask" returnKeyType="done" (returnPress)="addTask()"></TextField>
+    <Button text="Ajouter une tâche" (tap)="addTask()" class="btn btn-primary"></Button>
 
-        <TextField
-            hint="Entrez une nouvelle tâche"
-            [(ngModel)]="newTask">
-        </TextField>
+    <Label *ngIf="taskStore.tasks().length === 0" text="Aucune tâche pour le moment. Ajoutez votre premier devoir ci-dessus." textWrap="true" class="text-center" style="margin-top: 24;"></Label>
 
-        <Button
-            text="Ajouter une tâche"
-            (tap)="addTask()"
-            class="btn btn-primary">
-        </Button>
-
-        <Label
-            text="Mes tâches"
-            class="h2"
-            style="margin-top: 25;">
-        </Label>
-
-        <StackLayout *ngFor="let task of tasks; let i = index">
-
-            <Label
-                [text]="task"
-                style="font-size: 18; margin-top: 10;">
-            </Label>
-
-            <Button
-                text="Supprimer"
-                (tap)="removeTask(i)">
-            </Button>
-
-        </StackLayout>
-
+    <StackLayout *ngFor="let task of taskStore.tasks()" style="margin-top: 14; padding: 12; border-width: 1; border-color: #dddddd; border-radius: 8;">
+      <GridLayout columns="*,auto" rows="auto,auto">
+        <Label col="0" row="0" [text]="(task.completed ? '✓ ' : '') + task.title" textWrap="true" style="font-size: 17;"></Label>
+        <Button col="1" row="0" [text]="task.completed ? 'Annuler' : 'Terminer'" (tap)="taskStore.toggleTask(task.id)" style="margin-left: 8;"></Button>
+        <Label col="0" row="1" [text]="task.completed ? 'Terminée' : 'À faire'" style="color: #1976D2; margin-top: 5;"></Label>
+        <Button col="1" row="1" text="Supprimer" (tap)="taskStore.removeTask(task.id)" style="margin-left: 8;"></Button>
+      </GridLayout>
     </StackLayout>
+  </StackLayout>
 </ScrollView>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="820" viewBox="0 0 400 820">
+  <rect width="400" height="820" rx="28" fill="#eaf2fb"/>
+  <rect x="22" y="18" width="356" height="784" rx="28" fill="#fff" stroke="#d8e1ec" stroke-width="2"/>
+  <text x="44" y="53" font-family="Arial,sans-serif" font-size="13" fill="#555">9:41</text>
+  <text x="335" y="53" font-family="Arial,sans-serif" font-size="13" fill="#555">● ▰</text>
+  <rect x="23" y="68" width="354" height="58" fill="#f5f5f5"/>
+  <text x="42" y="105" font-family="Arial,sans-serif" font-size="21" fill="#222">EasyTasks</text>
+  <text x="200" y="190" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#1976d2">Bienvenue sur EasyTasks</text>
+  <text x="200" y="225" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#666">Organisez vos devoirs et suivez</text>
+  <text x="200" y="249" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#666">votre progression.</text>
+  <text x="200" y="314" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#333">MA PROGRESSION</text>
+  <rect x="44" y="338" width="146" height="126" rx="14" fill="#eaf2fb"/>
+  <text x="117" y="395" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" fill="#1976d2">0</text>
+  <text x="117" y="431" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#555">À faire</text>
+  <rect x="210" y="338" width="146" height="126" rx="14" fill="#eaf7ef"/>
+  <text x="283" y="395" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" fill="#287a46">0</text>
+  <text x="283" y="431" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#555">Terminées</text>
+  <text x="200" y="530" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#555">Ajoutez vos tâches dans l’onglet</text>
+  <text x="200" y="554" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#555">Mes tâches pour commencer.</text>
+  <rect x="23" y="728" width="354" height="73" fill="#1976d2"/>
+  <text x="82" y="770" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#fff">Accueil</text>
+  <text x="200" y="770" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#dce9f8">Mes tâches</text>
+  <text x="318" y="770" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#dce9f8">Exemples</text>
+  <text x="200" y="795" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#5f83b1">MAQUETTE — aperçu illustratif</text>
+</svg>

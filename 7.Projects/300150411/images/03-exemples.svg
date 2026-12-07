@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="820" viewBox="0 0 400 820">
+  <rect width="400" height="820" rx="28" fill="#eaf2fb"/>
+  <rect x="22" y="18" width="356" height="784" rx="28" fill="#fff" stroke="#d8e1ec" stroke-width="2"/>
+  <text x="44" y="53" font-family="Arial,sans-serif" font-size="13" fill="#555">9:41</text>
+  <text x="335" y="53" font-family="Arial,sans-serif" font-size="13" fill="#555">● ▰</text>
+  <rect x="23" y="68" width="354" height="58" fill="#f5f5f5"/>
+  <text x="42" y="105" font-family="Arial,sans-serif" font-size="21" fill="#222">Exemples de tâches</text>
+  <text x="42" y="174" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#1976d2">Exemples de tâches</text>
+  <text x="42" y="208" font-family="Arial,sans-serif" font-size="15" fill="#555">Données de démonstration venant</text>
+  <text x="42" y="231" font-family="Arial,sans-serif" font-size="15" fill="#555">de l’API JSONPlaceholder.</text>
+  <rect x="42" y="263" width="316" height="98" rx="12" fill="#fff" stroke="#ddd" stroke-width="1.5"/>
+  <text x="58" y="301" font-family="Arial,sans-serif" font-size="16" fill="#333">Exemple de tâche 1</text>
+  <text x="58" y="333" font-family="Arial,sans-serif" font-size="14" fill="#1976d2">À faire</text>
+  <rect x="42" y="375" width="316" height="98" rx="12" fill="#fff" stroke="#ddd" stroke-width="1.5"/>
+  <text x="58" y="413" font-family="Arial,sans-serif" font-size="16" fill="#333">Exemple de tâche 2</text>
+  <text x="58" y="445" font-family="Arial,sans-serif" font-size="14" fill="#287a46">Terminée</text>
+  <rect x="42" y="487" width="316" height="98" rx="12" fill="#fff" stroke="#ddd" stroke-width="1.5"/>
+  <text x="58" y="525" font-family="Arial,sans-serif" font-size="16" fill="#333">Exemple de tâche 3</text>
+  <text x="58" y="557" font-family="Arial,sans-serif" font-size="14" fill="#1976d2">À faire</text>
+  <rect x="23" y="728" width="354" height="73" fill="#1976d2"/>
+  <text x="82" y="770" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#dce9f8">Accueil</text>
+  <text x="200" y="770" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#dce9f8">Mes tâches</text>
+  <text x="318" y="770" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#fff">Exemples</text>
+  <text x="200" y="795" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#5f83b1">MAQUETTE — aperçu illustratif</text>
+</svg>
