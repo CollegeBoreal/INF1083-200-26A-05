@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="880" viewBox="0 0 570 880" font-family="Segoe UI,sans-serif" role="img" aria-label="Maquette — Parcourir">
+<rect width="570" height="880" fill="#edf2f8"/>
+<rect width="570" height="174" fill="#153e63"/>
+<text x="35" y="46" font-size="21" fill="#bee5ff">INF1083 · 6.Animations</text>
+<text x="35" y="106" font-size="40" font-weight="700" fill="white">Parcourir</text>
+<text x="35" y="143" font-size="19" fill="#bee5ff">MAQUETTE DE CONCEPTION</text>
+<rect x="35" y="215" width="500" height="80" rx="15" fill="white"/>
+<text x="57" y="265" font-size="24" font-weight="600" fill="#14263b">Menu</text>
+<rect x="35" y="319" width="500" height="80" rx="15" fill="white"/>
+<text x="57" y="369" font-size="24" font-weight="600" fill="#14263b">Image · Position initiale</text>
+<rect x="35" y="423" width="500" height="80" rx="15" fill="white"/>
+<text x="57" y="473" font-size="24" font-weight="600" fill="#14263b">Animer</text>
+<rect x="35" y="527" width="500" height="80" rx="15" fill="white"/>
+<text x="57" y="577" font-size="24" font-weight="600" fill="#14263b">Opacité, déplacement, échelle, rotation</text>
+<path d="M35 782H535" stroke="#bdcbd9"/>
+<text x="35" y="818" font-size="22" fill="#284865">Illustration du résultat attendu</text>
+<text x="35" y="850" font-size="18" fill="#42566c">Aucune exécution représentée</text>
+</svg>
