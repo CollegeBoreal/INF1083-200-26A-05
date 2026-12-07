@@ -6,15 +6,23 @@
 **Cours :** INF1083 – Développement d'applications  
 **Session :** Automne 2026
 
-## 1. Objectif
+## 1. Introduction
 
-L'objectif de ce laboratoire est de découvrir les animations
-dans une application NativeScript Angular.
+Ce laboratoire porte sur les animations dans une
+application mobile avec NativeScript Angular.
 
-- Animation déclarative avec CSS.
-- Animation impérative avec TypeScript.
+## 2. Objectifs
 
-## 2. Création du projet
+- Comprendre les animations déclaratives avec CSS.
+- Utiliser les animations impératives avec TypeScript.
+- Modifier la couleur, la position et la taille
+  des éléments d'une application.
+- Améliorer les interactions avec l'utilisateur.
+
+## 3. Création du projet
+
+Les commandes nécessaires pour créer et lancer
+le projet sont les suivantes :
 
 ```bash
 ns create b300155466 --template @nativescript/template-drawer-navigation-ng
@@ -22,12 +30,17 @@ cd b300155466
 ns run android
 ```
 
-## 3. Animation déclarative – Home
+### Illustration de la création du projet
 
-Cette animation permet de changer la couleur
-d'un bouton du bleu au violet en deux secondes.
+![Simulation de création du projet](images/creation-projet.png)
 
-### Code HTML
+## 4. Animation déclarative – Page Home
+
+Cette animation permet de modifier automatiquement
+la couleur d'un bouton du rouge au vert pendant
+une durée de deux secondes.
+
+### Fichier home.component.html
 
 ```html
 <GridLayout class="page__content">
@@ -35,12 +48,17 @@ d'un bouton du bleu au violet en deux secondes.
 </GridLayout>
 ```
 
-### Code SCSS
+### Fichier home.component.scss
 
 ```scss
 @keyframes bgAnimation {
-    from { background-color: blue; }
-    to { background-color: purple; }
+    from {
+        background-color: red;
+    }
+
+    to {
+        background-color: green;
+    }
 }
 
 .background {
@@ -55,95 +73,158 @@ d'un bouton du bleu au violet en deux secondes.
 }
 ```
 
-### Résultat attendu
+### Configuration du composant Home
+
+```typescript
+@Component({
+    standalone: false,
+    selector: 'Home',
+    templateUrl: './home.component.html',
+    styleUrls: ['./home.component.scss'],
+})
+```
+
+### Explication
+
+- keyframes : définit les étapes de l'animation.
+- animation-duration : définit la durée.
+- animation-fill-mode : conserve la couleur finale.
+- border-radius : permet d'obtenir un bouton rond.
+
+### Exemple du résultat attendu
+
+Image provenant du travail de Rayan Lounis.
 
 ![Animation CSS](images/animation-css.png)
 
-## 4. Animation impérative – Browse
+## 5. Animation impérative – Page Browse
 
 Cette animation utilise la méthode animate()
-pour appliquer plusieurs effets à une image.
+de NativeScript pour appliquer plusieurs effets
+à une image.
 
-### Code TypeScript
+### Fichier browse.component.html
+
+```html
+<StackLayout>
+    <AbsoluteLayout width="300"
+                    height="300"
+                    class="bg-primary m-15"
+                    borderRadius="20">
+
+        <Image #cible
+               src="~/assets/hana.png"
+               width="120"
+               height="120"
+               left="90"
+               top="90">
+        </Image>
+
+    </AbsoluteLayout>
+
+    <Button text="Animate"
+            (tap)="animate(cible)"
+            class="btn btn-primary">
+    </Button>
+</StackLayout>
+```
+
+### Fichier browse.component.ts
+
+Importer View depuis NativeScript :
+
+```typescript
+import { View } from '@nativescript/core';
+```
+
+Ajouter cette méthode dans BrowseComponent :
 
 ```typescript
 animate(cible: unknown) {
+
     const view = cible as View;
     const duration = 300;
 
     view.animate({ opacity: 0, duration })
-        .then(() => view.animate({ opacity: 1, duration }))
+
         .then(() => view.animate({
-            translate: { x: 200, y: 200 }, duration
+            opacity: 1, duration
         }))
+
         .then(() => view.animate({
-            translate: { x: 0, y: 0 }, duration
+            translate: { x: 200, y: 200 },
+            duration
         }))
+
         .then(() => view.animate({
-            scale: { x: 5, y: 5 }, duration
+            translate: { x: 0, y: 0 },
+            duration
         }))
+
         .then(() => view.animate({
-            scale: { x: 1, y: 1 }, duration
+            scale: { x: 5, y: 5 },
+            duration
         }))
-        .then(() => view.animate({ rotate: 180, duration }))
-        .then(() => view.animate({ rotate: 0, duration }))
-        .then(() => console.log('Animation finished'))
-        .catch(e => console.log(e.message));
+
+        .then(() => view.animate({
+            scale: { x: 1, y: 1 },
+            duration
+        }))
+
+        .then(() => view.animate({
+            rotate: 180, duration
+        }))
+
+        .then(() => view.animate({
+            rotate: 0, duration
+        }))
+
+        .then(() => {
+            console.log('Animation finished');
+        })
+
+        .catch(e => {
+            console.log(e.message);
+        });
 }
 ```
 
-### Les effets de l'animation
+## 6. Explication des animations
 
-- Disparition et réapparition.
-- Déplacement de l'image.
-- Agrandissement et réduction.
-- Rotation de l'image.
+| Propriété | Effet |
+|-----------|-------|
+| opacity | Disparition et réapparition |
+| translate | Déplacement de l'image |
+| scale | Agrandissement et réduction |
+| rotate | Rotation de l'image |
+| duration | Durée de l'animation |
 
-### Page Browse
+Chaque étape dure 300 millisecondes.
 
-![Page Browse](images/browse.png)
+## 7. Illustrations de la page Browse
 
-### Image pendant l'animation
-
-![Animation image](images/animation-image.png)
-
-## 5. Vérification dans la console
-
-Le message Animation finished indique que
-l'animation est terminée.
-
-![Console](images/console.png)
-
-## 6. Conclusion
-
-Ce laboratoire permet de comprendre la différence
-entre les animations déclaratives et impératives
-et leur utilité dans une application mobile.
-## Illustrations du laboratoire
-
-### 1. Création du projet NativeScript
-
-![Simulation de création du projet](images/creation-projet.png)
-
-### 2. Animation déclarative CSS
-
-Exemple de résultat provenant du travail de Rayan Lounis.
-
-![Animation CSS](images/animation-css.png)
-
-### 3. Page Browse avant l'animation
+### Avant l'animation
 
 ![Simulation de la page Browse](images/browse.png)
 
-### 4. Agrandissement de l'image
+### Pendant l'animation
 
-![Simulation de l'animation](images/animation-image.png)
+![Simulation de l'agrandissement](images/animation-image.png)
 
-## Conclusion
+## 8. Vérification
 
-Ce laboratoire permet de comprendre les animations
-déclaratives avec CSS et les animations impératives
-avec TypeScript.
+Le message Animation finished doit apparaître
+dans la console lorsque toutes les animations
+sont terminées.
 
-Les simulations illustrent les résultats attendus.
-Les tests réels restent à valider.
+Les illustrations présentent les résultats attendus.
+L'exécution et les tests réels restent à valider.
+
+## 9. Conclusion
+
+Ce laboratoire permet de comprendre la différence
+entre les animations déclaratives avec CSS et
+les animations impératives avec TypeScript.
+
+Ces animations permettent de rendre une application
+mobile plus dynamique et interactive.
