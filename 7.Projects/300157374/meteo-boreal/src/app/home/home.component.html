@@ -1,0 +1,40 @@
+<ActionBar title="Météo Boréal"></ActionBar>
+<TabView>
+  <StackLayout *tabItem="{title: 'Aujourd’hui'}" class="screen">
+    <Label class="heading" [text]="cities[cityIndex()].name"></Label>
+    @if (loading()) { <ActivityIndicator [busy]="true"></ActivityIndicator> }
+    @if (error()) { <Label class="error" [text]="error()" textWrap="true"></Label> }
+    @if (data(); as weather) {
+      <StackLayout class="card">
+        <Label class="temperature" [text]="weather.current.temperature_2m + ' °C'"></Label>
+        <Label [text]="'Humidité · ' + weather.current.relative_humidity_2m + ' %'"></Label>
+        <Label [text]="'Vent · ' + weather.current.wind_speed_10m + ' km/h'"></Label>
+      </StackLayout>
+    }
+    <Button class="action" text="Actualiser" [isEnabled]="!loading()" (tap)="refresh()"></Button>
+  </StackLayout>
+  <ScrollView *tabItem="{title: 'Prévisions'}">
+    <StackLayout class="screen">
+      <Label class="heading" text="Cinq jours"></Label>
+      <Label [text]="cities[cityIndex()].name"></Label>
+      @if (loading()) { <ActivityIndicator [busy]="true"></ActivityIndicator> }
+      @if (error()) { <Label class="error" [text]="error()" textWrap="true"></Label> }
+      @if (data(); as weather) {
+        @for (day of weather.daily.time; track day; let i = $index) {
+          <GridLayout columns="*,auto" class="card">
+            <Label [text]="day"></Label>
+            <Label col="1" [text]="weather.daily.temperature_2m_min[i] + ' / ' + weather.daily.temperature_2m_max[i] + ' °C'"></Label>
+          </GridLayout>
+        }
+      }
+    </StackLayout>
+  </ScrollView>
+  <StackLayout *tabItem="{title: 'Villes'}" class="screen">
+    <Label class="heading" text="Choisir une ville"></Label>
+    @for (city of cities; track city.name; let i = $index) {
+      <Button class="action" [text]="city.name + (cityIndex() === i ? ' ✓' : '')"
+        [isEnabled]="!loading() && cityIndex() !== i" (tap)="chooseCity(i)"></Button>
+    }
+    <Label text="Données météo · Open-Meteo" class="source"></Label>
+  </StackLayout>
+</TabView>

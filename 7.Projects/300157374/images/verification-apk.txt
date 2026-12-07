@@ -1,0 +1,16 @@
+INF1083 - Labo 7 - Meteo Boreal - 300157374
+Verification du fichier APK compile
+
+Application : org.nativescript.b300157374.meteo
+APK : app-debug.apk
+Taille en octets : 119503584
+SHA-256 : 6AB90C58BE70464C455161E64F38522758DF784BCAE89CE459F42E028068CB66
+
+Sortie de apksigner verify --verbose :
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+
+Execution Android non verifiee.

@@ -1,0 +1,8 @@
+.screen { padding: 24; background-color: #edf4fa; color: #132b43; }
+.heading { font-size: 28; font-weight: bold; margin-bottom: 16; }
+.card { padding: 16; margin: 8 0; background-color: white; border-radius: 14; }
+.temperature { font-size: 42; font-weight: bold; color: #124e78; }
+.action { background-color: #124e78; color: white; border-radius: 12; margin-top: 10; }
+.action:disabled { opacity: .55; }
+.error { color: #9e3030; margin: 12 0; }
+.source { margin-top: 24; color: #38546e; }
