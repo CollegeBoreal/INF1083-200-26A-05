@@ -59,7 +59,7 @@ styleUrls: ['./home.component.scss'],
 
 Au chargement de **Home**, le bouton passe du rouge au vert, puis conserve sa couleur finale.
 
-![Écran Home avec le bouton vert après la transition](images/accueil.png)
+![Écran Home avec le bouton vert après la transition](images/ca6db675-8880-4180-8c2c-6420e965350f.png)
 
 ## 4. Browse — Animation du logo en TypeScript
 
