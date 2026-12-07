@@ -1,4 +1,4 @@
-<GridLayout rows="*, auto">
+﻿<GridLayout rows="*, auto">
 
     <page-router-outlet row="0"></page-router-outlet>
 
@@ -9,7 +9,7 @@
             text="Accueil"
             color="white"
             backgroundColor="#1976D2"
-            (tap)="goTo('/home')">
+            [nsRouterLink]="['/home']">
         </Button>
 
         <Button
@@ -17,7 +17,7 @@
             text="Mes tâches"
             color="white"
             backgroundColor="#1976D2"
-            (tap)="goTo('/tasks')">
+            [nsRouterLink]="['/tasks']">
         </Button>
 
         <Button
@@ -25,7 +25,7 @@
             text="Exemples"
             color="white"
             backgroundColor="#1976D2"
-            (tap)="goTo('/examples')">
+            [nsRouterLink]="['/examples']">
         </Button>
 
     </GridLayout>

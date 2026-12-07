@@ -1,40 +1,22 @@
-
-<ActionBar title="EasyTasks"></ActionBar>
+﻿<ActionBar title="EasyTasks"></ActionBar>
 
 <ScrollView>
-    <StackLayout padding="20">
+  <StackLayout padding="20">
+    <Label text="Bienvenue sur EasyTasks" class="h1 text-center" style="color: #1976D2; margin-top: 28;"></Label>
+    <Label text="Un outil simple pour organiser vos devoirs et suivre votre progression." textWrap="true" class="h3 text-center" style="margin-top: 14;"></Label>
 
-        <Label
-            text="Bienvenue sur EasyTasks !"
-            class="h1 text-center"
-            style="color: #1976D2; margin-top: 30;">
-        </Label>
+    <Label text="MA PROGRESSION" class="h2 text-center" style="margin-top: 34;"></Label>
+    <GridLayout columns="*,*" style="margin-top: 12;">
+      <StackLayout col="0" class="text-center" style="padding: 14; margin: 5; background-color: #EAF2FB; border-radius: 8;">
+        <Label [text]="pendingCount" style="font-size: 28; color: #1976D2;"></Label>
+        <Label text="À faire"></Label>
+      </StackLayout>
+      <StackLayout col="1" class="text-center" style="padding: 14; margin: 5; background-color: #EAF7EF; border-radius: 8;">
+        <Label [text]="completedCount" style="font-size: 28; color: #287A46;"></Label>
+        <Label text="Terminées"></Label>
+      </StackLayout>
+    </GridLayout>
 
-        <Label
-            text="Organisez facilement vos tâches quotidiennes."
-            class="h3 text-center"
-            textWrap="true"
-            style="margin-top: 20;">
-        </Label>
-
-        <Label
-            text="MES TACHES"
-            class="h2 text-center"
-            style="margin-top: 40;">
-        </Label>
-
-        <Label
-            text="Ajoutez vos tâches, suivez votre progression et restez organisé."
-            class="text-center"
-            textWrap="true"
-            style="font-size: 16; margin-top: 15;">
-        </Label>
-
-        <Label
-            text="EasyTasks - Simple et pratique !"
-            class="h3 text-center"
-            style="color: #1976D2; margin-top: 40;">
-        </Label>
-
-    </StackLayout>
+    <Label text="Utilisez le menu en bas pour gérer vos tâches ou consulter des exemples chargés depuis Internet." textWrap="true" class="text-center" style="margin-top: 26; font-size: 16;"></Label>
+  </StackLayout>
 </ScrollView>

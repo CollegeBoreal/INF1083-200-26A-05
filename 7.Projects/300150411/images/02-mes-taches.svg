@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="820" viewBox="0 0 400 820">
+  <rect width="400" height="820" rx="28" fill="#eaf2fb"/>
+  <rect x="22" y="18" width="356" height="784" rx="28" fill="#fff" stroke="#d8e1ec" stroke-width="2"/>
+  <text x="44" y="53" font-family="Arial,sans-serif" font-size="13" fill="#555">9:41</text>
+  <text x="335" y="53" font-family="Arial,sans-serif" font-size="13" fill="#555">● ▰</text>
+  <rect x="23" y="68" width="354" height="58" fill="#f5f5f5"/>
+  <text x="42" y="105" font-family="Arial,sans-serif" font-size="21" fill="#222">Mes tâches</text>
+  <text x="42" y="174" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#1976d2">Mes tâches</text>
+  <text x="42" y="209" font-family="Arial,sans-serif" font-size="15" fill="#555">Ajoutez un devoir, puis cochez-le</text>
+  <text x="42" y="231" font-family="Arial,sans-serif" font-size="15" fill="#555">lorsqu’il est terminé.</text>
+  <rect x="42" y="260" width="316" height="54" rx="6" fill="#fff" stroke="#999" stroke-width="1.5"/>
+  <text x="57" y="294" font-family="Arial,sans-serif" font-size="16" fill="#777">Ex. Lire le chapitre 3</text>
+  <rect x="42" y="328" width="316" height="52" rx="6" fill="#1976d2"/>
+  <text x="200" y="361" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#fff">Ajouter une tâche</text>
+  <rect x="46" y="418" width="308" height="116" rx="14" fill="#f4f7fb"/>
+  <text x="200" y="463" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#555">Aucune tâche pour le moment.</text>
+  <text x="200" y="490" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#555">Ajoutez votre premier devoir ci-dessus.</text>
+  <rect x="23" y="728" width="354" height="73" fill="#1976d2"/>
+  <text x="82" y="770" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#dce9f8">Accueil</text>
+  <text x="200" y="770" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#fff">Mes tâches</text>
+  <text x="318" y="770" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#dce9f8">Exemples</text>
+  <text x="200" y="795" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#5f83b1">MAQUETTE — aperçu illustratif</text>
+</svg>

@@ -1,32 +1,27 @@
-import { Component } from '@angular/core';
+﻿import { Component, NO_ERRORS_SCHEMA } from '@angular/core';
 import {
-    NativeScriptCommonModule,
-    NativeScriptFormsModule
+  NativeScriptCommonModule,
+  NativeScriptFormsModule,
 } from '@nativescript/angular';
+import { TasksService } from '../tasks.service';
 
 @Component({
-    standalone: true,
-    selector: 'Tasks',
-    templateUrl: './tasks.component.html',
-    imports: [
-        NativeScriptCommonModule,
-        NativeScriptFormsModule
-    ],
+  standalone: true,
+  selector: 'Tasks',
+  templateUrl: './tasks.component.html',
+  imports: [NativeScriptCommonModule, NativeScriptFormsModule],
+  schemas: [NO_ERRORS_SCHEMA],
 })
 export class TasksComponent {
+  newTask = '';
 
-    tasks: string[] = [];
+  constructor(readonly taskStore: TasksService) {}
 
-    newTask: string = '';
-
-    addTask(): void {
-        if (this.newTask.trim() !== '') {
-            this.tasks.push(this.newTask.trim());
-            this.newTask = '';
-        }
-    }
-
-    removeTask(index: number): void {
-        this.tasks.splice(index, 1);
-    }
+  addTask(): void {
+    if (!this.newTask.trim()) return;
+    this.taskStore.addTask(this.newTask);
+    this.newTask = '';
+  }
 }
+
+

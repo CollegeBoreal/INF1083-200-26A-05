@@ -1,180 +1,57 @@
-# Projet — EasyTasks
+# EasyTasks — organisateur de tâches étudiant
 
 **Étudiant :** Bourhane Kessouri  
 **Numéro étudiant :** 300150411  
-**Cours :** INF1083 — Développement d'applications  
-**Projet :EasyTasks
+**Cours :** INF1083 — Développement d’applications
 
-## 🎯 Objectif du projet
+## Résumé
 
-L'objectif de ce projet est de développer une application mobile avec NativeScript et Angular.
+EasyTasks est une application mobile NativeScript et Angular qui aide un étudiant à organiser ses devoirs. Le menu inférieur donne accès à trois pages : Accueil, Mes tâches et Exemples.
 
-J'ai choisi de créer EasyTasks, une application simple qui permet d'organiser les tâches quotidiennes et de consulter des exemples de tâches provenant d'une API publique.
+## Fonctions prévues
 
- ## l'application  
-<image src=images/098765.png width=70% height=70% > </image>
+- Ajouter une tâche, la terminer, la réactiver ou la supprimer.
+- Conserver les tâches sur l’appareil avec `ApplicationSettings` de NativeScript.
+- Afficher le nombre de tâches à faire et terminées sur l’accueil.
+- Charger dix exemples depuis l’API JSONPlaceholder et afficher un message si la connexion échoue.
 
+## Pages
 
-### 1. Accueil (Home)
+Les images suivantes sont des **maquettes illustratives** des pages prévues; ce ne sont pas des captures de l’application en cours d’exécution.
 
-Cette page présente le nom de l'application et son objectif.
+### Accueil
 
-Le fichier utilisé est :
+![Maquette de la page Accueil](images/01-accueil.svg)
 
-`src/app/home/home.component.html`
+### Mes tâches
 
-Exemple de code :
+![Maquette de la page Mes tâches](images/02-mes-taches.svg)
 
-```html
-<ActionBar title="EasyTasks"></ActionBar>
+### Exemples
 
-<ScrollView>
-    <StackLayout padding="20">
-        <Label
-            text="Bienvenue sur EasyTasks !"
-            class="h1 text-center">
-        </Label>
+![Maquette de la page Exemples](images/03-exemples.svg)
 
-        <Label
-            text="Organisez facilement vos tâches quotidiennes."
-            textWrap="true">
-        </Label>
-    </StackLayout>
-</ScrollView>
-```
+## Navigation, patrons et données
 
-### 2. Mes tâches (Tasks)
+- **Accueil :** tableau de bord — `EasyTasks/src/app/home/home.component.html`.
+- **Mes tâches :** formulaire et liste — `EasyTasks/src/app/Tasks/tasks.component.html`.
+- **Exemples :** liste de données d’API — `EasyTasks/src/app/Examples/examples.component.html`.
+- **Navigation :** menu inférieur — `EasyTasks/src/app/app.component.html`; routes — `EasyTasks/src/app/app.routes.ts`.
+- **Données personnelles :** stockage local avec `ApplicationSettings`.
+- **API de démonstration :** Angular `HttpClient` appelle `https://jsonplaceholder.typicode.com/todos?_limit=10`.
 
-Cette page permet d'ajouter et de supprimer des tâches.
+## Technologies et plugins
 
-Fichiers utilisés :
-- `src/app/Tasks/tasks.component.ts`
-- `src/app/Tasks/tasks.component.html`
+- NativeScript Core (`@nativescript/core`) pour les contrôles mobiles et le stockage local.
+- NativeScript Angular (`@nativescript/angular`) pour les pages, les formulaires et la navigation.
+- Angular `HttpClient` et RxJS pour l’appel asynchrone à l’API.
+- Gabarit de départ : `@nativescript/template-blank-ng`.
+- Aucun plugin externe additionnel.
 
-La fonction `addTask()` ajoute une tâche à la liste, tandis que `removeTask()` permet de la supprimer.
+## Lancer sur Android
 
-Exemple de code TypeScript :
+Dans le dossier `EasyTasks`, exécuter `npm install`, démarrer un émulateur Android, puis lancer `ns run android`.
 
-```ts
-addTask(): void {
-    if (this.newTask.trim() !== '') {
-        this.tasks.push(this.newTask.trim());
-        this.newTask = '';
-    }
-}
+## État de vérification
 
-removeTask(index: number): void {
-    this.tasks.splice(index, 1);
-}
-```
-
-Dans le fichier HTML, nous utilisons un champ de texte et un bouton pour ajouter les tâches :
-
-```html
-<TextField
-    hint="Entrez une nouvelle tâche"
-    [(ngModel)]="newTask">
-</TextField>
-
-<Button
-    text="Ajouter une tâche"
-    (tap)="addTask()">
-</Button>
-```
-
-### 3. Exemples de tâches (Examples)
-
-Cette page récupère des données depuis Internet avec HttpClient.
-
-Fichiers utilisés :
-- `src/app/Examples/examples.component.ts`
-- `src/app/Examples/examples.component.html`
-
-API utilisée :
-
-`https://jsonplaceholder.typicode.com/todos?_limit=10`
-
-Exemple de code :
-
-```ts
-this.http.get<any[]>(
-    'https://jsonplaceholder.typicode.com/todos?_limit=10'
-).subscribe({
-    next: (data) => {
-        this.tasks = data;
-    },
-    error: () => {
-        this.errorMessage = 'Impossible de charger les tâches.';
-    }
-});
-```
-
-Les données reçues sont ensuite affichées dans la page avec des composants `Label`.
-
-## 🧭 Navigation entre les pages
-
-Pour permettre à l'utilisateur de passer d'une page à l'autre, j'ai créé une navigation en bas de l'application.
-
-Le fichier utilisé est :
-
-`src/app/app.component.html`
-
-Les trois boutons permettent d'accéder aux pages Accueil, Mes tâches et Exemples.
-
-Les routes sont configurées dans :
-
-`src/app/app.routes.ts`
-
-Exemple :
-
-```ts
-{
-    path: 'tasks',
-    loadComponent: () => import('./Tasks/tasks.component')
-      .then(m => m.TasksComponent)
-},
-```
-
-Cette méthode permet de charger chaque page séparément.
-
-## 🛠️ Technologies et outils utilisés
-
-- NativeScript : création de l'application mobile.
-- Angular : gestion des composants et des pages.
-- TypeScript : programmation des fonctionnalités.
-- NativeScript CommonModule : utilisation des composants et directives.
-- NativeScript FormsModule : liaison des champs de formulaire.
-- HttpClient : communication avec l'API.
-- JSONPlaceholder : données de démonstration.
-- Visual Studio Code : écriture et modification du code.
-- Android Emulator : exécution et test de l'application.
-
-## ⚙️ Création et exécution du projet
-
-Le projet a été créé avec la commande :
-
-```powershell
-ns create EasyTasks --template @nativescript/template-blank-ng
-```
-
-Pour lancer l'application sur l'émulateur Android :
-
-```powershell
-ns run android
-```
-
-<image src=images/0987.png width=25% height=25% > </image>                 <image src=images/099.png width=25% height=25% > </image>
-
-
-## 🧪 Tests réalisés
-
-Les vérifications portent sur :
-- L'ouverture de l'application et l'affichage de l'accueil.
-- La navigation entre les trois pages.
-- L'ajout d'une tâche.
-- La suppression d'une tâche.
-- La récupération et l'affichage des exemples depuis l'API.
-
-## 📌 Conclusion
-Ce projet m'a permis de mettre en pratique mes connaissances en développement mobile avec NativeScript et Angular. J'ai appris à créer plusieurs pages, à configurer la navigation, à ajouter et supprimer des tâches et à récupérer des données depuis une API publique.
-
+La compilation Android a réussi. Le test des interactions reste à refaire sur un émulateur stable : l’émulateur utilisé affichait « System UI isn’t responding ».
