@@ -1,0 +1,14 @@
+.bar { background-color: #722c3c; color: #fff8ed; }
+.page { background-color: #fbf2e5; color: #35251f; }
+.panel { padding: 20; }
+.title { font-size: 26; font-weight: bold; color: #722c3c; margin-bottom: 10; }
+.topics { margin-top: 12; }
+.pill { border-radius: 20; background-color: #f0ddc5; color: #522330; margin-right: 6; }
+.pill.active, .primary { background-color: #722c3c; color: #ffffff; }
+.primary { border-radius: 12; margin: 6 0; }
+.search { padding: 12; background-color: #ffffff; border-radius: 10; }
+.book { padding: 14; margin-top: 12; border-radius: 12; background-color: #ffffff; }
+.book-title { font-size: 18; font-weight: bold; }
+.year, .message { color: #63483d; margin-top: 8; }
+.link { color: #722c3c; background-color: #f8e9da; border-radius: 8; }
+

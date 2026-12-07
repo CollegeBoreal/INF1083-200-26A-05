@@ -1,0 +1,57 @@
+<ActionBar title="BiblioPoche" class="bar"></ActionBar>
+<TabView androidTabsPosition="bottom" tabBackgroundColor="#fcf0e2" selectedTabTextColor="#772d3d">
+  <ScrollView *tabItem="{title: 'Découvrir'}" class="page">
+    <StackLayout class="panel">
+      <Label class="title" text="Une prochaine lecture"></Label>
+      <Label text="Explore le catalogue par thème." textWrap="true"></Label>
+      <WrapLayout class="topics">
+        @for (item of topics; track item.query) {
+          <Button class="pill" [class.active]="item.query === topic().query"
+            [text]="item.label" [isEnabled]="!discovering()" (tap)="discover(item)"></Button>
+        }
+      </WrapLayout>
+      @if (discovering()) { <ActivityIndicator [busy]="true"></ActivityIndicator> }
+      @if (discoveryMessage()) { <Label class="message" [text]="discoveryMessage()" textWrap="true"></Label> }
+      @for (book of featured(); track book.key) {
+        <StackLayout class="book">
+          <Label class="book-title" [text]="book.title" textWrap="true"></Label>
+          <Label [text]="book.author" textWrap="true"></Label>
+          @if (book.year) { <Label class="year" [text]="'Première publication : ' + book.year"></Label> }
+          <Button class="link" [text]="isSaved(book.key) ? 'Retirer de ma liste' : 'Ajouter à ma liste'" (tap)="toggle(book)"></Button>
+        </StackLayout>
+      }
+    </StackLayout>
+  </ScrollView>
+  <ScrollView *tabItem="{title: 'Recherche'}" class="page">
+    <StackLayout class="panel">
+      <Label class="title" text="Trouver un livre"></Label>
+      <TextField #query class="search" hint="Titre ou auteur" returnKeyType="search" (returnPress)="search(query)"></TextField>
+      <Button class="primary" text="Rechercher" [isEnabled]="!searching()" (tap)="search(query)"></Button>
+      @if (searching()) { <ActivityIndicator [busy]="true"></ActivityIndicator> }
+      @if (searchMessage()) { <Label class="message" [text]="searchMessage()" textWrap="true"></Label> }
+      @for (book of results(); track book.key) {
+        <StackLayout class="book">
+          <Label class="book-title" [text]="book.title" textWrap="true"></Label>
+          <Label [text]="book.author" textWrap="true"></Label>
+          @if (book.year) { <Label class="year" [text]="'Première publication : ' + book.year"></Label> }
+          <Button class="link" [text]="isSaved(book.key) ? 'Retirer de ma liste' : 'Ajouter à ma liste'" (tap)="toggle(book)"></Button>
+        </StackLayout>
+      }
+    </StackLayout>
+  </ScrollView>
+  <ScrollView *tabItem="{title: 'Ma liste'}" class="page">
+    <StackLayout class="panel">
+      <Label class="title" text="Ma liste de lecture"></Label>
+      <Label class="message" [text]="saved().length + ' livre(s) enregistré(s)'"></Label>
+      @for (book of saved(); track book.key) {
+        <StackLayout class="book">
+          <Label class="book-title" [text]="book.title" textWrap="true"></Label>
+          <Label [text]="book.author" textWrap="true"></Label>
+          <Button class="link" text="Retirer" (tap)="toggle(book)"></Button>
+        </StackLayout>
+      } @empty {
+        <Label text="Ajoute un titre depuis Découvrir ou Recherche." textWrap="true"></Label>
+      }
+    </StackLayout>
+  </ScrollView>
+</TabView>

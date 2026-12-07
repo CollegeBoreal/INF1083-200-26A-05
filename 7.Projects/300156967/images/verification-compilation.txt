@@ -1,0 +1,13 @@
+BiblioPoche — Malika Haddadi — 300156967
+Vérification Angular : ngc --noEmit (code de sortie 0).
+webpack 5.113.0 compiled successfully in 14852 ms
+Test HTTP depuis ce poste : délai de connexion dépassé lors des essais Open Library.
+ADB : aucun appareil Android détecté. Les maquettes sont des aperçus de conception.
+
+Assemblage Gradle : assembleDebug (code de sortie 0).
+Identifiant APK : org.nativescript.b300156967.bibliopoche
+SHA-256 : 70EBBC68E16B39D45E68C1A55E7DF22CD8E5CC59B546C7C586845B41049AFAAE
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
