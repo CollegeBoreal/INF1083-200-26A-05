@@ -119,3 +119,31 @@ l'animation est terminée.
 Ce laboratoire permet de comprendre la différence
 entre les animations déclaratives et impératives
 et leur utilité dans une application mobile.
+## Illustrations du laboratoire
+
+### 1. Création du projet NativeScript
+
+![Simulation de création du projet](images/creation-projet.png)
+
+### 2. Animation déclarative CSS
+
+Exemple de résultat provenant du travail de Rayan Lounis.
+
+![Animation CSS](images/animation-css.png)
+
+### 3. Page Browse avant l'animation
+
+![Simulation de la page Browse](images/browse.png)
+
+### 4. Agrandissement de l'image
+
+![Simulation de l'animation](images/animation-image.png)
+
+## Conclusion
+
+Ce laboratoire permet de comprendre les animations
+déclaratives avec CSS et les animations impératives
+avec TypeScript.
+
+Les simulations illustrent les résultats attendus.
+Les tests réels restent à valider.
