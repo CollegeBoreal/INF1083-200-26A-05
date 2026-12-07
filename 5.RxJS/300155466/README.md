@@ -1,30 +1,81 @@
 # Laboratoire RxJS – INF1083
 
-**Numéro étudiant :** 300155466
+**Étudiante :** Hana Rekhila  
+**Numéro étudiant :** 300155466  
+**Cours :** INF1083-200-26A-05
 
-## Objectif du laboratoire
+## Introduction
 
-Créer une application NativeScript avec Angular et RxJS permettant de rechercher un pays à partir de sa capitale.
+L'objectif de ce laboratoire est de créer une application NativeScript Angular permettant de rechercher un pays à partir de sa capitale grâce à RxJS et une API REST.
 
-## Technologies utilisées
+Les images ci-dessous sont des illustrations de référence. La réalisation et les tests personnels restent à valider.
 
-- NativeScript
-- Angular
-- TypeScript
-- RxJS
-- HttpClient
-- API REST
+## 1. Création du projet
 
-## Étapes du laboratoire
+Commande de création du projet NativeScript :
 
-1. Création du projet NativeScript.
-2. Création du modèle Country.
-3. Création du service APICall.
-4. Configuration de HttpClient.
-5. Création du formulaire de recherche.
-6. Affichage des résultats.
-7. Test de l'application.
+`ns create b300155466 --template @nativescript/template-tab-navigation-ng`
 
-## Captures d'écran
+![Création du projet](images/01-projet.png)
 
-Les captures seront ajoutées après la réalisation du laboratoire.
+## 2. Structure du projet
+
+L'application contient trois onglets : Home, Browse et Search.
+
+![Structure du projet](images/02-structure.png)
+
+## 3. Création du dossier Shared
+
+Le dossier shared contient le modèle Country et le service APICall pour récupérer les données de l'API.
+
+![Dossier Shared](images/03-shared.png)
+
+## 4. Configuration de HttpClient
+
+Le module NativeScriptHttpClientModule permet d'effectuer des requêtes HTTP.
+
+![Configuration HTTP](images/04-httpclient.png)
+
+## 5. Modification du composant Search
+
+La méthode searchCapital() utilise subscribe() pour récupérer les données retournées par l'Observable.
+
+![Composant Search](images/05-search.png)
+
+## 6. Création de l'interface
+
+L'interface contient un champ de saisie, un bouton Search et une liste pour afficher les résultats.
+
+![Interface Search](images/06-template.png)
+
+## 7. Activation des formulaires Angular
+
+Le module NativeScriptFormsModule permet d'utiliser ngModel pour récupérer la capitale saisie.
+
+![Configuration des formulaires](images/07-forms.png)
+
+## 8. Test de l'application
+
+Exemple de résultat attendu :
+
+- Capitale : Ottawa
+- Pays : Canada
+
+![Exemple de recherche](images/08-resultat.png)
+
+## 9. Vérification des résultats
+
+La console permet de vérifier les données retournées par l'API.
+
+![Exemple de résultat dans la console](images/09-console.png)
+
+## Conclusion
+
+Ce laboratoire permet de comprendre les Observables, les services Angular, les requêtes HTTP et l'affichage dynamique des données avec RxJS.
+
+## Références
+
+- https://rxjs-dev.firebaseapp.com/guide/overview
+- https://angular.io/guide/forms-overview
+- https://rapidapi.com/
+- https://docs.nativescript.org/angular/ng-framework-modules/http
