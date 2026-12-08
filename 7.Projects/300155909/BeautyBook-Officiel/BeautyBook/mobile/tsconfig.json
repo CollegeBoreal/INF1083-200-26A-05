@@ -1,1 +1,0 @@
-{"compilerOptions":{"target":"ES2020","module":"esnext","moduleResolution":"node","lib":["ES2020"],"experimentalDecorators":true,"skipLibCheck":true,"strict":true,"types":["@nativescript/types"]},"include":["app/**/*.ts","nativescript.config.ts"]}

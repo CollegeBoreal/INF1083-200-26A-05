@@ -1,0 +1,61 @@
+<ActionBar title="Rechercher un film"></ActionBar>
+
+<ScrollView class="bg-gray-950">
+  <StackLayout class="p-4">
+
+    <!-- Menu de navigation -->
+    <GridLayout columns="*,*,*" class="m-b-4">
+      <Button text="Accueil" col="0" [nsRouterLink]="['/home']"
+        class="bg-gray-700 text-white"></Button>
+      <Button text="Recherche" col="1" [nsRouterLink]="['/search']"
+        class="bg-red-600 text-white"></Button>
+      <Button text="Favoris" col="2" [nsRouterLink]="['/favorites']"
+        class="bg-gray-700 text-white"></Button>
+    </GridLayout>
+
+    <TextField
+      hint="Entrez le titre d'un film..."
+      [(ngModel)]="searchText"
+      class="bg-gray-800 text-white p-3 rounded-lg m-b-3">
+    </TextField>
+
+    <Button
+      text="Rechercher"
+      (tap)="search()"
+      class="bg-red-600 text-white rounded-lg m-b-4">
+    </Button>
+
+    <Label
+      text="Résultats de recherche"
+      class="text-white text-xl font-bold m-b-3">
+    </Label>
+
+    <StackLayout
+      *ngFor="let movie of movieService.movies()"
+      class="bg-gray-900 p-3 rounded-lg m-b-3">
+
+      <Label
+        [text]="movie.title"
+        class="text-white text-lg font-bold">
+      </Label>
+
+      <Label
+        [text]="'⭐ ' + movie.vote_average"
+        class="text-yellow-400 m-t-1">
+      </Label>
+
+      <Label
+        [text]="movie.overview"
+        class="text-gray-300 text-sm m-t-2">
+      </Label>
+
+      <Button
+        [text]="movieService.isFavorite(movie) ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+        (tap)="movieService.toggleFavorite(movie)"
+        class="bg-red-700 text-white m-t-2">
+      </Button>
+
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>
