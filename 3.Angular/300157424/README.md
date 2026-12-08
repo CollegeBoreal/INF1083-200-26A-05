@@ -1,370 +1,252 @@
-# 🚀 Introduction à Angular — INF1083
+# 🚗 Mon Garage — Introduction à Angular
 
-**Étudiant :** MADJID BOAMARA 
-**Matricule :** 300157424
-**Programme :** Techniques des systèmes informatiques  
-**Cours :** INF1083 — Développement d'applications
+| | |
+|---|---|
+| **Étudiant** | Madjid Bouamara |
+| **Matricule** | 300157424 |
+| **Cours** | INF1083 — Développement d'applications |
+| **Laboratoire** | 3.Angular |
+| **Projet** | [`B300157424`](B300157424) |
 
 ---
 
 ## 🎯 Objectif
 
-L'objectif de ce laboratoire est de découvrir les bases d'**Angular** et de créer une première application Web.
+Créer ma première application Angular. J'ai choisi le thème d'un **garage automobile** : l'application présente le garage, affiche des modèles de voitures chargés depuis une API REST, et donne les coordonnées du garage.
 
-Dans ce laboratoire, j'ai réalisé :
+Ce laboratoire m'a permis de pratiquer :
 
-- la vérification de Node.js, npm et Angular CLI
-- la création d'une application Angular
-- la création d'un composant `Accueil`
-- l'utilisation du Data Binding
-- la gestion d'un événement avec un bouton
-- la configuration du routage Angular
-- la personnalisation de l'interface avec CSS
-- l'exécution et le test de l'application avec `ng serve`
-
-Le projet réalisé est :
-
-```text
-B300157424
-```
+- l'installation de Node.js et d'Angular CLI ;
+- la création d'un projet avec `ng new` ;
+- les composants ;
+- le data binding et les évènements ;
+- les blocs `@if` et `@for` ;
+- la consommation d'une API REST avec `HttpClient` ;
+- le routage entre plusieurs pages ;
+- le style CSS.
 
 ---
 
-## 🛠️ 1. Environnement Angular
+## 🛠️ 1. Environnement
 
-J'ai vérifié mon environnement de développement avec :
+| Outil | Version |
+|---|---|
+| Node.js | 26.14.0 |
+| npm | 11.21.3 |
+| Angular CLI | 22.3.0 |
+| Système | Windows 11 (win32 x64) |
+
+Installation :
 
 ```powershell
-node --version
-npm --version
+winget install OpenJS.NodeJS.LTS
+npm install -g @angular/cli
 ng version
 ```
 
-Versions utilisées :
-
-- **Node.js :** v24.21.0
-- **npm :** 11.19.0
-- **Angular CLI :** 22.2.2
-- **Système :** Windows 64 bits
-
-<p align="center">
-  <img src="./images/01-environnement-angular.png" width="700">
-</p>
-
-<p align="center">
-  <em>Figure 1 — Vérification de l'environnement Angular.</em>
-</p>
+> 💡 **Problème rencontré :** après l'installation de Node.js, PowerShell ne trouvait pas `npm`. Le PATH n'était pas rechargé. Je l'ai réglé en rouvrant le terminal (ou avec la commande ci-dessous).
+>
+> ```powershell
+> $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+> ```
 
 ---
 
-## 🏗️ 2. Création du projet
-
-Dans mon répertoire étudiant `300150564`, j'ai créé l'application avec :
+## 🚀 2. Création du projet
 
 ```powershell
-ng new B300150564
-```
-
-Lors de la création du projet, j'ai utilisé :
-
-- **Routing :** Yes
-- **Stylesheet :** CSS
-
-Le projet a été créé dans :
-
-```text
-3.Angular/300150564/B300150564
-```
-
-Pour entrer dans le projet :
-
-```powershell
-cd B300150564
-```
-
----
-
-## 📁 3. Structure du projet
-
-Le projet Angular contient notamment les fichiers principaux suivants :
-
-```text
-src/
-└── app/
-    ├── app.config.ts
-    ├── app.css
-    ├── app.html
-    ├── app.routes.ts
-    ├── app.spec.ts
-    ├── app.ts
-    └── accueil/
-        ├── accueil.css
-        ├── accueil.html
-        ├── accueil.spec.ts
-        └── accueil.ts
-```
-
-Cette organisation permet de séparer la logique TypeScript, l'interface HTML, le style CSS et la configuration du routage.
-
----
-
-## 🧩 4. Composant Accueil
-
-Angular utilise des **composants** pour organiser les différentes parties de l'interface.
-
-Dans mon projet, j'ai créé un composant nommé `Accueil`.
-
-Dans `accueil.ts`, le composant est défini avec `@Component` :
-
-```typescript
-import { Component } from '@angular/core';
-
-@Component({
-  imports: [],
-  selector: 'app-accueil',
-  styleUrl: './accueil.css',
-  templateUrl: './accueil.html',
-})
-export class Accueil {
-  titre = 'Bienvenue INF1083';
-
-  saluer() {
-    alert('Bonjour !');
-  }
-}
-```
-
-La variable `titre` contient une donnée utilisée par l'interface et la fonction `saluer()` est exécutée lorsque l'utilisateur clique sur le bouton.
-
-<p align="center">
-  <img src="./images/02-composant-accueil.png" width="700">
-</p>
-
-<p align="center">
-  <em>Figure 2 — Création et configuration du composant Accueil.</em>
-</p>
-
----
-
-## 🔄 5. Data Binding
-
-Le **Data Binding** permet de connecter les données TypeScript à l'interface HTML.
-
-Dans le composant, j'ai défini :
-
-```typescript
-titre = 'Bienvenue INF1083';
-```
-
-Cette valeur peut être affichée dans le HTML grâce à l'interpolation Angular :
-
-```html
-{{ titre }}
-```
-
-Cela permet à l'interface d'utiliser directement une valeur provenant du code TypeScript.
-
----
-
-## 🖱️ 6. Gestion d'un événement
-
-J'ai également utilisé un événement Angular avec un bouton.
-
-Dans le HTML :
-
-```html
-<button (click)="saluer()">
-  👋 Cliquez-moi
-</button>
-```
-
-L'événement `(click)` appelle la fonction suivante dans le composant :
-
-```typescript
-saluer() {
-  alert('Bonjour !');
-}
-```
-
-Lorsque l'utilisateur clique sur le bouton, une boîte de dialogue contenant **Bonjour !** apparaît.
-
----
-
-## 🛣️ 7. Routage Angular
-
-Le routage permet de déterminer quel composant doit être affiché selon l'adresse utilisée.
-
-Dans `app.routes.ts`, j'ai configuré la route principale :
-
-```typescript
-import { Routes } from '@angular/router';
-import { Accueil } from './accueil/accueil';
-
-export const routes: Routes = [
-  {
-    path: '',
-    component: Accueil
-  }
-];
-```
-
-La route vide `''` correspond à la page principale de l'application et affiche le composant `Accueil`.
-
-Dans `app.html`, j'utilise :
-
-```html
-<router-outlet></router-outlet>
-```
-
-`router-outlet` représente l'endroit où Angular affiche le composant correspondant à la route active.
-
-<p align="center">
-  <img src="./images/03-routage-angular.png" width="700">
-</p>
-
-<p align="center">
-  <em>Figure 3 — Configuration du routage Angular.</em>
-</p>
-
----
-
-## 🎨 8. Personnalisation avec CSS
-
-J'ai personnalisé l'interface dans :
-
-```text
-src/app/accueil/accueil.css
-```
-
-Le CSS permet notamment de définir :
-
-- la disposition de la page avec Flexbox
-- un arrière-plan en dégradé
-- une carte centrale
-- les couleurs et tailles des titres
-- un logo Angular personnalisé
-- le style du bouton
-- une ombre autour de la carte
-- un effet au passage de la souris
-
-Par exemple, la carte principale utilise :
-
-```css
-.card {
-  width: 520px;
-  max-width: 85%;
-  padding: 55px 45px;
-  background: white;
-  border-radius: 22px;
-  text-align: center;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.10);
-}
-```
-
-Le bouton possède également un effet au passage de la souris :
-
-```css
-button:hover {
-  background: #0d55db;
-  transform: translateY(-2px);
-}
-```
-
-Cette personnalisation permet d'obtenir une interface plus claire et moderne.
-
----
-
-## ▶️ 9. Exécution de l'application
-
-Pour démarrer le serveur Angular, j'ai utilisé :
-
-```powershell
+cd INF1083-200-26A-05\3.Angular\300157424
+ng new B300157424 --routing --style=css --ssr=false --skip-git
+cd B300157424
 ng serve
 ```
 
-L'application est ensuite accessible à l'adresse :
+- `--routing` : active le routage ;
+- `--style=css` : utilise le CSS classique ;
+- `--ssr=false` : pas de rendu côté serveur (inutile pour ce lab) ;
+- `--skip-git` : ne crée pas un second dépôt Git dans le dépôt du cours.
+
+L'application tourne sur **http://localhost:4200**.
+
+---
+
+## 📁 3. Structure de mon application
 
 ```text
-http://localhost:4200/
+B300157424/src/app/
+├── app.ts / app.html / app.css    → composant principal (en-tête, menu, pied de page)
+├── app.routes.ts                  → les routes
+├── app.config.ts                  → configuration (routeur + HttpClient)
+├── voiture.ts                     → service qui appelle l'API
+├── accueil/                       → page d'accueil
+├── vehicules/                     → page des véhicules (API REST)
+└── contact/                       → page de contact
 ```
 
-Angular compile le projet et lance un serveur local permettant de tester l'application dans le navigateur.
+Les composants ont été créés avec la commande :
 
-<p align="center">
-  <img src="./images/04-serveur-angular.png" width="700">
-</p>
-
-<p align="center">
-  <em>Figure 4 — Serveur Angular démarré avec ng serve.</em>
-</p>
+```powershell
+ng generate component accueil
+ng generate component vehicules
+ng generate component contact
+ng generate service voiture
+```
 
 ---
 
-## ✅ 10. Résultat final
+## 🏠 4. Page Accueil — data binding, évènements, conditions et listes
 
-L'application affiche une interface personnalisée contenant notamment :
+![Page Accueil](images/accueil.png)
 
-- le titre **Bienvenue INF1083**
-- mon nom
-- mon matricule
-- le bouton **Cliquez-moi**
+### Data binding (interpolation)
 
-<p align="center">
-  <img src="./images/06-application-angular-finale.png" width="700">
-</p>
+Les variables du fichier `accueil.ts` s'affichent dans `accueil.html` avec `{{ }}` :
 
-<p align="center">
-  <em>Figure 5 — Résultat final de l'application Angular.</em>
-</p>
+```typescript
+titre = 'Bienvenue dans Mon Garage';
+proprietaire = 'Madjid';
+```
 
-### 🖱️ Test du bouton
+```html
+<h2>{{ titre }}</h2>
+<p>Propriétaire : <strong>{{ proprietaire }}</strong></p>
+```
 
-Lorsque je clique sur **Cliquez-moi**, l'événement `(click)` appelle la fonction `saluer()`.
+### Évènements `(click)`
 
-Le message suivant apparaît :
+Deux boutons appellent des méthodes du composant :
+
+```html
+<button (click)="saluer()">Dire bonjour</button>
+<button (click)="basculerOuverture()">Ouvrir / Fermer le garage</button>
+```
+
+```typescript
+basculerOuverture() {
+  this.ouvert = !this.ouvert;
+}
+```
+
+### Condition `@if`
+
+Le message change selon la valeur de `ouvert` :
+
+```html
+@if (ouvert) {
+  <p class="ouvert">🟢 Le garage est ouvert</p>
+} @else {
+  <p class="ferme">🔴 Le garage est fermé</p>
+}
+```
+
+### Liste `@for`
+
+```html
+@for (service of services; track service) {
+  <li>🔧 {{ service }}</li>
+}
+```
+
+> ℹ️ `@if` et `@for` sont la syntaxe moderne d'Angular (depuis la version 17). Elle remplace `*ngIf` et `*ngFor` montrés dans les notes de cours.
+
+---
+
+## 🚘 5. Page Véhicules — consommer une API REST
+
+![Page Véhicules](images/vehicules.png)
+
+J'utilise l'API publique de la **NHTSA** (agence américaine de sécurité routière), qui donne les modèles de voitures d'une marque :
 
 ```text
-Bonjour !
+https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/toyota?format=json
 ```
 
-<p align="center">
-  <img src="./images/07-bouton-bonjour.png" width="700">
-</p>
+### Activer HttpClient — `app.config.ts`
 
-<p align="center">
-  <em>Figure 6 — Test du bouton et affichage du message Bonjour !</em>
-</p>
+```typescript
+providers: [
+  provideBrowserGlobalErrorListeners(),
+  provideRouter(routes),
+  provideHttpClient()
+]
+```
+
+### Le service — `voiture.ts`
+
+```typescript
+@Injectable({ providedIn: 'root' })
+export class Voiture {
+  private http = inject(HttpClient);
+  private api = 'https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/';
+
+  getModeles(marque: string): Observable<Modele[]> {
+    return this.http
+      .get<{ Results: Modele[] }>(this.api + marque + '?format=json')
+      .pipe(map(reponse => reponse.Results));
+  }
+}
+```
+
+### Le composant — `vehicules.ts`
+
+Quand on clique sur une marque, le composant appelle le service et garde les 15 premiers modèles :
+
+```typescript
+charger(marque: string) {
+  this.marqueChoisie.set(marque);
+  this.chargement.set(true);
+  this.voitureService.getModeles(marque).subscribe(resultats => {
+    this.modeles.set(resultats.slice(0, 15));
+    this.chargement.set(false);
+  });
+}
+```
 
 ---
 
-## 📋 Résumé des étapes réalisées
+## 📞 6. Page Contact
 
-Le projet **B300150564** a été :
+![Page Contact](images/contact.png)
 
-- ✅ créé avec `ng new B300150564`
-- ✅ configuré avec le routage Angular
-- ✅ configuré avec CSS
-- ✅ organisé avec un composant `Accueil`
-- ✅ configuré avec du Data Binding
-- ✅ configuré avec un événement `(click)`
-- ✅ configuré avec une route principale
-- ✅ personnalisé avec CSS
-- ✅ exécuté avec `ng serve`
-- ✅ testé dans le navigateur
-- ✅ testé avec le bouton **Cliquez-moi**
+Une page simple qui affiche les coordonnées du garage par interpolation.
 
 ---
 
-## 📝 Conclusion
+## 🛣️ 7. Routage
 
-Ce laboratoire m'a permis de comprendre les bases d'Angular et le fonctionnement d'une application organisée avec des composants.
+`app.routes.ts` :
 
-J'ai appris à créer un projet Angular, à utiliser un composant, à connecter TypeScript et HTML avec le Data Binding, à gérer un événement, à configurer le routage et à personnaliser l'interface avec CSS.
+```typescript
+export const routes: Routes = [
+  { path: '', component: Accueil },
+  { path: 'vehicules', component: Vehicules },
+  { path: 'contact', component: Contact },
+  { path: '**', redirectTo: '' }
+];
+```
 
-J'ai également exécuté et testé l'application avec `ng serve` afin de vérifier son fonctionnement dans le navigateur.
+Le menu dans `app.html` utilise `routerLink`, et `routerLinkActive` souligne en jaune la page active :
+
+```html
+<a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+<a routerLink="/vehicules" routerLinkActive="actif">Véhicules</a>
+<a routerLink="/contact" routerLinkActive="actif">Contact</a>
+```
 
 ---
 
-<p align="center">
-  <b>🚀 INF1083 — Angular | 300150564</b>
-</p>
+## ▶️ 8. Exécuter le projet
+
+```powershell
+cd 3.Angular\300157424\B300157424
+npm install
+ng serve
+```
+
+Puis ouvrir **http://localhost:4200**.
+
+---
+
+## ✅ Conclusion
+
+Ce laboratoire m'a montré qu'une application Angular est faite de **composants** reliés par le **routage**. Le data binding relie le code TypeScript à l'HTML, et un **service** avec `HttpClient` permet de récupérer des données d'une API. La difficulté principale a été la configuration de l'environnement Windows (PATH de Node.js).
