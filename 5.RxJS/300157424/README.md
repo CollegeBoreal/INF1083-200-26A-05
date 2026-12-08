@@ -1,248 +1,200 @@
-﻿**Étudiant :** MADJID BOUAMARA 
-**Matricule :** 300157424
-**Programme :** TSIQ — Techniques des systèmes informatiques 
-
-# :iphone: Labo RxJS — Recherche de pays par capitale
-
-![NativeScript](https://img.shields.io/badge/NativeScript-9.1-65ADF1?logo=nativescript&logoColor=white)
-![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)
-![RxJS](https://img.shields.io/badge/RxJS-7.8-B7178C?logo=reactivex&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
-![Android](https://img.shields.io/badge/Test%C3%A9%20sur-Android%20Pixel%207-3DDC84?logo=android&logoColor=white)
+# 🌍 Recherche de capitale — RxJS
 
 | | |
 |---|---|
-| **Étudiant** | Lounes Allouti — :id: 300151781 — :octocat: [lounesallouti](https://github.com/lounesallouti) |
-| **Cours** | INF1083 — Labo 5 : RxJS |
-| **Projet** | [`b300151781`](b300151781) — NativeScript Angular, template `tab-navigation-ng` |
+| **Étudiant** | Madjid Bouamara |
+| **Matricule** | 300157424 |
+| **Cours** | INF1083 — Développement d'applications |
+| **Laboratoire** | 5.RxJS |
+| **Projet** | [`b300157424`](b300157424) |
 
 ---
 
-## :bookmark_tabs: Table des matières
+## 🎯 Objectif
 
-1. [Objectif](#dart-objectif)
-2. [Résultat](#white_check_mark-résultat)
-3. [Architecture](#building_construction-architecture)
-4. [Structure du projet](#file_folder-structure-du-projet)
-5. [Réalisation pas à pas](#hammer_and_wrench-réalisation-pas-à-pas)
-6. [Concepts RxJS utilisés](#books-concepts-rxjs-utilisés)
-7. [Note sur l'API](#warning-note-sur-lapi)
-8. [Lancer le projet](#arrow_forward-lancer-le-projet)
-9. [Ce que j'ai appris](#bulb-ce-que-jai-appris)
+Construire un accès à des données avec **RxJS** dans une application mobile **NativeScript + Angular** à onglets. L'utilisateur tape une capitale, l'application appelle une API REST avec `HttpClient`, et RxJS renvoie un **`Observable<Country[]>`** dont les résultats s'affichent dans un `ListView`.
+
+En plus du nom du pays et de sa capitale demandés dans l'énoncé, j'affiche le **drapeau**, la **région** et la **population**, avec un indicateur de chargement et un message d'erreur.
 
 ---
 
-## :dart: Objectif
+## 🫵 Résultat
 
-Construire une application mobile qui **cherche un pays à partir du nom de sa capitale**, en utilisant :
+![Application et console](images/application-et-console.png)
 
-- **HttpClient** pour appeler une API REST ;
-- **RxJS** et les **Observables** pour traiter la réponse asynchrone ;
-- les **Template Driven Forms** d'Angular (`ngModel`) pour lier le champ de saisie.
+| Téléphone (Pixel 8) | Console |
+|---|---|
+| ![Recherche](images/recherche-telephone.png) | ![Console](images/console-rxjs.png) |
+
+Recherche de **Ottawa** → 🇨🇦 **Canada**, Americas, 41 651 653 habitants.
 
 ---
 
-## :white_check_mark: Résultat
+## 🚀 1. Création du projet
 
-L'utilisateur tape **`Paris`** dans l'onglet **Search** et appuie sur **Search** : l'application affiche
-**France / Paris**, et le `console.log` du composant affiche l'objet reçu.
-
-<table>
-  <tr>
-    <th>Application (émulateur Pixel 7)</th>
-    <th>Console (<code>ns run android</code>)</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="images/a1.png" alt="Application : recherche Paris, résultat France" width="300"></td>
-    <td align="center"><img src="images/a2.png" alt="Console : [ { id: 0, name: France, capital: Paris } ]" width="420"></td>
-  </tr>
-</table>
-
-```text
-Project successfully built.
-Successfully synced application org.nativescript.b300151781 on device emulator-5554.
-[ { id: 0, name: "France", capital: "Paris" } ]
+```powershell
+cd INF1083-200-26A-05\5.RxJS\300157424
+ns create b300157424 --template @nativescript/template-tab-navigation-ng
+cd b300157424
+ns run android
 ```
 
----
+Le modèle crée 3 onglets : **Home**, **Browse** et **Search**. Mon travail est dans l'onglet **Search**.
 
-## :building_construction: Architecture
-
-```mermaid
-sequenceDiagram
-    actor U as Utilisateur
-    participant T as Template (search.component.html)
-    participant C as SearchComponent
-    participant S as ApicallService
-    participant A as API countries.nexperts.nl
-
-    U->>T: Tape "Paris" puis appuie sur Search
-    T->>C: (tap) searchCapital()
-    C->>S: searchCountryByName("Paris")
-    S-->>C: Observable<Country[]>
-    C->>S: subscribe()
-    S->>A: GET /capital/Paris
-    A-->>S: JSON (name.common, capital[])
-    S-->>C: map() -> [ { id: 0, name: "France", capital: "Paris" } ]
-    C-->>T: countries = data
-    T-->>U: ListView affiche France / Paris
-```
-
-> :information_source: L'Observable est **paresseux** : la requête HTTP part seulement au moment du `subscribe()`.
-
----
-
-## :file_folder: Structure du projet
+Comme l'indique l'énoncé, ce modèle n'a pas de fichier `angular.json` : les commandes `ng generate` ne marchent pas, j'ai donc créé les fichiers TypeScript à la main.
 
 ```text
-b300151781/src/app/
-├── app.module.ts              <- ajout de NativeScriptHttpClientModule
+src/app/
+├── app.module.ts                 → ajout de NativeScriptHttpClientModule
 ├── shared/
-│   ├── country.ts             <- modèle de données (nouveau)
-│   └── apicall.service.ts     <- service HTTP + RxJS (nouveau)
+│   ├── country.ts                → le modèle de données
+│   └── apicall.service.ts        → le service qui appelle l'API (RxJS)
 └── search/
-    ├── search.module.ts       <- ajout de NativeScriptFormsModule
-    ├── search.component.ts    <- logique : searchCapital() + subscribe
-    └── search.component.html  <- vue : TextField, Button, ListView
+    ├── search.module.ts          → ajout de NativeScriptFormsModule
+    ├── search.component.ts       → la logique de recherche
+    └── search.component.html     → l'interface
 ```
 
 ---
 
-## :hammer_and_wrench: Réalisation pas à pas
-
-### 1. Création du projet
-
-```bash
-ns create b300151781 --template @nativescript/template-tab-navigation-ng
-```
-
-Le template récent n'a pas de fichier `angular.json` : les commandes `ng generate` ne fonctionnent pas,
-les fichiers ont donc été créés à la main.
-
-### 2. Modèle — [`shared/country.ts`](b300151781/src/app/shared/country.ts)
+## 🅱️ 2. Le modèle — `shared/country.ts`
 
 ```typescript
 export class Country {
   id: number
   name: string
   capital: string
+  region: string
+  population: number
+  flag: string
 }
 ```
 
-### 3. Service — [`shared/apicall.service.ts`](b300151781/src/app/shared/apicall.service.ts)
+---
+
+## 🅲 3. Le service RxJS — `shared/apicall.service.ts`
+
+L'API utilisée : `https://countries.nexperts.nl/capital/{capitale}`
 
 ```typescript
 searchCountryByName(name: string): Observable<Country[]> {
-  return this.httpClient.get<any[]>('https://countries.nexperts.nl/capital/' + name).pipe(
+  return this.httpClient.get<any[]>(this.api + encodeURIComponent(name.trim())).pipe(
+    tap((data) => console.log('Réponse brute : ' + data.length + ' pays')),
     map((data: any[]) =>
-      data.map((c, i) => ({ id: i, name: c.name.common, capital: c.capital ? c.capital[0] : '' }) as Country),
+      data.map((c, i) => ({
+        id: i,
+        name: c.name?.common ?? '?',
+        capital: c.capital ? c.capital[0] : '',
+        region: c.region ?? '',
+        population: c.population ?? 0,
+        flag: c.flag ?? '',
+      }) as Country),
     ),
-    catchError(() => throwError(() => 'Capital not found!')),
+    catchError(() => throwError(() => 'Capitale introuvable !')),
   )
 }
 ```
 
-### 4. HttpClient — [`app.module.ts`](b300151781/src/app/app.module.ts)
+### Les opérateurs RxJS utilisés
+
+| Opérateur | Rôle dans mon application |
+|---|---|
+| `Observable` | Représente la réponse de l'API, qui arrivera **plus tard** (asynchrone). |
+| `pipe()` | Enchaîne les opérateurs les uns après les autres sur le flux. |
+| `tap` | Observe le flux **sans le modifier** : j'affiche le nombre de pays reçus dans la console. |
+| `map` | **Transforme** la réponse brute de l'API (très détaillée) en objets `Country` simples. |
+| `catchError` | Intercepte une erreur HTTP (capitale inconnue) et la remplace par un message clair. |
+| `finalize` | S'exécute à la fin, succès ou erreur : j'arrête l'indicateur de chargement. |
+| `subscribe` | Démarre la requête. Sans `subscribe`, l'Observable ne fait **rien**. |
+
+---
+
+## 🅳 4. HttpClient et Forms
+
+**`app.module.ts`** : `NativeScriptHttpClientModule` donne accès à `HttpClient` dans toute l'application.
 
 ```typescript
 imports: [NativeScriptModule, NativeScriptHttpClientModule, AppRoutingModule],
 ```
 
-### 5. Composant — [`search/search.component.ts`](b300151781/src/app/search/search.component.ts)
-
-```typescript
-searchCapital() {
-  this.message = ''
-  this.apiService.searchCountryByName(this.name).subscribe({
-    next: (data: Country[]) => {
-      console.log(data)
-      this.countries = data
-    },
-    error: (err: string) => {
-      console.log(err)
-      this.countries = []
-      this.message = err
-    },
-  })
-}
-```
-
-> :sparkles: **Amélioration par rapport à l'énoncé :** le callback `error` affiche le message
-> `Capital not found!` à l'écran quand la capitale n'existe pas, au lieu de l'ignorer.
-
-### 6. Template — [`search/search.component.html`](b300151781/src/app/search/search.component.html)
-
-```html
-<StackLayout class="form">
-  <TextField class="input" hint="Capital" [(ngModel)]="name"></TextField>
-  <Button text="Search" class="btn btn-primary" (tap)="searchCapital()"></Button>
-  <Label *ngIf="message" [text]="message" class="text-danger"></Label>
-  <ListView [items]="countries" height="650">
-    <ng-template let-item="item">
-      <StackLayout>
-        <Label [text]="item.name"></Label>
-        <Label [text]="item.capital"></Label>
-      </StackLayout>
-    </ng-template>
-  </ListView>
-</StackLayout>
-```
-
-| Binding | Rôle |
-|---|---|
-| `[(ngModel)]="name"` | Liaison bidirectionnelle entre le champ et la propriété `name` |
-| `(tap)="searchCapital()"` | Lance la recherche au toucher du bouton |
-| `[items]="countries"` | Affiche la collection dans le `ListView` |
-| `*ngIf="message"` | Affiche l'erreur seulement si elle existe |
-
-### 7. Formulaires — [`search/search.module.ts`](b300151781/src/app/search/search.module.ts)
+**`search/search.module.ts`** : `NativeScriptFormsModule` active `[(ngModel)]` sur les `TextField`.
 
 ```typescript
 imports: [NativeScriptCommonModule, NativeScriptFormsModule, SearchRoutingModule],
 ```
 
-Sans `NativeScriptFormsModule`, la directive `ngModel` n'est pas reconnue.
-
 ---
 
-## :books: Concepts RxJS utilisés
+## 🆎 5. Le composant — `search/search.component.ts`
 
-| Concept | Où | Rôle |
-|---|---|---|
-| `Observable<T>` | `apicall.service.ts` | Flux de données asynchrone retourné par le service |
-| `pipe()` | `apicall.service.ts` | Enchaîne les opérateurs sur le flux |
-| `map()` | `apicall.service.ts` | Transforme la réponse JSON en objets `Country` |
-| `catchError()` | `apicall.service.ts` | Intercepte une erreur HTTP |
-| `throwError()` | `apicall.service.ts` | Renvoie un Observable d'erreur avec un message clair |
-| `subscribe({ next, error })` | `search.component.ts` | Déclenche la requête et reçoit les données ou l'erreur |
+```typescript
+searchCapital(): void {
+  this.chargement = true
+  this.apiService
+    .searchCountryByName(this.name)
+    .pipe(finalize(() => this.afficher(() => (this.chargement = false))))
+    .subscribe({
+      next: (data: Country[]) => {
+        console.log('Résultat : ' + data.map((c) => c.name + ' (' + c.capital + ')').join(', '))
+        this.afficher(() => {
+          this.countries = data
+          this.message = data.length + ' pays trouvé(s)'
+        })
+      },
+      error: (err) => {
+        this.afficher(() => {
+          this.countries = []
+          this.message = 'Erreur : ' + err
+        })
+      },
+    })
+}
 
----
-
-## :warning: Note sur l'API
-
-L'API d'origine du labo (restcountries sur RapidAPI) ne répond plus. Le service utilise l'API publique
-**countries.nexperts.nl**, gratuite et sans clé, qui offre le même point d'accès `/capital/{nom}`.
-L'opérateur `map` adapte sa réponse (`name.common`, `capital[0]`) au modèle `Country`.
-
----
-
-## :arrow_forward: Lancer le projet
-
-```bash
-cd b300151781
-npm install
-ns run android
+private afficher(miseAJour: () => void): void {
+  this.zone.run(() => {
+    miseAJour()
+    this.cdr.detectChanges()
+  })
+}
 ```
 
-Prérequis : NativeScript CLI 9, Android SDK et un émulateur (testé sur **Pixel 7**, `emulator-5554`).
-Le dossier `node_modules` n'est pas versionné : `npm install` le recrée.
+> 💡 **Problème rencontré :** au premier essai, la console affichait « Réponse brute : 1 pays » mais l'écran restait bloqué sur le chargement. Sur NativeScript, la réponse HTTP peut arriver **en dehors de la zone Angular** : Angular ne sait alors pas qu'il doit redessiner l'écran. J'ai corrigé en faisant les mises à jour dans `NgZone.run()` puis en appelant `ChangeDetectorRef.detectChanges()`.
 
 ---
 
-## :bulb: Ce que j'ai appris
+## 🆑 6. L'interface — `search/search.component.html`
 
-- Un **Observable** ne fait rien tant qu'on ne s'y **abonne** pas.
-- Les **opérateurs** RxJS (`map`, `catchError`) se combinent dans `pipe()` pour transformer et sécuriser un flux.
-- `HttpClient` doit être fourni par un **module** (`NativeScriptHttpClientModule`) avant d'être injecté dans un service.
-- `ngModel` nécessite `NativeScriptFormsModule` dans le module du composant.
-- Un émulateur Android a besoin de beaucoup d'espace disque : il a fallu libérer de la place pour qu'il démarre.
+```xml
+<StackLayout class="p-4">
+  <TextField hint="Capitale (ex. Ottawa)" [(ngModel)]="name"
+             returnKeyType="search" (returnPress)="searchCapital()"></TextField>
+  <Button text="Rechercher" (tap)="searchCapital()"></Button>
+
+  <ActivityIndicator [busy]="chargement"></ActivityIndicator>
+  <Label [text]="message" textWrap="true"></Label>
+
+  <ListView [items]="countries" height="500">
+    <ng-template let-item="item">
+      <GridLayout columns="60, *" rows="auto, auto, auto">
+        <Label col="0" rowSpan="3" [text]="item.flag"></Label>
+        <Label col="1" row="0" [text]="item.name"></Label>
+        <Label col="1" row="1" [text]="'Capitale : ' + item.capital"></Label>
+        <Label col="1" row="2" [text]="item.region + ' — ' + item.population + ' habitants'"></Label>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>
+```
+
+| Liaison | Rôle |
+|---|---|
+| `[(ngModel)]="name"` | Liaison **bidirectionnelle** (Template Driven Forms) entre le champ et la variable `name`. |
+| `(tap)` / `(returnPress)` | Lancent la recherche (bouton, ou touche « Entrée » du clavier). |
+| `[items]="countries"` | Le `ListView` affiche chaque pays du tableau. |
+| `[busy]="chargement"` | Affiche la roue de chargement pendant la requête. |
+
+---
+
+## ✅ Conclusion
+
+RxJS permet de traiter une réponse asynchrone comme un **flux** : on la transforme (`map`), on l'observe (`tap`), on gère les erreurs (`catchError`), puis on s'abonne (`subscribe`) pour l'afficher. J'ai aussi compris une particularité de NativeScript : le résultat doit revenir dans la zone Angular pour que l'écran se mette à jour.

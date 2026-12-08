@@ -1,0 +1,24 @@
+<ActionBar>
+  <Label text="Recherche de capitale"></Label>
+</ActionBar>
+
+<StackLayout class="p-4">
+  <TextField hint="Capitale (ex. Ottawa)" [(ngModel)]="name" returnKeyType="search"
+             (returnPress)="searchCapital()" class="input"></TextField>
+
+  <Button text="Rechercher" (tap)="searchCapital()" class="btn btn-primary"></Button>
+
+  <ActivityIndicator [busy]="chargement" [visibility]="chargement ? 'visible' : 'collapse'"></ActivityIndicator>
+  <Label [text]="message" textWrap="true" class="m-t-10 text-center"></Label>
+
+  <ListView [items]="countries" height="500">
+    <ng-template let-item="item">
+      <GridLayout columns="60, *" rows="auto, auto, auto" class="p-10">
+        <Label col="0" rowSpan="3" [text]="item.flag" style="font-size: 36"></Label>
+        <Label col="1" row="0" [text]="item.name" class="font-weight-bold" style="font-size: 20"></Label>
+        <Label col="1" row="1" [text]="'Capitale : ' + item.capital"></Label>
+        <Label col="1" row="2" [text]="item.region + ' — ' + item.population + ' habitants'"></Label>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>
