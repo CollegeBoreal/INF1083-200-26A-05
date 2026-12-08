@@ -1,0 +1,19 @@
+<Page navigatingTo="navigatingTo">
+  <ActionBar title="Nos prestations" backgroundColor="#E8B7C3" color="#463A3D" />
+  <StackLayout padding="12">
+    <Label text="Nos soins" class="heading" />
+    <Label text="Des prestations sélectionnées pour vous" class="muted" />
+    <Label text="{{ message }}" textWrap="true" margin="10" />
+    <ListView items="{{ items }}" height="440">
+      <ListView.itemTemplate>
+        <StackLayout class="card">
+          <Label text="{{ name }}" fontSize="18" fontWeight="bold" />
+          <Label text="{{ category }} · {{ duration }} min" class="muted" />
+          <Label text="{{ description }}" textWrap="true" />
+          <Label text="{{ 'À partir de ' + price + ' $ CAD' }}" color="#9B783D" fontWeight="bold" />
+        </StackLayout>
+      </ListView.itemTemplate>
+    </ListView>
+    <Button text="Retour" class="secondary" tap="onBack" />
+  </StackLayout>
+</Page>

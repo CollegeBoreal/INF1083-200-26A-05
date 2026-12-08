@@ -1,0 +1,21 @@
+<Page navigatingTo="navigatingTo">
+  <ActionBar title="Réservation" backgroundColor="#E8B7C3" color="#463A3D" />
+  <ScrollView>
+    <StackLayout padding="18">
+      <Label text="Réservez votre moment beauté" class="heading" textWrap="true" />
+      <Label text="Nom complet" class="muted" />
+      <TextField hint="Votre nom" text="{{ customerName }}" class="field" />
+      <Label text="ID de la prestation" class="muted" />
+      <TextField hint="Ex. 1" text="{{ serviceId }}" keyboardType="number" class="field" />
+      <Label text="Date (AAAA-MM-JJ)" class="muted" />
+      <TextField hint="2026-12-15" text="{{ date }}" class="field" />
+      <Label text="Heure (HH:MM)" class="muted" />
+      <TextField hint="14:30" text="{{ time }}" class="field" />
+      <Label text="Notes (facultatif)" class="muted" />
+      <TextView hint="Précisions sur votre demande" text="{{ notes }}" height="90" class="field" />
+      <Button text="Envoyer la demande" class="action" tap="submit" />
+      <Label text="La réservation est une demande de démonstration; le salon doit la confirmer." class="muted" textWrap="true" marginTop="10" />
+      <Button text="Retour" class="secondary" tap="back" />
+    </StackLayout>
+  </ScrollView>
+</Page>

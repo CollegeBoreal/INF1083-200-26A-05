@@ -1,83 +1,58 @@
-<div align="center">
-
 # BeautyBook
-
 ### A little time for you.
 
-Discover beauty spaces. Find your treatment. Make time for yourself.
+A beauty-appointment booking starter with a **real NativeScript 9 / TypeScript mobile client**, a **Python + SQLite backend**, and a separate responsive browser demo. Lavender, warm ivory, editorial typography, salon photography, and a matching native app icon.
 
-**NativeScript 9 · TypeScript · Python · SQLite**
+> Development foundation, not a production salon service. Listings, ratings, distances, and addresses are demo content. Reservations persist in the local database, but do not book real businesses. No emails, payments, account recovery, or push notifications are configured.
 
-[Getting started](docs/GETTING_STARTED.md) · [Architecture](docs/ARCHITECTURE.md) · [API reference](docs/API.md) · [Roadmap](docs/ROADMAP.md)
+## What works
 
-</div>
+- Discover four sample Toronto salons and 12 treatments.
+- Search by salon, service, or neighbourhood; filter treatment categories.
+- View salon details, prices in CAD, and service durations.
+- Save favourite places locally on each device.
+- Pick a date and an available time, enter contact details, and confirm a booking.
+- View and cancel your own reservations.
+- SQLite persistence, guest bearer sessions, server-side validation, and transaction-protected overlapping-booking prevention.
+- Toronto-time scheduling, a 30-day booking window, 30-minute slot increments, 09:00–18:00 opening hours, and a 30-minute lead time.
 
----
+## Project layout
 
-## Overview
+```text
+mobile/                 NativeScript app (native controls, not a WebView)
+  app/main-page.xml     Native UI: discovery, favourites, booking flow, appointments
+  app/main-page.ts      Shared observable view model and API client
+  app/config.ts         HTTPS API base URL — configure before running on a device
+  app/app.css           NativeScript styling
+  app/images/           Bundled photography
+  App_Resources/        iOS / Android manifests, icons, launch screen
+backend/server.py       Standard-library Python API + browser demo file server
+web/                    Standalone responsive browser client using the same API
+tests/                 API integration and browser flow tests
+```
 
-BeautyBook is a beauty-appointment booking starter built around a simple experience: discover a salon, choose a treatment, and reserve a time.
+## 1. Run the backend and browser demo
 
-The project includes a **native iOS/Android client built with NativeScript**, a **Python API with SQLite persistence**, and a **responsive browser demo** that uses the same backend. Its visual identity combines soft lavender, warm neutrals, salon photography, and editorial typography.
-
-> **Project status:** development prototype with a working backend. Businesses, ratings, addresses, and distances are sample content. Demo reservations do not book real salons. Payments and email notifications are not enabled.
-
-## Preview
-
-![BeautyBook browser demo showing salon discovery and treatment categories](docs/images/desktop-web.png)
-
-<details>
-<summary>View the responsive phone-sized browser demo</summary>
-
-![BeautyBook browser demo at a phone-sized viewport](docs/images/mobile-web.png)
-
-</details>
-
-*These screenshots show the browser client, not a running native iOS/Android build.*
-
-## Features
-
-| Capability | Included |
-| --- | --- |
-| Salon discovery | Four sample Toronto salons and 12 treatments |
-| Search | Salon names, treatments, and neighbourhoods |
-| Treatment filters | Hair, nails, skincare, and massage; the browser also includes a brows & lashes filter |
-| Salon details | Descriptions, illustrative ratings, service durations, and CAD prices |
-| Saved places | Device-local favourites |
-| Availability | Duration-aware slots with Toronto-time scheduling |
-| Reservations | Contact details, confirmation, and database persistence |
-| Appointment management | View and cancel your guest session's bookings |
-| Conflict prevention | Transaction-protected availability checks and inserts |
-
-## Technology
-
-| Layer | Implementation |
-| --- | --- |
-| Native mobile | NativeScript Core 9, TypeScript, XML views, NativeScript CSS |
-| Browser demo | HTML, CSS, vanilla JavaScript |
-| API | Python standard-library HTTP server |
-| Database | SQLite with foreign keys, an appointment index, and WAL mode |
-| Guest access | Per-installation/browser bearer token |
-| Testing | Python `unittest`, Playwright, TypeScript checking |
-
-The mobile app uses native controls. It is **not** a WebView wrapper around the browser demo.
-
-## Quick start
-
-### Browser demo and backend
-
-Requires Python 3.10+ with IANA timezone data.
+Requires **Python 3.10+** with IANA timezone data. On Windows, you may need `python -m pip install tzdata`.
 
 ```bash
-# Run from the extracted or cloned BeautyBook project folder
+cd BeautyBook
 python3 backend/server.py
 ```
 
-Open **http://localhost:8000**. The database is created automatically; no Python packages or separate database server are required on a typical macOS installation.
+Open `http://localhost:8000`. No Python dependencies or database service are needed. The database is created automatically at `backend/beautybook.sqlite3`.
 
-### Native app
+Optional configuration:
 
-Requires Node.js compatible with NativeScript 9 (Node 22 LTS recommended), the NativeScript CLI, and the relevant platform SDK. iOS development requires macOS and Xcode.
+```bash
+PORT=8080 BEAUTYBOOK_DB=/absolute/path/beautybook.sqlite3 python3 backend/server.py
+```
+
+The browser client uses same-origin `/api` URLs. Assets are bundled locally. Serve it through the backend rather than opening `index.html` directly. The Arena live preview is this browser client, **not an iOS or Android emulator**.
+
+## 2. Run the NativeScript phone app
+
+Requires Node.js compatible with NativeScript 9 (Node 22 LTS recommended), the NativeScript CLI, and the appropriate platform SDK. Android requires JDK / Android SDK; iOS requires macOS / Xcode and signing for a physical device.
 
 ```bash
 npm install -g nativescript
@@ -86,82 +61,98 @@ npm ci
 ns doctor
 ```
 
-Set `API_BASE` in [`mobile/app/config.ts`](mobile/app/config.ts) to your reachable **HTTPS backend origin**, without `/api` or a trailing slash. Then run:
+### Point the native app at your API
+
+Edit `mobile/app/config.ts`:
+
+```ts
+export const API_BASE = 'https://your-backend.example.com';
+```
+
+Do **not** include `/api` or a trailing slash. The app adds `/api` to requests.
+
+For development, expose port 8000 through an HTTPS tunnel or use a reachable HTTPS deployment. A physical device's `localhost` is the device itself. Both iOS ATS and Android cleartext protections remain enabled deliberately; use HTTPS rather than weakening production transport security.
+
+The same backend serves both clients. Native HTTP requests do not require browser CORS. Guest sessions and saved places are separate per browser/app installation; they are not synced accounts.
+
+Then:
 
 ```bash
-ns run ios
-# or
 ns run android
+# On macOS with Xcode:
+ns run ios
 ```
 
-See the [setup guide](docs/GETTING_STARTED.md) for physical-device requirements and troubleshooting. A native binary is not included.
+Release builds require your own signing and app-store setup:
 
-## Repository layout
-
-```text
-BeautyBook/
-├── mobile/                 NativeScript iOS / Android project
-│   ├── app/                Native views, view model, styles, API configuration
-│   └── App_Resources/      Platform manifests, icons, and launch resources
-├── backend/
-│   └── server.py           API, database initialization, browser file server
-├── web/                    Responsive browser demo and bundled images
-├── tests/                  API integration tests and browser flow test
-├── docs/                   Setup, architecture, API, roadmap, and image credits
-├── CONTRIBUTING.md         Development and pull-request guidance
-├── SECURITY.md             Security limitations and reporting guidance
-└── CHANGELOG.md            Development change history
+```bash
+ns build android --release   # supply your signing configuration
+ns build ios --release      # macOS / provisioning required
 ```
+
+No APK, IPA, or device-native execution is claimed here. Native TypeScript checking and XML validation were performed in this workspace; an Android/iOS SDK and simulator were not available for runtime verification. Test the native layout, bindings, accessibility, and date-picker behaviour on both platforms before release.
+
+## API
+
+All request and response bodies are JSON. Private endpoints require `Authorization: Bearer <guest-token>`.
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/api/health` | Health, timezone, currency |
+| GET | `/api/salons` | Salon and service catalogue |
+| POST | `/api/sessions` | Create a guest session; returns `token` |
+| GET | `/api/availability?salon=1&service=1&date=2026-12-03` | Available ISO-8601 start times; use a date within the next 30 days |
+| GET | `/api/bookings` | This guest's reservations |
+| POST | `/api/bookings` | Reserve an available time |
+| DELETE | `/api/bookings/{id}` | Cancel this guest's reservation |
+
+Example booking body (replace the timestamp with one returned by availability):
+
+```json
+{
+  "salon_id": 1,
+  "service_id": 1,
+  "starts_at": "2026-12-03T10:00:00-05:00",
+  "name": "Taylor Example",
+  "email": "taylor@example.com"
+}
+```
+
+Prices are integer cents in the catalogue. Bookings reference immutable demo services; a production system should snapshot price and treatment details on booking. `BEGIN IMMEDIATE` serializes availability checks and inserts, protecting against concurrent conflicting reservations. Each salon currently has **one shared appointment resource**, not separate staff calendars.
 
 ## Verification
 
 ```bash
-# API integration suite
+# Six API integration tests, using a temporary isolated SQLite database
 python3 -m unittest discover -s tests -v
 
-# Native source type checking (after installing mobile dependencies)
-npm --prefix mobile run typecheck
+# Native source type checking
+cd mobile && npm ci && npm run typecheck
 
-# Browser tests: keep the backend running in another terminal
+# Browser end-to-end tests (run the backend in another terminal first)
+cd ..
 npm ci
 npx playwright install --with-deps chromium
 npm run test:browser
 ```
 
-**Verified in the development workspace:** six API integration tests, the browser save/book/cancel flow, phone-width horizontal-overflow checks, JavaScript syntax, NativeScript XML parsing, and TypeScript checking.
+API tests cover catalogue retrieval, session ownership, cancellation and slot reopening, concurrent conflict prevention, invalid input, duration overlaps, and persistence across database reinitialization. The browser test exercises saved places, booking confirmation, cancellation, console errors, and horizontal overflow at a 390px viewport. Screenshots are generated as `desktop-preview.png` and `mobile-web-preview.png`.
 
-**Not yet verified:** a native iOS/Android build, device execution, app-store signing, or production deployment. Type checking is not a substitute for native runtime testing.
+## Before going live
 
-## Current boundaries
+- Replace guest bearer sessions with proper authentication, expiry/revocation, recovery, and secure Keychain/Keystore storage. Demo mobile tokens currently use NativeScript ApplicationSettings; browser tokens use localStorage. Anyone with that token can access the corresponding guest bookings.
+- Put a production web/API server behind HTTPS; Python's built-in HTTP server is for development, not Internet-scale deployment. Add request limits, rate limiting, structured logging, monitoring, and database backups.
+- Add salon onboarding, staff/resource calendars, opening hours, holidays, pricing snapshots, configurable taxes, cancellation rules, and a salon management interface.
+- Add an email provider / push provider and real payment integration only if required. Do not imply confirmation emails were sent before those integrations exist.
+- Add privacy and consent flows, data-retention/deletion policies, security review, accessibility testing, and iOS/Android runtime tests.
+- Replace sample businesses and illustrative reviews; verify rights and permissions for marketing images before commercial release.
 
-- Guest access is not a full account system. There is no recovery, session expiry, or cross-device synchronization.
-- Favourites live locally; bookings live in SQLite and are scoped to a guest token.
-- Each salon has one shared scheduling resource, not separate staff calendars.
-- Opening hours are fixed at 09:00–18:00 every day, with a 30-day booking window and 30-minute time increments.
-- No payments, email/SMS delivery, push notifications, salon dashboard, or real-world booking integration is configured.
-- The built-in Python server is a development server, not production hosting.
+## Photography
 
-See [security notes](SECURITY.md) and the [production roadmap](docs/ROADMAP.md) before collecting real customer data.
+Bundled demo photos from Unsplash image URLs, used for visual prototyping:
 
-## Documentation
-
-- [Getting started](docs/GETTING_STARTED.md) — Mac setup, browser launch, native run, and troubleshooting
-- [Architecture](docs/ARCHITECTURE.md) — clients, data model, session scope, and reservation lifecycle
-- [API reference](docs/API.md) — endpoints, payloads, validation, and response codes
-- [Roadmap](docs/ROADMAP.md) — development priorities and release-readiness checklist
-- [Contributing](CONTRIBUTING.md) — development workflow and pull-request expectations
-- [Security](SECURITY.md) — known limitations and sensitive-data handling
-- [Changelog](CHANGELOG.md) — development history
-- [Image credits](docs/CREDITS.md) — bundled demo photography
-
-## License
-
-No project license has been selected or included. Do not assume this code is open source solely because the repository is public. The repository owner should choose an appropriate license before inviting reuse or redistribution. Third-party dependencies and photography retain their own applicable terms.
-
----
-
-<div align="center">
-
-**BeautyBook — make room for yourself.**
-
-</div>
+- `https://images.unsplash.com/photo-1562322140-8baeececf3df` — hero styling scene
+- `https://images.unsplash.com/photo-1600948836101-f9ffda59d250` — salon interior
+- `https://images.unsplash.com/photo-1604654894610-df63bc536371` — manicure
+- `https://images.unsplash.com/photo-1540555700478-4be289fbecef` — spa still life
+- `https://images.unsplash.com/photo-1570172619644-dfd03ed5d881` — skincare
