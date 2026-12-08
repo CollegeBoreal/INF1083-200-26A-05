@@ -1,4 +1,5 @@
 
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { ApicallService } from '../shared/apicall.service';
 import { FavoritesService } from '../shared/favorites.service';
@@ -11,9 +12,10 @@ import { Country } from '../shared/country';
 })
 export class SearchComponent implements OnInit {
 
-    name: string = '';
+    capital: string = '';
     countries: Country[] = [];
     errorMessage: string = '';
+    isLoading: boolean = false;
 
     constructor(
         private api: ApicallService,
@@ -22,26 +24,33 @@ export class SearchComponent implements OnInit {
 
     ngOnInit(): void {}
 
-    searchCountry(): void {
+    searchCapital(): void {
+        const query = this.capital.trim();
 
-        if (!this.name.trim()) {
-            this.errorMessage = 'Veuillez entrer le nom d’un pays.';
+        if (query.length < 3) {
+            this.errorMessage = 'Entrez au moins 3 lettres de la capitale.';
             this.countries = [];
             return;
         }
 
         this.errorMessage = '';
+        this.countries = [];
+        this.isLoading = true;
 
-        this.api.searchCountryByName(this.name.trim()).subscribe({
+        this.api.searchCountriesByCapital(query).subscribe({
             next: (data: Country[]) => {
                 this.countries = data;
                 if (data.length === 0) {
-                    this.errorMessage = 'Aucun pays trouvé.';
+                    this.errorMessage = 'Aucun pays trouvé pour cette capitale.';
                 }
+                this.isLoading = false;
             },
-            error: () => {
+            error: (error: HttpErrorResponse) => {
                 this.countries = [];
-                this.errorMessage = 'Erreur lors de la recherche.';
+                this.errorMessage = error.status === 404
+                    ? 'Aucun pays trouvé pour cette capitale.'
+                    : 'Impossible de joindre le service. Vérifiez Internet et réessayez.';
+                this.isLoading = false;
             }
         });
     }
