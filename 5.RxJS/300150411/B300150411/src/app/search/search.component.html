@@ -10,20 +10,25 @@
         </Label>
 
         <Label
-            text="Rechercher un pays par son nom"
+            text="Rechercher un pays par sa capitale"
             class="h3 text-center">
         </Label>
 
         <TextField
-            hint="Exemple : Algeria"
-            [(ngModel)]="name">
+            hint="Capitale (ex. Paris)"
+            [(ngModel)]="capital">
         </TextField>
 
         <Button
             text="Rechercher"
-            (tap)="searchCountry()"
+            (tap)="searchCapital()"
             class="btn btn-primary">
         </Button>
+
+        <ActivityIndicator
+            [busy]="isLoading"
+            *ngIf="isLoading">
+        </ActivityIndicator>
 
         <Label
             *ngIf="errorMessage"

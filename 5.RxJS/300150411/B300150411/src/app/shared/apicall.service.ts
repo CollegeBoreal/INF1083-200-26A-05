@@ -10,29 +10,33 @@ import { Country } from './country';
 })
 export class ApicallService {
 
-    private apiUrl = 'https://countries.dev/name/';
+    private readonly apiUrl = 'https://countries.nexperts.nl/capital/';
 
     constructor(private http: HttpClient) {}
 
-    searchCountryByName(name: string): Observable<Country[]> {
+    searchCountriesByCapital(capital: string): Observable<Country[]> {
+        const url = this.apiUrl + encodeURIComponent(capital.trim());
 
-        const url = this.apiUrl + encodeURIComponent(name);
-
-        return this.http.get<any>(url).pipe(
-
-            map(data => [{
-                id: data.alpha2Code,
-                name: data.name || 'Inconnu',
-                capital: data.capital || 'Non disponible',
-                region: data.region || 'Non disponible',
-                population: data.population || 0,
-                flag: data.flag || ''
-            } as Country]),
-
-            catchError(error => {
-                console.log('Erreur API:', error);
-                return throwError(() => error);
-            })
+        return this.http.get<CountryApiRecord[]>(url).pipe(
+            map(records => records.map(record => ({
+                id: record.cca3 || record.cca2,
+                name: record.name?.common || 'Nom indisponible',
+                capital: record.capital?.join(', ') || 'Non disponible',
+                region: record.region || 'Non disponible',
+                population: record.population || 0,
+                flag: record.flags?.png || ''
+            }))),
+            catchError(error => throwError(() => error))
         );
     }
+}
+
+interface CountryApiRecord {
+    cca2: string;
+    cca3?: string;
+    name?: { common?: string };
+    capital?: string[];
+    region?: string;
+    population?: number;
+    flags?: { png?: string };
 }
