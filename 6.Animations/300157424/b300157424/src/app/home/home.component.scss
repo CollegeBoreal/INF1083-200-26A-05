@@ -1,0 +1,85 @@
+.titre {
+  font-size: 20;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 15;
+}
+
+/* 1. Le feu de circulation : rouge -> orange -> vert */
+@keyframes bgAnimation {
+  0% { background-color: red; }
+  50% { background-color: orange; }
+  100% { background-color: green; }
+}
+.background {
+  color: white;
+  font-size: 22;
+  height: 70;
+  border-radius: 12;
+  animation-name: bgAnimation;
+  animation-duration: 3s;
+  animation-fill-mode: forwards;
+}
+
+/* 2. La route avec une voiture qui défile sans fin */
+.route {
+  background-color: #444444;
+  border-bottom-width: 6;
+  border-top-width: 6;
+  border-color: white;
+  border-radius: 12;
+  margin-top: 20;
+}
+@keyframes defiler {
+  from { transform: translate(380, 0); }
+  to { transform: translate(-90, 0); }
+}
+.defile {
+  font-size: 48;
+  animation-name: defiler;
+  animation-duration: 3s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+/* 3. La clé qui tourne et le panneau qui "respire" */
+@keyframes tourner {
+  from { transform: rotate(0); }
+  to { transform: rotate(360); }
+}
+.tourne {
+  font-size: 50;
+  text-align: center;
+  animation-name: tourner;
+  animation-duration: 2s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+@keyframes pulser {
+  from { transform: scale(1, 1); }
+  to { transform: scale(1.4, 1.4); }
+}
+.pulse {
+  font-size: 50;
+  text-align: center;
+  animation-name: pulser;
+  animation-duration: 0.8s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* 4. Un texte qui clignote sans arrêt */
+@keyframes clignote {
+  from { opacity: 1; }
+  to { opacity: 0.2; }
+}
+.clignote {
+  font-size: 18;
+  color: green;
+  text-align: center;
+  margin-top: 20;
+  animation-name: clignote;
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}

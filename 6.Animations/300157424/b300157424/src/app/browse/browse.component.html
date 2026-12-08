@@ -1,0 +1,41 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Essai routier" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-10">
+    <Label text="Animation impérative (code)" class="titre"></Label>
+
+    <!-- La scène : ciel, soleil, feu tricolore, route et voiture -->
+    <AbsoluteLayout width="360" height="260" class="scene">
+      <Label #soleil text="☀️" fontSize="40" left="290" top="10"></Label>
+
+      <!-- Feu tricolore : 3 lumières éteintes au départ -->
+      <StackLayout left="20" top="15" width="44" class="poteau">
+        <Label #rouge class="lumiere" backgroundColor="#4a0000"></Label>
+        <Label #orange class="lumiere" backgroundColor="#4a3000"></Label>
+        <Label #vert class="lumiere" backgroundColor="#003a00"></Label>
+      </StackLayout>
+
+      <!-- Route et lignes blanches -->
+      <Label left="0" top="170" width="360" height="90" backgroundColor="#444444"></Label>
+      <Label left="10" top="212" width="50" height="6" backgroundColor="white"></Label>
+      <Label left="110" top="212" width="50" height="6" backgroundColor="white"></Label>
+      <Label left="210" top="212" width="50" height="6" backgroundColor="white"></Label>
+      <Label left="310" top="212" width="50" height="6" backgroundColor="white"></Label>
+
+      <!-- #voiture : référence utilisée par le code -->
+      <Label #voiture text="🚗" fontSize="56" left="270" top="150"></Label>
+    </AbsoluteLayout>
+
+    <Button text="Animate" (tap)="animate(voiture, rouge, orange, vert, soleil)"
+            class="btn btn-primary btn-active"></Button>
+    <Button text="Klaxon 📢" (tap)="klaxonner(voiture)" class="btn btn-outline"></Button>
+    <Label [text]="etat" textWrap="true" class="etat"></Label>
+  </StackLayout>
+</ScrollView>

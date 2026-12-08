@@ -1,0 +1,31 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Mon Garage" colSpan="2"></Label>
+
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-20">
+    <Label text="Animation déclarative (CSS)" class="titre"></Label>
+
+    <!-- 1. Le feu de circulation : rouge -> orange -> vert (une seule fois) -->
+    <Button text="{N}" class="background"></Button>
+
+    <!-- 2. La route : la voiture défile sans fin -->
+    <AbsoluteLayout height="120" class="route">
+      <Label text="🚙" class="defile" left="0" top="30"></Label>
+    </AbsoluteLayout>
+
+    <!-- 3. Le garage : la clé tourne, le panneau "pulse" -->
+    <GridLayout columns="*, *" class="m-t-20">
+      <Label col="0" text="🔧" class="tourne"></Label>
+      <Label col="1" text="🅿️" class="pulse"></Label>
+    </GridLayout>
+
+    <!-- 4. Le texte clignote à l'infini -->
+    <Label text="Le garage est ouvert" class="clignote"></Label>
+  </StackLayout>
+</ScrollView>
