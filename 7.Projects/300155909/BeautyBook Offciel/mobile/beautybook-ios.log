@@ -1,0 +1,2121 @@
+
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+*                                                                                                                                               *
+*  The "TRACE" log level might print some sensitive data like secrets or access tokens in request URLs. Be careful when you share this output.  *
+*                                                                                                                                               *
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+
+
+Trying to get macOS version.
+Exec system_profiler SPSoftwareDataType -detailLevel mini 
+ stdout: Software:
+
+    System Software Overview:
+
+      System Version: macOS 27.0.1 (26A434)
+      Kernel Version: Darwin 27.0.0
+      Time since boot: 70 jours, 1 heure et 2 minutes
+
+ 
+ stderr: 
+macOS version based on system_profiler is 27.0.
+Looking for project in '/Users/rahmataib/Downloads/BeautyBook aaa/mobile'
+Project directory is '/Users/rahmataib/Downloads/BeautyBook aaa/mobile'.
+Initializing project identifiers. Config:  {
+  id: 'com.beautybook.app',
+  appPath: 'app',
+  appResourcesPath: 'App_Resources',
+  android: { v8Flags: '--expose_gc', markingMode: 'none' }
+}
+Loading extensions.
+Collecting system information...
+System information:
+{
+  "platform": "darwin",
+  "shell": "/bin/zsh",
+  "os": "Darwin rahmas-MacBook-Pro.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132 arm64",
+  "procArch": "arm64",
+  "nodeVer": "22.23.5",
+  "npmVer": "10.9.9",
+  "nodeGypVer": null,
+  "nativeScriptCliVersion": "9.1.2",
+  "gitVer": "2.52.0",
+  "dotNetVer": null,
+  "javacVersion": null,
+  "javaVersion": null,
+  "javaPath": "java",
+  "adbVer": null,
+  "androidInstalled": false,
+  "monoVer": null,
+  "gradleVer": null,
+  "isAndroidSdkConfiguredCorrectly": false,
+  "xcodeVer": "27.0",
+  "xcodeprojLocation": "/opt/homebrew/lib/ruby/gems/3.3.0/bin/xcodeproj",
+  "itunesInstalled": false,
+  "cocoaPodsVer": "1.17.0",
+  "isCocoaPodsWorkingCorrectly": true,
+  "isCocoaPodsUpdateRequired": false,
+  "pythonInfo": {
+    "isInstalled": true
+  }
+}
+Current CLI version:  9.1.2
+Project dir from hooksArgs is: undefined.
+Hooks directories: [ '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/hooks' ]
+BeforeHookName for command resolveCommand is before-resolveCommand
+Project dir from hooksArgs is: undefined.
+AfterHookName for command resolveCommand is after-resolveCommand
+Migration cache path is: /Users/rahmataib/.local/share/.nativescript-cli/should-migrate-cache-9.1.2.json
+Trying to handle SIGINT event. CLI overrides this behavior and does not allow handling SIGINT as this causes issues with Ctrl + C in terminal.
+The stackTrace of the location trying to handle SIGINT is (note: this is not an error, just a stack-trace for debugging purposes):
+    at process.on (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/nativescript-cli.js:48:28)
+    at /Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/node_modules/signal-exit/index.js:158:17
+    at Array.filter (<anonymous>)
+    at load (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/node_modules/signal-exit/index.js:156:23)
+    at module.exports (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/node_modules/signal-exit/index.js:62:7)
+    at Object.<anonymous> (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/node_modules/proper-lockfile/lib/lockfile.js:331:1)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+spawn: /Users/rahmataib/.nvm/versions/node/v22.23.5/bin/node "/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/detached-processes/cleanup-process.js" "/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/bootstrap.js"
+Shasum of file /Users/rahmataib/Downloads/BeautyBook aaa/mobile/package.json is 47eedd03d5faa2ce0fb0b381f42b659657cd7c3f
+Got cached result for shouldMigrate for platform: iOS: false
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command checkEnvironment is before-checkEnvironment
+Initializing analytics statuses.
+Analytics statuses:  { TrackFeatureUsage: 'enabled', TrackExceptions: 'enabled' }
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Check Local Build Setup',
+  label: 'Starting',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: undefined
+}
+spawn: /Users/rahmataib/.nvm/versions/node/v22.23.5/bin/node "/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/analytics/analytics-broker-process.js" "/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/bootstrap.js"
+getInfos cacheConfig options: { forceCheck: undefined }  current info from cache:  [
+  {
+    message: 'Xcode is installed and is configured properly.',
+    platforms: [ 'iOS' ],
+    type: 'info'
+  },
+  {
+    message: 'xcodeproj is installed and is configured properly.',
+    platforms: [ 'iOS' ],
+    type: 'info'
+  },
+  {
+    message: 'CocoaPods are installed.',
+    platforms: [ 'iOS' ],
+    type: 'info'
+  },
+  {
+    message: 'CocoaPods update is not required.',
+    platforms: [ 'iOS' ],
+    type: 'info'
+  },
+  {
+    message: 'CocoaPods are configured properly.',
+    platforms: [ 'iOS' ],
+    type: 'info'
+  },
+  {
+    message: 'Your current CocoaPods version is newer than 1.0.0.',
+    platforms: [ 'iOS' ],
+    type: 'info'
+  },
+  {
+    message: 'Python installed and configured correctly.',
+    platforms: [ 'iOS' ],
+    type: 'info'
+  },
+  {
+    message: 'Xcode version 27.0 satisfies minimum required version 10.',
+    platforms: [ 'iOS' ],
+    type: 'info'
+  }
+]
+Xcode is installed and is configured properly.
+xcodeproj is installed and is configured properly.
+CocoaPods are installed.
+CocoaPods update is not required.
+CocoaPods are configured properly.
+Your current CocoaPods version is newer than 1.0.0.
+Python installed and configured correctly.
+Xcode version 27.0 satisfies minimum required version 10.
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Check Local Build Setup',
+  label: 'Finished: Is setup correct: true',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: undefined
+}
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+AfterHookName for command checkEnvironment is after-checkEnvironment
+Validate options for platform: iOS
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'pageview',
+  path: 'run ios',
+  title: 'run ios',
+  customDimensions: { cd5: 'Unknown', cd2: 'Pure TypeScript', cd9: 'false' }
+}
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Options',
+  label: '{"log":"trace","hostProjectModuleName":"app","$0":"ns","profileDir":"private","bundle":"webpack"}',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: undefined
+}
+Searching for devices...
+startLookingForDevices; platform is iOS
+Options for ios-device-discovery {
+  platform: 'iOS',
+  shouldReturnImmediateResult: false,
+  emulator: false,
+  fullDiscovery: undefined
+}
+Starting to look for iOS devices.
+Found device with identifier '00008150-001C642C2691401C'
+Found device with identifier '6C239C08-F463-439F-8537-F16A15832BC6'
+Found device with identifier '0AC426CF-8628-4AC0-AA36-0360B69BE45A'
+startLookingForDevices; platform is iOS
+Options for ios-device-discovery {
+  platform: 'iOS',
+  shouldReturnImmediateResult: false,
+  emulator: false,
+  fullDiscovery: undefined
+}
+Checking if @nativescript/core is installed...
+Checking if @nativescript/android is installed...
+Checking if @nativescript/ios is installed...
+Checking if @nativescript/types is installed...
+Checking if @nativescript/webpack is installed...
+Checking if typescript is installed...
+Checking if @nativescript/core is installed...
+Checking if @nativescript/android is installed...
+Checking if @nativescript/ios is installed...
+Checking if @nativescript/types is installed...
+Checking if @nativescript/webpack is installed...
+Checking if typescript is installed...
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command prepare is before-prepare
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Performance',
+  label: 'ProjectService__ensureAppResourcesExist',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: 0
+}
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Using Runtime Version',
+  label: 'ios__9.1.1',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: undefined
+}
+Preparing project...
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command watch is before-watch
+spawn: /Users/rahmataib/.nvm/versions/node/v22.23.5/bin/node "--preserve-symlinks" "/Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/webpack/dist/bin/index.js" "build" "--config=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/webpack.config.js" "--env.hmr" "--env.externals=~/package.json" "--env.externals=package.json" "--env.ios" "--env.appId=com.beautybook.app" "--env.appPath=app" "--env.appResourcesPath=App_Resources" "--env.buildPath=platforms" "--env.nativescriptLibPath=/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/nativescript-cli-lib.js" "--env.verbose" "--env.config=false" "--env.sourceMap" "--watch"
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Performance',
+  label: 'BundlerCompilerService__startBundleProcess',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: 7
+}
+[@nativescript/webpack] Info: 
+ Resolved chainable config (before merges):
+[@nativescript/webpack] Info: 
+ {
+  mode: 'development',
+  externals: [
+    'package.json',
+    '~/package.json'
+  ],
+  externalsPresets: {
+    node: false
+  },
+  devtool: 'source-map',
+  target: 'node',
+  watchOptions: {
+    ignored: [
+      '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/**',
+      '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/App_Resources/**'
+    ]
+  },
+  ignoreWarnings: [
+    /System.import\(\) is deprecated/
+  ],
+  output: {
+    path: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/mobile/app',
+    pathinfo: false,
+    publicPath: '',
+    libraryTarget: 'commonjs',
+    globalObject: 'global',
+    clean: true
+  },
+  resolve: {
+    fallback: {
+      module: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/webpack/dist/polyfills/module.js'
+    },
+    fullySpecified: false,
+    symlinks: true,
+    alias: {
+      'mdn-data/css/properties.json': '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/webpack/dist/polyfills/mdn-data-properties.js',
+      'mdn-data/css/syntaxes.json': '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/webpack/dist/polyfills/mdn-data-syntaxes.js',
+      'mdn-data/css/at-rules.json': '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/webpack/dist/polyfills/mdn-data-at-rules.js',
+      module: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/webpack/dist/polyfills/module.js',
+      '~': '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/app',
+      '@': '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/app'
+    },
+    extensions: [
+      '.ios.ts',
+      '.ts',
+      '.ios.js',
+      '.js',
+      '.ios.mjs',
+      '.mjs',
+      '.ios.css',
+      '.css',
+      '.ios.scss',
+      '.scss',
+      '.ios.json',
+      '.json'
+    ],
+    modules: [
+      '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules',
+      'node_modules'
+    ]
+  },
+  resolveLoader: {
+    modules: [
+      '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/webpack/dist/loaders',
+      '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/webpack/node_modules',
+      '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules',
+      'node_modules'
+    ]
+  },
+  module: {
+    rules: [
+      /* config.module.rule('esm-extensionless') */
+      {
+        test: /\.(mjs|js|ts|tsx)$/,
+        resolve: {
+          fullySpecified: false
+        }
+      },
+      /* config.module.rule('bundle') */
+      {
+        enforce: 'post',
+        test: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/app/app.ts',
+        use: [
+          /* config.module.rule('bundle').use('app-css-loader') */
+          {
+            loader: 'app-css-loader',
+            options: {
+              platform: 'ios'
+            }
+          },
+          /* config.module.rule('bundle').use('nativescript-hot-loader') */
+          {
+            loader: 'nativescript-hot-loader',
+            options: {
+              injectHMRRuntime: true
+            }
+          }
+        ]
+      },
+      /* config.module.rule('workers') */
+      {
+        test: /\.(mjs|js|ts)$/,
+        use: [
+          /* config.module.rule('workers').use('nativescript-worker-loader') */
+          {
+            loader: 'nativescript-worker-loader'
+          }
+        ]
+      },
+      /* config.module.rule('hmr-core') */
+      {
+        test: /\.(js|ts)$/,
+        exclude: [
+          /node_modules/,
+          '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/app/app.ts'
+        ],
+        use: [
+          /* config.module.rule('hmr-core').use('nativescript-hot-loader') */
+          {
+            loader: 'nativescript-hot-loader',
+            options: {
+              appPath: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/app'
+            }
+          }
+        ]
+      },
+      /* config.module.rule('ts') */
+      {
+        test: [
+          /\.ts$/
+        ],
+        use: [
+          /* config.module.rule('ts').use('ts-loader') */
+          {
+            loader: 'ts-loader',
+            options: {
+              configFile: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/tsconfig.json',
+              transpileOnly: true,
+              allowTsInNodeModules: true,
+              compilerOptions: {
+                sourceMap: true,
+                declaration: false
+              },
+              getCustomTransformers: function () { /* omitted long function */ }
+            }
+          },
+          /* config.module.rule('ts').use('native-class-downlevel-loader') */
+          {
+            loader: 'native-class-downlevel-loader'
+          },
+          /* config.module.rule('ts').use('native-class-strip-loader') */
+          {
+            loader: 'native-class-strip-loader'
+          }
+        ]
+      },
+      /* config.module.rule('js') */
+      {
+        test: /\.js$/,
+        exclude: [
+          /node_modules/
+        ]
+      },
+      /* config.module.rule('xml') */
+      {
+        test: /\.xml$/,
+        use: [
+          /* config.module.rule('xml').use('xml-namespace-loader') */
+          {
+            loader: 'xml-namespace-loader'
+          }
+        ]
+      },
+      /* config.module.rule('css') */
+      {
+        test: /\.css$/,
+        use: [
+          /* config.module.rule('css').use('apply-css-loader') */
+          {
+            loader: 'apply-css-loader'
+          },
+          /* config.module.rule('css').use('css2json-loader') */
+          {
+            loader: 'css2json-loader'
+          },
+          /* config.module.rule('css').use('postcss-loader') */
+          {
+            loader: 'postcss-loader',
+            options: {
+              postcssOptions: {
+                plugins: [
+                  [
+                    'postcss-import',
+                    {
+                      resolve: function () { /* omitted long function */ }
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      },
+      /* config.module.rule('scss') */
+      {
+        test: /\.scss$/,
+        use: [
+          /* config.module.rule('scss').use('apply-css-loader') */
+          {
+            loader: 'apply-css-loader'
+          },
+          /* config.module.rule('scss').use('css2json-loader') */
+          {
+            loader: 'css2json-loader'
+          },
+          /* config.module.rule('scss').use('postcss-loader') */
+          {
+            loader: 'postcss-loader',
+            options: {
+              postcssOptions: {
+                plugins: [
+                  [
+                    'postcss-import',
+                    {
+                      resolve: function () { /* omitted long function */ }
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          /* config.module.rule('scss').use('sass-loader') */
+          {
+            loader: 'sass-loader',
+            options: {
+              implementation: {
+                load: function () { /* omitted long function */ },
+                compile: function () {
+                  return _call(f, Array.prototype.slice.apply(arguments));
+                },
+                compileString: function () {
+                  return _call(f, Array.prototype.slice.apply(arguments));
+                },
+                compileAsync: function () {
+                  return _call(f, Array.prototype.slice.apply(arguments));
+                },
+                compileStringAsync: function () {
+                  return _call(f, Array.prototype.slice.apply(arguments));
+                },
+                initCompiler: function () {
+                  return _call(f, Array.prototype.slice.apply(arguments));
+                },
+                initAsyncCompiler: function () {
+                  return _call(f, Array.prototype.slice.apply(arguments));
+                },
+                Compiler: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                AsyncCompiler: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                Value: function Value0() {
+                },
+                SassBoolean: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                SassArgumentList: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                SassCalculation: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                CalculationOperation: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                CalculationInterpolation: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                SassColor: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                SassFunction: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                SassMixin: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                SassModule: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                SassList: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                SassMap: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                SassNumber: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                SassString: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                sassNull: {},
+                sassTrue: {
+                  value: true
+                },
+                sassFalse: {
+                  value: false
+                },
+                Exception: function () { /* omitted long function */ },
+                Logger: {
+                  silent: {
+                    warn: function () {
+                      return _call(f, Array.prototype.slice.apply(arguments));
+                    },
+                    debug: function () {
+                      return _call(f, Array.prototype.slice.apply(arguments));
+                    }
+                  }
+                },
+                NodePackageImporter: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                deprecations: {
+                  'call-string': {
+                    id: 'call-string',
+                    status: 'active',
+                    description: 'Passing a string directly to meta.call().',
+                    deprecatedIn: {
+                      major: 0,
+                      minor: 0,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '0.0.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  elseif: {
+                    id: 'elseif',
+                    status: 'active',
+                    description: '@elseif.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 3,
+                      patch: 2,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.3.2'
+                    },
+                    obsoleteIn: null
+                  },
+                  'moz-document': {
+                    id: 'moz-document',
+                    status: 'active',
+                    description: '@-moz-document.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 7,
+                      patch: 2,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.7.2'
+                    },
+                    obsoleteIn: null
+                  },
+                  'relative-canonical': {
+                    id: 'relative-canonical',
+                    status: 'active',
+                    description: 'Imports using relative canonical URLs.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 14,
+                      patch: 2,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.14.2'
+                    },
+                    obsoleteIn: null
+                  },
+                  'new-global': {
+                    id: 'new-global',
+                    status: 'active',
+                    description: 'Declaring new variables with !global.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 17,
+                      patch: 2,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.17.2'
+                    },
+                    obsoleteIn: null
+                  },
+                  'color-module-compat': {
+                    id: 'color-module-compat',
+                    status: 'active',
+                    description: 'Using color module functions in place of plain CSS functions.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 23,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.23.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'slash-div': {
+                    id: 'slash-div',
+                    status: 'active',
+                    description: '/ operator for division.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 33,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.33.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'bogus-combinators': {
+                    id: 'bogus-combinators',
+                    status: 'active',
+                    description: 'Leading, trailing, and repeated combinators.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 54,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.54.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'strict-unary': {
+                    id: 'strict-unary',
+                    status: 'active',
+                    description: 'Ambiguous + and - operators.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 55,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.55.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'function-units': {
+                    id: 'function-units',
+                    status: 'active',
+                    description: 'Passing invalid units to built-in functions.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 56,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.56.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'duplicate-var-flags': {
+                    id: 'duplicate-var-flags',
+                    status: 'active',
+                    description: 'Using !default or !global multiple times for one variable.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 62,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.62.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'null-alpha': {
+                    id: 'null-alpha',
+                    status: 'active',
+                    description: 'Passing null as alpha in the JS API.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 62,
+                      patch: 3,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.62.3'
+                    },
+                    obsoleteIn: null
+                  },
+                  'abs-percent': {
+                    id: 'abs-percent',
+                    status: 'active',
+                    description: 'Passing percentages to the Sass abs() function.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 65,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.65.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'fs-importer-cwd': {
+                    id: 'fs-importer-cwd',
+                    status: 'active',
+                    description: 'Using the current working directory as an implicit load path.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 73,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.73.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'css-function-mixin': {
+                    id: 'css-function-mixin',
+                    status: 'obsolete',
+                    description: 'Function and mixin names beginning with --.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 76,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.76.0'
+                    },
+                    obsoleteIn: {
+                      major: 1,
+                      minor: 94,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.94.0'
+                    }
+                  },
+                  'mixed-decls': {
+                    id: 'mixed-decls',
+                    status: 'obsolete',
+                    description: 'Declarations after or between nested rules.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 77,
+                      patch: 7,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.77.7'
+                    },
+                    obsoleteIn: {
+                      major: 1,
+                      minor: 92,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.92.0'
+                    }
+                  },
+                  'feature-exists': {
+                    id: 'feature-exists',
+                    status: 'active',
+                    description: 'meta.feature-exists',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 78,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.78.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'color-4-api': {
+                    id: 'color-4-api',
+                    status: 'active',
+                    description: 'Certain uses of built-in sass:color functions.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 79,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.79.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'color-functions': {
+                    id: 'color-functions',
+                    status: 'active',
+                    description: 'Using global color functions instead of sass:color.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 79,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.79.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'legacy-js-api': {
+                    id: 'legacy-js-api',
+                    status: 'active',
+                    description: 'Legacy JS API.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 79,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.79.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'import': {
+                    id: 'import',
+                    status: 'active',
+                    description: '@import rules.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 80,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.80.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'global-builtin': {
+                    id: 'global-builtin',
+                    status: 'active',
+                    description: 'Global built-in functions that are available in sass: modules.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 80,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.80.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'type-function': {
+                    id: 'type-function',
+                    status: 'obsolete',
+                    description: 'Functions named "type".',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 86,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.86.0'
+                    },
+                    obsoleteIn: {
+                      major: 1,
+                      minor: 92,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.92.0'
+                    }
+                  },
+                  'compile-string-relative-url': {
+                    id: 'compile-string-relative-url',
+                    status: 'active',
+                    description: 'Passing a relative url to compileString().',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 88,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.88.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'misplaced-rest': {
+                    id: 'misplaced-rest',
+                    status: 'active',
+                    description: 'A rest parameter before a positional or named parameter.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 91,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.91.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'with-private': {
+                    id: 'with-private',
+                    status: 'active',
+                    description: 'Configuring private variables in @use, @forward, or load-css().',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 92,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.92.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'if-function': {
+                    id: 'if-function',
+                    status: 'active',
+                    description: 'The Sass if($condition, $if-true, $if-false) function.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 95,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.95.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'function-name': {
+                    id: 'function-name',
+                    status: 'active',
+                    description: 'Uppercase reserved function names.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 98,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.98.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'adjacent-compounds': {
+                    id: 'adjacent-compounds',
+                    status: 'active',
+                    description: 'Adjacent compound selectors like `[class]a`.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 100,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.100.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'deprecation-version': {
+                    id: 'deprecation-version',
+                    status: 'active',
+                    description: 'Selecting versions beyond the current one for `fatalDeprecations`.',
+                    deprecatedIn: {
+                      major: 1,
+                      minor: 107,
+                      patch: 0,
+                      preRelease: [],
+                      build: [],
+                      _text: '1.107.0'
+                    },
+                    obsoleteIn: null
+                  },
+                  'user-authored': {
+                    id: 'user-authored',
+                    status: 'user',
+                    description: null,
+                    deprecatedIn: null,
+                    obsoleteIn: null
+                  }
+                },
+                Version: function () {
+                  return _call(f, this, Array.prototype.slice.apply(arguments));
+                },
+                loadParserExports_: function () {
+                  return _call(f, Array.prototype.slice.apply(arguments));
+                },
+                info: 'dart-sass\t1.108.2\t(Sass Compiler)\t[Dart]\ndart2js\t3.13.7\t(Dart Compiler)\t[Dart]',
+                render: function () {
+                  return _call(f, Array.prototype.slice.apply(arguments));
+                },
+                renderSync: function () {
+                  return _call(f, Array.prototype.slice.apply(arguments));
+                },
+                types: {
+                  Boolean: function () {
+                    return _call(f, this, Array.prototype.slice.apply(arguments));
+                  },
+                  Color: function () {
+                    return _call(f, this, Array.prototype.slice.apply(arguments));
+                  },
+                  List: function () {
+                    return _call(f, this, Array.prototype.slice.apply(arguments));
+                  },
+                  Map: function () {
+                    return _call(f, this, Array.prototype.slice.apply(arguments));
+                  },
+                  Null: function () {
+                    return _call(f, this, Array.prototype.slice.apply(arguments));
+                  },
+                  Number: function () {
+                    return _call(f, this, Array.prototype.slice.apply(arguments));
+                  },
+                  String: function () {
+                    return _call(f, this, Array.prototype.slice.apply(arguments));
+                  },
+                  Error: function Error() { [native code] }
+                },
+                NULL: {},
+                TRUE: {
+                  value: true
+                },
+                FALSE: {
+                  value: false
+                },
+                cli_pkg_main_0_: function () {
+                  return _call(f, Array.prototype.slice.apply(arguments));
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  optimization: {
+    runtimeChunk: 'single',
+    splitChunks: {
+      cacheGroups: {
+        defaultVendor: {
+          test: /[\\/]node_modules[\\/]/,
+          priority: -10,
+          name: 'vendor',
+          chunks: 'all'
+        }
+      }
+    },
+    minimizer: [
+      /* config.optimization.minimizer('TerserPlugin') */
+      new TerserPlugin(
+        {
+          terserOptions: {
+            compress: {
+              collapse_vars: true,
+              sequences: true,
+              keep_infinity: true,
+              drop_console: false,
+              global_defs: {
+                __UGLIFIED__: true
+              }
+            },
+            keep_fnames: true,
+            keep_classnames: true,
+            format: {
+              keep_quoted_props: true
+            }
+          }
+        }
+      )
+    ]
+  },
+  plugins: [
+    /* config.plugin('NativeScriptBuiltinModulesPlugin') */
+    new NativeScriptBuiltinModulesPlugin(),
+    /* config.plugin('ForkTsCheckerWebpackPlugin') */
+    new ForkTsCheckerWebpackPlugin(
+      {
+        async: true,
+        typescript: {
+          memoryLimit: 4096,
+          configFile: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/tsconfig.json'
+        }
+      }
+    ),
+    /* config.plugin('PlatformSuffixPlugin') */
+    new PlatformSuffixPlugin(
+      {
+        extensions: [
+          'ios'
+        ]
+      }
+    ),
+    /* config.plugin('ContextExclusionPlugin|App_Resources') */
+    new ContextExclusionPlugin(
+      /(.*)App_Resources(.*)/
+    ),
+    /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
+    new ContextExclusionPlugin(
+      /.(android|visionos).(w+)$/
+    ),
+    /* config.plugin('DefinePlugin') */
+    new CompatDefinePlugin(
+      {
+        __DEV__: true,
+        __NS_WEBPACK__: true,
+        __NS_ENV_VERBOSE__: true,
+        __NS_DEV_HOST_IPS__: '["127.0.0.1","10.7.236.231","198.19.254.2","169.254.201.48"]',
+        __CSS_PARSER__: '"css-tree"',
+        __UI_USE_XML_PARSER__: true,
+        __UI_USE_EXTERNAL_RENDERER__: false,
+        __COMMONJS__: true,
+        __ANDROID__: false,
+        __IOS__: true,
+        __VISIONOS__: false,
+        __APPLE__: true,
+        'global.isAndroid': false,
+        'global.isIOS': true,
+        'global.isVisionOS': false,
+        process: 'global.process'
+      }
+    ),
+    /* config.plugin('CopyWebpackPlugin') */
+    new CopyPlugin(
+      {
+        patterns: [
+          {
+            from: 'assets/**',
+            context: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/app',
+            noErrorOnMissing: true,
+            globOptions: {
+              dot: false,
+              ignore: [
+                '**/App_Resources/**'
+              ]
+            }
+          },
+          {
+            from: 'fonts/**',
+            context: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/app',
+            noErrorOnMissing: true,
+            globOptions: {
+              dot: false,
+              ignore: [
+                '**/App_Resources/**'
+              ]
+            }
+          },
+          {
+            from: '**/*.+(jpg|png)',
+            context: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/app',
+            noErrorOnMissing: true,
+            globOptions: {
+              dot: false,
+              ignore: [
+                '**/App_Resources/**'
+              ]
+            }
+          }
+        ]
+      }
+    ),
+    /* config.plugin('WatchStatePlugin') */
+    new WatchStatePlugin(),
+    /* config.plugin('HotModuleReplacementPlugin') */
+    new HotModuleReplacementPlugin(),
+    /* config.plugin('ContextExclusionPlugin|exclude_files') */
+    new ContextExclusionPlugin(
+      /\b_.+\./
+    )
+  ],
+  entry: {
+    bundle: [
+      '@nativescript/core/globals/index',
+      '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/webpack/dist/stubs/virtual-entry-typescript.js',
+      '@nativescript/core/bundle-entry-points',
+      '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/app/app.ts'
+    ],
+    'tns_modules/inspector_modules': [
+      '@nativescript/core/inspector_modules'
+    ]
+  }
+}
+webpack is watching the files...
+assets by path [1m[32mimages/*.jpg[39m[22m 755 KiB
+  asset [1m[32mimages/salon2.jpg[39m[22m 195 KiB [1m[33m[compared for emit][39m[22m [from: app/images/salon2.jpg] [1m[32m[copied][39m[22m
+  asset [1m[32mimages/hero.jpg[39m[22m 162 KiB [1m[33m[compared for emit][39m[22m [from: app/images/hero.jpg] [1m[32m[copied][39m[22m
+  asset [1m[32mimages/salon4.jpg[39m[22m 144 KiB [1m[33m[compared for emit][39m[22m [from: app/images/salon4.jpg] [1m[32m[copied][39m[22m
+  asset [1m[32mimages/salon1.jpg[39m[22m 130 KiB [1m[33m[compared for emit][39m[22m [from: app/images/salon1.jpg] [1m[32m[copied][39m[22m
+  asset [1m[32mimages/salon3.jpg[39m[22m 124 KiB [1m[33m[compared for emit][39m[22m [from: app/images/salon3.jpg] [1m[32m[copied][39m[22m
+assets by path [1m[32m*.js[39m[22m 3.81 MiB
+  asset [1m[32mvendor.js[39m[22m 3.72 MiB [1m[33m[compared for emit][39m[22m (name: vendor) (id hint: defaultVendor) 1 related asset
+  asset [1m[32mruntime.js[39m[22m 47.3 KiB [1m[32m[emitted][39m[22m [1m[33m[compared for emit][39m[22m (name: runtime) 1 related asset
+  asset [1m[32mbundle.js[39m[22m 41.4 KiB [1m[32m[emitted][39m[22m (name: bundle) 1 related asset
+asset [1m[32mtns_modules/inspector_modules.js[39m[22m 859 bytes [1m[33m[compared for emit][39m[22m (name: tns_modules/inspector_modules) 1 related asset
+Entrypoint [1mbundle[39m[22m 3.81 MiB (3.73 MiB) = [1m[32mruntime.js[39m[22m 47.3 KiB [1m[32mvendor.js[39m[22m 3.72 MiB [1m[32mbundle.js[39m[22m 41.4 KiB 3 auxiliary assets
+Entrypoint [1mtns_modules/inspector_modules[39m[22m 3.77 MiB (3.68 MiB) = [1m[32mruntime.js[39m[22m 47.3 KiB [1m[32mvendor.js[39m[22m 3.72 MiB [1m[32mtns_modules/inspector_modules.js[39m[22m 859 bytes 3 auxiliary assets
+orphan modules 21.5 KiB [1m[33m[orphan][39m[22m 15 modules
+runtime modules 31 KiB 15 modules
+modules by path [1m./node_modules/@nativescript/[39m[22m 2.17 MiB 238 modules
+modules by path [1m./node_modules/css-tree/[39m[22m 358 KiB 120 modules
+modules by path [1m./node_modules/source-map-js/[39m[22m 121 KiB 11 modules
+modules by path [1m./app/[39m[22m 36.2 KiB
+  modules by path [1m./app/*.ts[39m[22m 13 KiB 3 modules
+  + 3 modules
+modules by path [1m./node_modules/@csstools/[39m[22m 132 KiB
+  [1m./node_modules/@csstools/css-calc/dist/index.mjs[39m[22m 28.3 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+  + 4 modules
+modules by path [1m./node_modules/css-what/dist/esm/*.js[39m[22m 20 KiB
+  [1m./node_modules/css-what/dist/esm/parse.js[39m[22m 18.7 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+  [1m./node_modules/css-what/dist/esm/types.js[39m[22m 1.29 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
++ 4 modules
+webpack 5.113.0 compiled [1m[32msuccessfully[39m[22m in 925 ms
+Webpack compilation complete. Watching for file changes.
+[WatchStatePlugin] Notify:  {
+  type: 'compilation',
+  version: 1,
+  hash: '6f2a2cca07d23ac06aa4',
+  data: {
+    emittedAssets: [
+      'bundle.js',
+      'bundle.js.map',
+      'runtime.js',
+      'runtime.js.map',
+      'bundle.js',
+      'tns_modules/inspector_modules.js',
+      'runtime.js',
+      'vendor.js',
+      'images/hero.jpg',
+      'images/salon1.jpg',
+      'images/salon2.jpg',
+      'images/salon3.jpg',
+      'images/salon4.jpg',
+      'bundle.js.map',
+      'tns_modules/inspector_modules.js.map',
+      'runtime.js.map',
+      'vendor.js.map'
+    ],
+    staleAssets: []
+  }
+}
+Message from webpack {
+  type: 'compilation',
+  version: 1,
+  hash: '6f2a2cca07d23ac06aa4',
+  data: {
+    emittedAssets: [
+      'bundle.js',
+      'bundle.js.map',
+      'runtime.js',
+      'runtime.js.map',
+      'bundle.js',
+      'tns_modules/inspector_modules.js',
+      'runtime.js',
+      'vendor.js',
+      'images/hero.jpg',
+      'images/salon1.jpg',
+      'images/salon2.jpg',
+      'images/salon3.jpg',
+      'images/salon4.jpg',
+      'bundle.js.map',
+      'tns_modules/inspector_modules.js.map',
+      'runtime.js.map',
+      'vendor.js.map'
+    ],
+    staleAssets: []
+  }
+}
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command watchPatterns is before-watchPatterns
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+AfterHookName for command watchPatterns is after-watchPatterns
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command prepareNativeApp is before-prepareNativeApp
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command checkForChanges is before-checkForChanges
+Executing before-checkForChanges hook at location /Users/rahmataib/Downloads/BeautyBook aaa/mobile/hooks/before-checkForChanges/nativescript-core.mjs in-process
+Validating before-checkForChanges arguments.
+Legacy CLI API used: hooks.param-name-signature (/Users/rahmataib/Downloads/BeautyBook aaa/mobile/hooks/before-checkForChanges/nativescript-core.mjs). This API is planned for deprecation in a future release; set NS_DEPRECATIONS=warn or NS_DEPRECATIONS=error to preview stricter handling.
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Performance',
+  label: 'before-checkForChanges__nativescript-core.mjs',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: 11
+}
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/App_Resources/iOS
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/App_Resources/iOS/Assets.xcassets
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/App_Resources/iOS/Assets.xcassets/AppIcon.appiconset
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64/NSCWinterTC.framework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64/NSCWinterTC.framework/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64/NSCWinterTC.framework/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64/dSYMs
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64/dSYMs/NSCWinterTC.framework.dSYM
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64/dSYMs/NSCWinterTC.framework.dSYM/Contents
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/DWARF
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations/aarch64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Versions
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Versions/A
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Versions/A/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Versions/A/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Versions/A/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Versions/Current
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Versions/Current/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Versions/Current/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/NSCWinterTC.framework/Versions/Current/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/NSCWinterTC.framework.dSYM
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/NSCWinterTC.framework.dSYM/Contents
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/DWARF
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations/aarch64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations/x86_64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/NSCWinterTC.framework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/NSCWinterTC.framework/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/NSCWinterTC.framework/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/NSCWinterTC.framework/_CodeSignature
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/dSYMs
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/DWARF
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations/aarch64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/ios-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations/x86_64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64/NSCWinterTC.framework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64/NSCWinterTC.framework/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64/NSCWinterTC.framework/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64/dSYMs
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64/dSYMs/NSCWinterTC.framework.dSYM
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64/dSYMs/NSCWinterTC.framework.dSYM/Contents
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/DWARF
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations/aarch64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/NSCWinterTC.framework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/NSCWinterTC.framework/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/NSCWinterTC.framework/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/NSCWinterTC.framework/_CodeSignature
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/dSYMs
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/DWARF
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations/aarch64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/NSCWinterTC.xcframework/xros-arm64_x86_64-simulator/dSYMs/NSCWinterTC.framework.dSYM/Contents/Resources/Relocations/x86_64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64/TNSWidgets.framework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64/TNSWidgets.framework/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64/TNSWidgets.framework/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64/TNSWidgets.framework/PrivateHeaders
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64/dSYMs
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64/dSYMs/TNSWidgets.framework.dSYM
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64/dSYMs/TNSWidgets.framework.dSYM/Contents
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/DWARF
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations/aarch64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/PrivateHeaders
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Versions
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Versions/A
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Versions/A/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Versions/A/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Versions/A/PrivateHeaders
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Versions/A/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Versions/Current
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Versions/Current/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Versions/Current/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Versions/Current/PrivateHeaders
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/TNSWidgets.framework/Versions/Current/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/TNSWidgets.framework.dSYM
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/TNSWidgets.framework.dSYM/Contents
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/DWARF
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations/aarch64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-maccatalyst/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations/x86_64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/TNSWidgets.framework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/TNSWidgets.framework/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/TNSWidgets.framework/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/TNSWidgets.framework/PrivateHeaders
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/TNSWidgets.framework/_CodeSignature
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/dSYMs
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/DWARF
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations/aarch64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/ios-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations/x86_64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64/TNSWidgets.framework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64/TNSWidgets.framework/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64/TNSWidgets.framework/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64/TNSWidgets.framework/PrivateHeaders
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64/dSYMs
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64/dSYMs/TNSWidgets.framework.dSYM
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64/dSYMs/TNSWidgets.framework.dSYM/Contents
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/DWARF
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations/aarch64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/TNSWidgets.framework
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/TNSWidgets.framework/Headers
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/TNSWidgets.framework/Modules
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/TNSWidgets.framework/PrivateHeaders
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/TNSWidgets.framework/_CodeSignature
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/dSYMs
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/DWARF
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations/aarch64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/TNSWidgets.xcframework/xros-arm64_x86_64-simulator/dSYMs/TNSWidgets.framework.dSYM/Contents/Resources/Relocations/x86_64
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/src
+containsNewerFiles will check /Users/rahmataib/Downloads/BeautyBook aaa/mobile/node_modules/@nativescript/core/platforms/ios/typings
+Set nativeChanged to false.
+Set value of configChanged to false
+checkForChanges returns ProjectChangesInfo {
+  appResourcesChanged: false,
+  nativeChanged: false,
+  nsConfigChanged: false,
+  configChanged: false,
+  nativePlatformStatus: '3'
+}
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+AfterHookName for command checkForChanges is after-checkForChanges
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+AfterHookName for command prepareNativeApp is after-prepareNativeApp
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Performance',
+  label: 'PrepareNativePlatformService__prepareNativePlatform',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: 45
+}
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+AfterHookName for command watch is after-watch
+Updating runtime package.json with configuration values...
+Failed to read emitted package.json. Error is:  Error: ENOENT: no such file or directory, open '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/mobile/app/package.json'
+    at Object.readFileSync (node:fs:440:20)
+    at FileSystem.readFile (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/file-system.js:193:19)
+    at FileSystem.readText (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/file-system.js:203:21)
+    at FileSystem.readJson (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/file-system.js:206:27)
+    at PrepareController.writeRuntimePackageJson (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/controllers/prepare-controller.js:294:49)
+    at PrepareController.prepareCore (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/controllers/prepare-controller.js:100:20)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:452:24
+    at async descriptor.value (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:419:24) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/mobile/app/package.json'
+}
+Project successfully prepared (ios)
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+AfterHookName for command prepare is after-prepare
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Performance',
+  label: 'PrepareController__prepareCore',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: 2043
+}
+Building project...
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Build',
+  label: 'iOS_Device_Debug_Incremental',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: undefined
+}
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command buildIOS is before-buildIOS
+SPM: Swift Package dependencies already resolved; skipping pre-resolve.
+Unable to apply changes on device: 00008150-001C642C2691401C. Error is: No provisioning profile folder found tried:/Users/rahmataib/Library/Developer/Xcode/UserData/Provisioning Profiles,/Users/rahmataib/Library/MobileDevice/Provisioning Profiles/..
+Error: No provisioning profile folder found tried:/Users/rahmataib/Library/Developer/Xcode/UserData/Provisioning Profiles,/Users/rahmataib/Library/MobileDevice/Provisioning Profiles/.
+    at Object.read (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/node_modules/ios-mobileprovision-finder/src/index.js:65:19)
+    at IOSProvisionService.getDevelopmentTeams (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios-provision-service.js:130:35)
+    at IOSSigningService.getDevelopmentTeam (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/ios-signing-service.js:203:59)
+    at IOSSigningService.setupSigningForDevice (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/ios-signing-service.js:39:39)
+    at IOSProjectService.buildProject (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios-project-service.js:245:43)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async /Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:452:24
+    at async descriptor.value (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:419:24)
+    at async attachAwaitDetach (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:464:9)
+    at async BuildController.build (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/controllers/build-controller.js:60:9)
+Will emit event runOnDeviceError with data {
+  projectDir: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile',
+  deviceIdentifier: '00008150-001C642C2691401C',
+  applicationIdentifier: 'com.beautybook.app',
+  error: Error: No provisioning profile folder found tried:/Users/rahmataib/Library/Developer/Xcode/UserData/Provisioning Profiles,/Users/rahmataib/Library/MobileDevice/Provisioning Profiles/.
+      at Object.read (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/node_modules/ios-mobileprovision-finder/src/index.js:65:19)
+      at IOSProvisionService.getDevelopmentTeams (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios-provision-service.js:130:35)
+      at IOSSigningService.getDevelopmentTeam (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/ios-signing-service.js:203:59)
+      at IOSSigningService.setupSigningForDevice (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/ios-signing-service.js:39:39)
+      at IOSProjectService.buildProject (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios-project-service.js:245:43)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async /Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:452:24
+      at async descriptor.value (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:419:24)
+      at async attachAwaitDetach (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:464:9)
+      at async BuildController.build (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/controllers/build-controller.js:60:9)
+}
+Will emit event runOnDeviceStopped with data {
+  projectDir: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile',
+  deviceIdentifier: '00008150-001C642C2691401C',
+  keepProcessAlive: undefined
+}
+Checking if @nativescript/core is installed...
+Checking if @nativescript/android is installed...
+Checking if @nativescript/ios is installed...
+Checking if @nativescript/types is installed...
+Checking if @nativescript/webpack is installed...
+Checking if typescript is installed...
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command prepare is before-prepare
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Performance',
+  label: 'ProjectService__ensureAppResourcesExist',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: 0
+}
+Preparing project...
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command watch is before-watch
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+AfterHookName for command watch is after-watch
+Updating runtime package.json with configuration values...
+Project successfully prepared (ios)
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+AfterHookName for command prepare is after-prepare
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Performance',
+  label: 'PrepareController__prepareCore',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: 7
+}
+Building project...
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Build',
+  label: 'iOS_Debug_Incremental',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: undefined
+}
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command buildIOS is before-buildIOS
+SPM: Swift Package dependencies already resolved; skipping pre-resolve.
+Xcode build...
+spawn: xcodebuild "ONLY_ACTIVE_ARCH=NO" "CODE_SIGN_IDENTITY=" "-destination" "generic/platform=iOS Simulator" "build" "-configuration" "Debug" "-sdk" "iphonesimulator" "BUILD_DIR=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build" "SHARED_PRECOMPS_DIR=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/sharedpch" "-project" "/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/mobile.xcodeproj" "-scheme" "mobile" "-skipPackagePluginValidation" "-skipMacroValidation" "SWIFT_ENABLE_EXPLICIT_MODULES=NO" "IPHONEOS_DEPLOYMENT_TARGET=15.0"
+Type-checking in progress...
+No typescript errors found.
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY= -destination "generic/platform=iOS Simulator" build -configuration Debug -sdk iphonesimulator "BUILD_DIR=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build" "SHARED_PRECOMPS_DIR=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/sharedpch" -project "/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/mobile.xcodeproj" -scheme mobile -skipPackagePluginValidation -skipMacroValidation SWIFT_ENABLE_EXPLICIT_MODULES=NO IPHONEOS_DEPLOYMENT_TARGET=15.0
+
+Build settings from command line:
+    BUILD_DIR = /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build
+    CODE_SIGN_IDENTITY = 
+    IPHONEOS_DEPLOYMENT_TARGET = 15.0
+    ONLY_ACTIVE_ARCH = NO
+    SDKROOT = iphonesimulator27.0
+    SHARED_PRECOMPS_DIR = /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/sharedpch
+    SWIFT_ENABLE_EXPLICIT_MODULES = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  NativeScriptSDK: https://github.com/NativeScript/ios-spm.git @ 9.1.1
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'mobile' in project 'mobile'
+        ➜ Explicit dependency on target 'NativeScript-product' in project 'NativeScriptSDK'
+    Target 'NativeScript-product' in project 'NativeScriptSDK' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x objective-c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/ibtool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/mobile/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch x86_64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x objective-c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch x86_64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x c -c /dev/null
+
+Build description signature: c4923e196f2f9f4fa3f591e4e70bcce2
+Build description path: /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/XCBuildData/c4923e196f2f9f4fa3f591e4e70bcce2.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-8dc58220667be655e1bcc261a7455254.sdkstatcache
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -o /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-8dc58220667be655e1bcc261a7455254.sdkstatcache
+
+PhaseScriptExecution NativeScript\ PreBuild /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Script-C97FD7AC1ADE5369004DB2A4.sh (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    /bin/sh -c /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Script-C97FD7AC1ADE5369004DB2A4.sh
+
+CompileAssetCatalogVariant thinned /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/Assets.xcassets (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/Assets.xcassets --compile /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_generated_info.plist_thinned
+/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_output/thinned/Assets.car
+
+
+GenerateAssetSymbols /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/Assets.xcassets (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    /Applications/Xcode.app/Contents/Developer/usr/bin/actool /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/Assets.xcassets --compile /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_dependencies --output-partial-info-plist /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --platform iphonesimulator --bundle-identifier com.beautybook.app --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+SwiftDriver mobile normal arm64 com.apple.xcode.tools.swift.compiler (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name mobile -O @/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 4.2 -I /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -F ../../node_modules/@nativescript/core/platforms/ios -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-8dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile-OutputFileMap.json -save-temps -no-color-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.swiftmodule -serialize-diagnostics -validate-clang-modules-once -clang-build-session-file /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile_const_extract_protocols.json -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-generated-files.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-own-target-headers.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-all-target-headers.hmap -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-project-headers.hmap -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/include -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-Modules -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/App_Resources/iOS/src -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/node_modules/@nativescript/core/platforms/ios/src -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources-normal/arm64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/arm64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources -Xcc -DDEBUG\=1 -Xcc -DNS_SWIFTUI_BOOT\=0 -emit-objc-header -emit-objc-header-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile-Swift.h -import-objc-header /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-ObjC-Bridging-Header.h -pch-output-dir /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/sharedpch -working-directory /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver mobile normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name mobile -O @/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target x86_64-apple-ios15.0-simulator -g -module-cache-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 4.2 -I /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -F ../../node_modules/@nativescript/core/platforms/ios -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-8dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile-OutputFileMap.json -save-temps -no-color-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.swiftmodule -serialize-diagnostics -validate-clang-modules-once -clang-build-session-file /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile_const_extract_protocols.json -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-generated-files.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-own-target-headers.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-all-target-headers.hmap -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-project-headers.hmap -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/include -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-Modules -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/App_Resources/iOS/src -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/node_modules/@nativescript/core/platforms/ios/src -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources-normal/x86_64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/x86_64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources -Xcc -DDEBUG\=1 -Xcc -DNS_SWIFTUI_BOOT\=0 -emit-objc-header -emit-objc-header-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile-Swift.h -import-objc-header /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-ObjC-Bridging-Header.h -pch-output-dir /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/sharedpch -working-directory /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftGeneratePch normal arm64 Compiling\ bridging\ header (in target 'mobile' from project 'mobile')
+
+SwiftCompile normal arm64 (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    
+
+SwiftGeneratePch normal x86_64 Compiling\ bridging\ header (in target 'mobile' from project 'mobile')
+
+SwiftCompile normal x86_64 (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    
+
+SwiftDriver\ Compilation mobile normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name mobile -O @/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target x86_64-apple-ios15.0-simulator -g -module-cache-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 4.2 -I /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -F ../../node_modules/@nativescript/core/platforms/ios -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-8dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile-OutputFileMap.json -save-temps -no-color-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.swiftmodule -serialize-diagnostics -validate-clang-modules-once -clang-build-session-file /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile_const_extract_protocols.json -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-generated-files.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-own-target-headers.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-all-target-headers.hmap -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-project-headers.hmap -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/include -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-Modules -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/App_Resources/iOS/src -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/node_modules/@nativescript/core/platforms/ios/src -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources-normal/x86_64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/x86_64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources -Xcc -DDEBUG\=1 -Xcc -DNS_SWIFTUI_BOOT\=0 -emit-objc-header -emit-objc-header-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile-Swift.h -import-objc-header /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-ObjC-Bridging-Header.h -pch-output-dir /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/sharedpch -working-directory /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation mobile normal arm64 com.apple.xcode.tools.swift.compiler (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name mobile -O @/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 4.2 -I /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -F ../../node_modules/@nativescript/core/platforms/ios -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-8dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile-OutputFileMap.json -save-temps -no-color-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.swiftmodule -serialize-diagnostics -validate-clang-modules-once -clang-build-session-file /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile_const_extract_protocols.json -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-generated-files.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-own-target-headers.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-all-target-headers.hmap -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-project-headers.hmap -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/include -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-Modules -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/App_Resources/iOS/src -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/node_modules/@nativescript/core/platforms/ios/src -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources-normal/arm64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/arm64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources -Xcc -DDEBUG\=1 -Xcc -DNS_SWIFTUI_BOOT\=0 -emit-objc-header -emit-objc-header-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile-Swift.h -import-objc-header /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-ObjC-Bridging-Header.h -pch-output-dir /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/sharedpch -working-directory /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Compiling bridging header (in target 'mobile' from project 'mobile')
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ mobile (in target 'mobile' from project 'mobile')
+
+SwiftCompile normal x86_64 (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling bridging header (in target 'mobile' from project 'mobile')
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ mobile (in target 'mobile' from project 'mobile')
+
+SwiftCompile normal arm64 (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    
+
+LinkAssetCatalog /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/Assets.xcassets (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-linkAssetCatalog --thinned /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_output/thinned --thinned-dependencies /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_generated_info.plist_unthinned --output /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app --plist-output /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app/AppIcon76x76@2x~ipad.png (in target 'mobile' from project 'mobile')
+note: Emplaced /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app/Assets.car (in target 'mobile' from project 'mobile')
+note: Emplaced /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app/AppIcon60x60@2x.png (in target 'mobile' from project 'mobile')
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for mobile (in target 'mobile' from project 'mobile')
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for mobile (in target 'mobile' from project 'mobile')
+
+SwiftDriver\ Compilation\ Requirements mobile normal arm64 com.apple.xcode.tools.swift.compiler (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name mobile -O @/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target arm64-apple-ios15.0-simulator -g -module-cache-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 4.2 -I /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -F ../../node_modules/@nativescript/core/platforms/ios -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-8dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile-OutputFileMap.json -save-temps -no-color-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.swiftmodule -serialize-diagnostics -validate-clang-modules-once -clang-build-session-file /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile_const_extract_protocols.json -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-generated-files.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-own-target-headers.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-all-target-headers.hmap -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-project-headers.hmap -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/include -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-Modules -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/App_Resources/iOS/src -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/node_modules/@nativescript/core/platforms/ios/src -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources-normal/arm64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/arm64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources -Xcc -DDEBUG\=1 -Xcc -DNS_SWIFTUI_BOOT\=0 -emit-objc-header -emit-objc-header-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile-Swift.h -import-objc-header /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-ObjC-Bridging-Header.h -pch-output-dir /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/sharedpch -working-directory /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver\ Compilation\ Requirements mobile normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name mobile -O @/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target x86_64-apple-ios15.0-simulator -g -module-cache-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 4.2 -I /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -F ../../node_modules/@nativescript/core/platforms/ios -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-8dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile-OutputFileMap.json -save-temps -no-color-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.swiftmodule -serialize-diagnostics -validate-clang-modules-once -clang-build-session-file /Users/rahmataib/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile_const_extract_protocols.json -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-generated-files.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-own-target-headers.hmap -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-all-target-headers.hmap -Xcc -iquote -Xcc /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile-project-headers.hmap -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/include -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-Modules -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/App_Resources/iOS/src -Xcc -I/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/node_modules/@nativescript/core/platforms/ios/src -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources-normal/x86_64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources/x86_64 -Xcc -I/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/DerivedSources -Xcc -DDEBUG\=1 -Xcc -DNS_SWIFTUI_BOOT\=0 -emit-objc-header -emit-objc-header-path /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile-Swift.h -import-objc-header /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/Swift-ObjC-Bridging-Header.h -pch-output-dir /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/sharedpch -working-directory /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios -experimental-emit-module-separately -disable-cmo
+
+Copy /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.abi.json (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.abi.json /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.swiftmodule (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.swiftmodule /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.swiftmodule (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.swiftmodule /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.abi.json (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.abi.json /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Ld /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/Binary/mobile normal arm64 (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/nsld.sh -Xlinker -reproducible -target arm64-apple-ios15.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -F../../node_modules/@nativescript/core/platforms/ios -filelist /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile_dependency_info.dat -fobjc-arc -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/mobile.swiftmodule -ObjC -sectcreate __DATA __TNSMetadata /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/metadata-arm64.bin -licucore -lz -lc++ -framework Foundation -framework UIKit -framework CoreGraphics -framework CoreServices -framework Security -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile.app-Simulated.xcent.der -framework NativeScript -framework TKLiveSync -framework NSCWinterTC -framework TNSWidgets -Xlinker -no_adhoc_codesign -o /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/Binary/mobile
+./.build_env_vars.sh: line 594: declare: UID: readonly variable
+Generating metadata...~/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/metadata-generator-arm64/bin ~/Downloads/BeautyBook aaa/mobile/platforms/ios
+Python version: 3.9.6 (default, Aug 25 2026, 21:26:21) 
+[Clang 21.0.0 (clang-2100.3.34.2)]
+Generating metadata for arm64
+Metadata Generator Arguments: 
+./objc-metadata-generator -verbose -output-bin /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator/metadata-arm64.bin.tmp -output-umbrella /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator/umbrella-arm64.h -docset-path /Users/rahmataib/Library/Developer/Shared/Documentation/DocSets/com.apple.adc.documentation.iOS.docset Xclang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -std=gnu17 -target arm64-apple-ios27.0-simulator -I/Users/rahmataib/Downloads/BeautyBook -Iaaa/mobile/platforms/ios/build/Debug-iphonesimulator/include -I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/Swift-Modules -I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal -I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/../../App_Resources/iOS/src -I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/../../node_modules/@nativescript/core/platforms/ios/src -F/Users/rahmataib/Downloads/BeautyBook -Faaa/mobile/platforms/ios/build/Debug-iphonesimulator -F/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/ -F/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F../../node_modules/@nativescript/core/platforms/ios -F/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/System/Library/SubFrameworks -fmodule-map-file=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/Swift-Modules-arm64/module.modulemap -DDEBUG=1 -DNS_SWIFTUI_BOOT=0 
+Clang Arguments: 
+"-v", "-x", "objective-c", "-fno-objc-arc", "-fmodule-maps", "-ferror-limit=0", "-Wno-unknown-pragmas", "-Wno-ignored-attributes", "-Wno-nullability-completeness", "-Wno-expansion-to-defined", "-D__NATIVESCRIPT_METADATA_GENERATOR=1", "-isysroot", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-std=gnu17", "-target", "arm64-apple-ios27.0-simulator", "-I/Users/rahmataib/Downloads/BeautyBook", "-Iaaa/mobile/platforms/ios/build/Debug-iphonesimulator/include", "-I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/Swift-Modules", "-I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal", "-I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/../../App_Resources/iOS/src", "-I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/../../node_modules/@nativescript/core/platforms/ios/src", "-F/Users/rahmataib/Downloads/BeautyBook", "-Faaa/mobile/platforms/ios/build/Debug-iphonesimulator", "-F/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/", "-F/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator", "-F../../node_modules/@nativescript/core/platforms/ios", "-F/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/System/Library/SubFrameworks", "-fmodule-map-file=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/Swift-Modules-arm64/module.modulemap", "-DDEBUG=1", "-DNS_SWIFTUI_BOOT=0", 
+Merged 1469 categories.
+Result: 64269 declarations from 205 top level modules
+Done! Running time: 4.72473 sec 
+Saving metadata generation's stderr stream to: /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator/metadata-generation-stderr-arm64.txt
+Skipping metadata generation for x86_64
+~/Downloads/BeautyBook aaa/mobile/platforms/ios
+
+Ld /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/Binary/mobile normal x86_64 (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal/nsld.sh -Xlinker -reproducible -target x86_64-apple-ios15.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F/Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F/Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/internal -F../../node_modules/@nativescript/core/platforms/ios -filelist /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile_dependency_info.dat -fobjc-arc -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/mobile.swiftmodule -ObjC -sectcreate __DATA __TNSMetadata /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/metadata-x86_64.bin -licucore -lz -lc++ -framework Foundation -framework UIKit -framework CoreGraphics -framework CoreServices -framework Security -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/mobile.app-Simulated.xcent.der -framework NativeScript -framework TKLiveSync -framework NSCWinterTC -framework TNSWidgets -Xlinker -no_adhoc_codesign -o /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/Binary/mobile
+./.build_env_vars.sh: line 594: declare: UID: readonly variable
+Generating metadata...~/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/metadata-generator-arm64/bin ~/Downloads/BeautyBook aaa/mobile/platforms/ios
+Python version: 3.9.6 (default, Aug 25 2026, 21:26:21) 
+[Clang 21.0.0 (clang-2100.3.34.2)]
+Skipping metadata generation for arm64
+Generating metadata for x86_64
+Metadata Generator Arguments: 
+./objc-metadata-generator -verbose -output-bin /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator/metadata-x86_64.bin.tmp -output-umbrella /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator/umbrella-x86_64.h -docset-path /Users/rahmataib/Library/Developer/Shared/Documentation/DocSets/com.apple.adc.documentation.iOS.docset Xclang -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -std=gnu17 -target x86_64-apple-ios27.0-simulator -I/Users/rahmataib/Downloads/BeautyBook -Iaaa/mobile/platforms/ios/build/Debug-iphonesimulator/include -I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/Swift-Modules -I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal -I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/../../App_Resources/iOS/src -I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/../../node_modules/@nativescript/core/platforms/ios/src -F/Users/rahmataib/Downloads/BeautyBook -Faaa/mobile/platforms/ios/build/Debug-iphonesimulator -F/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/ -F/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator -F../../node_modules/@nativescript/core/platforms/ios -F/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/System/Library/SubFrameworks -fmodule-map-file=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/Swift-Modules-x86_64/module.modulemap -DDEBUG=1 -DNS_SWIFTUI_BOOT=0 
+Clang Arguments: 
+"-v", "-x", "objective-c", "-fno-objc-arc", "-fmodule-maps", "-ferror-limit=0", "-Wno-unknown-pragmas", "-Wno-ignored-attributes", "-Wno-nullability-completeness", "-Wno-expansion-to-defined", "-D__NATIVESCRIPT_METADATA_GENERATOR=1", "-isysroot", "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk", "-std=gnu17", "-target", "x86_64-apple-ios27.0-simulator", "-I/Users/rahmataib/Downloads/BeautyBook", "-Iaaa/mobile/platforms/ios/build/Debug-iphonesimulator/include", "-I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/Swift-Modules", "-I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal", "-I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/../../App_Resources/iOS/src", "-I/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/../../node_modules/@nativescript/core/platforms/ios/src", "-F/Users/rahmataib/Downloads/BeautyBook", "-Faaa/mobile/platforms/ios/build/Debug-iphonesimulator", "-F/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/", "-F/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator", "-F../../node_modules/@nativescript/core/platforms/ios", "-F/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk/System/Library/SubFrameworks", "-fmodule-map-file=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/internal/Swift-Modules-x86_64/module.modulemap", "-DDEBUG=1", "-DNS_SWIFTUI_BOOT=0", 
+Merged 1469 categories.
+Result: 64295 declarations from 205 top level modules
+Done! Running time: 4.79541 sec 
+Saving metadata generation's stderr stream to: /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/Debug-iphonesimulator/metadata-generation-stderr-x86_64.txt
+~/Downloads/BeautyBook aaa/mobile/platforms/ios
+
+CreateUniversalBinary /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app/mobile normal arm64\ x86_64 (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/arm64/Binary/mobile /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Objects-normal/x86_64/Binary/mobile -output /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app/mobile
+
+PhaseScriptExecution NativeScript\ PreLink /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Script-CD62955B1BB2651D00AE3A93.sh (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    /bin/sh -c /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Script-CD62955B1BB2651D00AE3A93.sh
+
+CpResource /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app/build.xcconfig /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/build.xcconfig (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/build.xcconfig /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app
+
+CpResource /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app/app /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/app (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/app /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app
+
+CompileStoryboard /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/LaunchScreen.storyboard (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    /Applications/Xcode.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module mobile --output-partial-info-plist /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/LaunchScreen-SBPartialInfo.plist --auto-activate-custom-fonts --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --output-format human-readable-text /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/LaunchScreen.storyboard --compilation-directory /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build
+2026-12-08 15:59:57.743 ibtoold[78652:25316975] Exception raised while unarchiving document objects - *** -[__NSDictionaryM setObject:forKey:]: object cannot be nil (key: IBDocumentUnarchiving-ToolsVersion)
+/* com.apple.ibtool.errors */
+/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/mobile/Resources/LaunchScreen.storyboard: error: The document "LaunchScreen.storyboard" could not be opened. The operation couldn’t be completed. (com.apple.InterfaceBuilder error -1.)
+    Recovery Suggestion: Check the console log for additional information.
+
+PruneExplicitPrecompiledModules /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+note: Run script build phase 'NativeScript PreLink' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'mobile' from project 'mobile')
+note: Run script build phase 'NativeScript PreBuild' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'mobile' from project 'mobile')
+note: Run script build phase 'NativeScript PostBuild' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'mobile' from project 'mobile')
+** BUILD FAILED **
+
+
+The following build commands failed:
+	CompileStoryboard /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/LaunchScreen.storyboard (in target 'mobile' from project 'mobile')
+	Building project mobile with scheme mobile and configuration Debug
+(2 failures)
+Command xcodebuild failed with exit code 65
+Unable to apply changes on device: 6C239C08-F463-439F-8537-F16A15832BC6. Error is: Command xcodebuild failed with exit code 65.
+Error: Command xcodebuild failed with exit code 65
+    at Errors.failWithOptions (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/errors.js:145:27)
+    at Errors.fail (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/errors.js:118:21)
+    at XcodebuildCommandService.executeCommand (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/xcodebuild-command-service.js:35:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async XcodebuildService.buildForSimulator (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/xcodebuild-service.js:23:9)
+    at async attachAwaitDetach (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:464:9)
+    at async IOSProjectService.buildProject (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios-project-service.js:252:13)
+    at async /Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:452:24
+    at async descriptor.value (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:419:24)
+    at async attachAwaitDetach (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:464:9) {
+  name: 'Exception',
+  errorCode: 127,
+  suggestCommandHelp: false,
+  proxyAuthenticationRequired: false,
+  printOnStdout: undefined
+}
+Will emit event runOnDeviceError with data {
+  projectDir: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile',
+  deviceIdentifier: '6C239C08-F463-439F-8537-F16A15832BC6',
+  applicationIdentifier: 'com.beautybook.app',
+  error: Error: Command xcodebuild failed with exit code 65
+      at Errors.failWithOptions (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/errors.js:145:27)
+      at Errors.fail (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/errors.js:118:21)
+      at XcodebuildCommandService.executeCommand (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/xcodebuild-command-service.js:35:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async XcodebuildService.buildForSimulator (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/xcodebuild-service.js:23:9)
+      at async attachAwaitDetach (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:464:9)
+      at async IOSProjectService.buildProject (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios-project-service.js:252:13)
+      at async /Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:452:24
+      at async descriptor.value (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:419:24)
+      at async attachAwaitDetach (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:464:9) {
+    name: 'Exception',
+    errorCode: 127,
+    suggestCommandHelp: false,
+    proxyAuthenticationRequired: false,
+    printOnStdout: undefined
+  }
+}
+Will emit event runOnDeviceStopped with data {
+  projectDir: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile',
+  deviceIdentifier: '6C239C08-F463-439F-8537-F16A15832BC6',
+  keepProcessAlive: undefined
+}
+Checking if @nativescript/core is installed...
+Checking if @nativescript/android is installed...
+Checking if @nativescript/ios is installed...
+Checking if @nativescript/types is installed...
+Checking if @nativescript/webpack is installed...
+Checking if typescript is installed...
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command prepare is before-prepare
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Performance',
+  label: 'ProjectService__ensureAppResourcesExist',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: 0
+}
+Preparing project...
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command watch is before-watch
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+AfterHookName for command watch is after-watch
+Updating runtime package.json with configuration values...
+Project successfully prepared (ios)
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+AfterHookName for command prepare is after-prepare
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Performance',
+  label: 'PrepareController__prepareCore',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: 22
+}
+Building project...
+Will send the following information to Google Analytics: {
+  type: 'googleAnalyticsData',
+  category: 'CLI',
+  googleAnalyticsDataType: 'event',
+  action: 'Build',
+  label: 'iOS_Debug_Incremental',
+  customDimensions: { cd2: 'Pure TypeScript', cd9: 'false', cd5: 'Unknown' },
+  value: undefined
+}
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+BeforeHookName for command buildIOS is before-buildIOS
+SPM: Swift Package dependencies already resolved; skipping pre-resolve.
+Xcode build...
+spawn: xcodebuild "ONLY_ACTIVE_ARCH=NO" "CODE_SIGN_IDENTITY=" "-destination" "generic/platform=iOS Simulator" "build" "-configuration" "Debug" "-sdk" "iphonesimulator" "BUILD_DIR=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build" "SHARED_PRECOMPS_DIR=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/sharedpch" "-project" "/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/mobile.xcodeproj" "-scheme" "mobile" "-skipPackagePluginValidation" "-skipMacroValidation" "SWIFT_ENABLE_EXPLICIT_MODULES=NO" "IPHONEOS_DEPLOYMENT_TARGET=15.0"
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY= -destination "generic/platform=iOS Simulator" build -configuration Debug -sdk iphonesimulator "BUILD_DIR=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build" "SHARED_PRECOMPS_DIR=/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/sharedpch" -project "/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/mobile.xcodeproj" -scheme mobile -skipPackagePluginValidation -skipMacroValidation SWIFT_ENABLE_EXPLICIT_MODULES=NO IPHONEOS_DEPLOYMENT_TARGET=15.0
+
+Build settings from command line:
+    BUILD_DIR = /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build
+    CODE_SIGN_IDENTITY = 
+    IPHONEOS_DEPLOYMENT_TARGET = 15.0
+    ONLY_ACTIVE_ARCH = NO
+    SDKROOT = iphonesimulator27.0
+    SHARED_PRECOMPS_DIR = /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/build/sharedpch
+    SWIFT_ENABLE_EXPLICIT_MODULES = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  NativeScriptSDK: https://github.com/NativeScript/ios-spm.git @ 9.1.1
+
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'mobile' in project 'mobile'
+        ➜ Explicit dependency on target 'NativeScript-product' in project 'NativeScriptSDK'
+    Target 'NativeScript-product' in project 'NativeScriptSDK' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x objective-c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/ibtool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/mobile/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch x86_64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x objective-c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch x86_64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -x c -c /dev/null
+
+Build description signature: a69e19cdd240def943597a7cba7f40bf
+Build description path: /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/XCBuildData/a69e19cdd240def943597a7cba7f40bf.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-8dc58220667be655e1bcc261a7455254.sdkstatcache
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -o /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.0-24A430-8dc58220667be655e1bcc261a7455254.sdkstatcache
+
+PhaseScriptExecution NativeScript\ PreBuild /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Script-C97FD7AC1ADE5369004DB2A4.sh (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    /bin/sh -c /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Script-C97FD7AC1ADE5369004DB2A4.sh
+
+PhaseScriptExecution NativeScript\ PreLink /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Script-CD62955B1BB2651D00AE3A93.sh (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    /bin/sh -c /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/Script-CD62955B1BB2651D00AE3A93.sh
+
+CpResource /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app/app /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/app (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/app /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/build/Debug-iphonesimulator/mobile.app
+
+CompileStoryboard /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/LaunchScreen.storyboard (in target 'mobile' from project 'mobile')
+    cd /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios
+    /Applications/Xcode.app/Contents/Developer/usr/bin/ibtool --errors --warnings --notices --module mobile --output-partial-info-plist /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build/LaunchScreen-SBPartialInfo.plist --auto-activate-custom-fonts --target-device iphone --target-device ipad --minimum-deployment-target 15.0 --output-format human-readable-text /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/LaunchScreen.storyboard --compilation-directory /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/mobile.build/Debug-iphonesimulator/mobile.build
+2026-12-08 16:00:01.390 ibtoold[78652:25316975] Exception raised while unarchiving document objects - *** -[__NSDictionaryM setObject:forKey:]: object cannot be nil (key: IBDocumentUnarchiving-ToolsVersion)
+/* com.apple.ibtool.errors */
+/Users/rahmataib/Downloads/BeautyBook aaa/mobile/platforms/ios/mobile/Resources/LaunchScreen.storyboard: error: The document "LaunchScreen.storyboard" could not be opened. The operation couldn’t be completed. (com.apple.InterfaceBuilder error -1.)
+    Recovery Suggestion: Check the console log for additional information.
+
+PruneExplicitPrecompiledModules /Users/rahmataib/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/rahmataib/Library/Developer/Xcode/DerivedData/mobile-biireojyqnucvqbzobfbaorozuhs/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+note: Run script build phase 'NativeScript PreLink' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'mobile' from project 'mobile')
+note: Run script build phase 'NativeScript PostBuild' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'mobile' from project 'mobile')
+note: Run script build phase 'NativeScript PreBuild' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'mobile' from project 'mobile')
+** BUILD FAILED **
+
+
+The following build commands failed:
+	CompileStoryboard /Users/rahmataib/Downloads/BeautyBook\ aaa/mobile/platforms/ios/mobile/Resources/LaunchScreen.storyboard (in target 'mobile' from project 'mobile')
+	Building project mobile with scheme mobile and configuration Debug
+(2 failures)
+Command xcodebuild failed with exit code 65
+Unable to apply changes on device: 0AC426CF-8628-4AC0-AA36-0360B69BE45A. Error is: Command xcodebuild failed with exit code 65.
+Error: Command xcodebuild failed with exit code 65
+    at Errors.failWithOptions (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/errors.js:145:27)
+    at Errors.fail (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/errors.js:118:21)
+    at XcodebuildCommandService.executeCommand (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/xcodebuild-command-service.js:35:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async XcodebuildService.buildForSimulator (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/xcodebuild-service.js:23:9)
+    at async attachAwaitDetach (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:464:9)
+    at async IOSProjectService.buildProject (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios-project-service.js:252:13)
+    at async /Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:452:24
+    at async descriptor.value (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:419:24)
+    at async attachAwaitDetach (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:464:9) {
+  name: 'Exception',
+  errorCode: 127,
+  suggestCommandHelp: false,
+  proxyAuthenticationRequired: false,
+  printOnStdout: undefined
+}
+Will emit event runOnDeviceError with data {
+  projectDir: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile',
+  deviceIdentifier: '0AC426CF-8628-4AC0-AA36-0360B69BE45A',
+  applicationIdentifier: 'com.beautybook.app',
+  error: Error: Command xcodebuild failed with exit code 65
+      at Errors.failWithOptions (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/errors.js:145:27)
+      at Errors.fail (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/errors.js:118:21)
+      at XcodebuildCommandService.executeCommand (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/xcodebuild-command-service.js:35:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async XcodebuildService.buildForSimulator (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios/xcodebuild-service.js:23:9)
+      at async attachAwaitDetach (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:464:9)
+      at async IOSProjectService.buildProject (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/services/ios-project-service.js:252:13)
+      at async /Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:452:24
+      at async descriptor.value (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:419:24)
+      at async attachAwaitDetach (/Users/rahmataib/.nvm/versions/node/v22.23.5/lib/node_modules/nativescript/lib/common/helpers.js:464:9) {
+    name: 'Exception',
+    errorCode: 127,
+    suggestCommandHelp: false,
+    proxyAuthenticationRequired: false,
+    printOnStdout: undefined
+  }
+}
+Stopping webpack watch for platform ios.
+Project dir from hooksArgs is: /Users/rahmataib/Downloads/BeautyBook aaa/mobile.
+AfterHookName for command watch is after-watch
+Will emit event runOnDeviceStopped with data {
+  projectDir: '/Users/rahmataib/Downloads/BeautyBook aaa/mobile',
+  deviceIdentifier: '0AC426CF-8628-4AC0-AA36-0360B69BE45A',
+  keepProcessAlive: undefined
+}
+Webpack process exited with code null when we expected it to be long living with watch.
