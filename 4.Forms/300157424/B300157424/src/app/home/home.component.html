@@ -1,0 +1,22 @@
+<ActionBar>
+  <Label text="🚗 Mon Garage - Inscription"></Label>
+</ActionBar>
+
+<StackLayout [formGroup]="signUpForm" class="p-4">
+  <Label text="Créer votre compte" class="text-xl font-bold mb-4"></Label>
+
+  <Label text="Courriel *"></Label>
+  <TextField formControlName="email" hint="exemple@courriel.com" keyboardType="email"
+             autocapitalizationType="none" class="border-b mb-4"></TextField>
+
+  <Label text="Nom d'utilisateur *"></Label>
+  <TextField formControlName="username" hint="Nom d'utilisateur"
+             autocapitalizationType="none" class="border-b mb-4"></TextField>
+
+  <Label text="Votre voiture"></Label>
+  <TextField formControlName="voiture" hint="ex. Toyota Corolla" class="border-b mb-4"></TextField>
+
+  <Button text="S'inscrire" (tap)="onButtonTap()" class="bg-blue-600 text-white rounded-lg p-2"></Button>
+
+  <Label [text]="message" textWrap="true" class="mt-4 text-center"></Label>
+</StackLayout>
