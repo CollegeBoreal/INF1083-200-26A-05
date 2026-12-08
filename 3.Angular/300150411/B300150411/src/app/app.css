@@ -1,12 +1,73 @@
-
-import { Component } from '@angular/core';
-import { Accueil } from './accueil/accueil';
-
-@Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [Accueil],
-  template: '<app-accueil></app-accueil>',
-})
-export class App {}
-
+:host {
+  display: block;
+  min-height: 100vh;
+}
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  background: #102a43;
+  color: #fff;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.brand-mark {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #38bdf8;
+  color: #082f49;
+  font-size: 1.25rem;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+nav a {
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.65rem;
+  color: #dbeafe;
+  text-decoration: none;
+}
+nav a:hover,
+nav a.active {
+  background: #244663;
+  color: #fff;
+}
+main {
+  flex: 1;
+}
+.site-footer {
+  padding: 1rem;
+  color: #64748b;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.site-footer p {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  nav {
+    width: 100%;
+  }
+}

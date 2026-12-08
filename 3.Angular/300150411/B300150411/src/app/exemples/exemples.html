@@ -1,0 +1,33 @@
+<section class="page">
+  <div class="content-card">
+    <a class="back-link" routerLink="/">← Retour à l’accueil</a>
+    <p class="eyebrow">Exemple pratique</p>
+    <h1>Lire des données avec une API REST</h1>
+    <p class="intro">
+      Cette page demande une liste de démonstration à JSONPlaceholder avec le service
+      <code>HttpClient</code> d’Angular.
+    </p>
+    @if (chargement()) {
+      <p class="state" role="status">Chargement des utilisateurs…</p>
+    } @else if (erreur()) {
+      <div class="error" role="alert">
+        <p>{{ erreur() }}</p>
+        <button type="button" (click)="chargerUtilisateurs()">Réessayer</button>
+      </div>
+    } @else {
+      <ul class="user-list">
+        @for (utilisateur of utilisateurs(); track utilisateur.id) {
+          <li>
+            <span class="avatar" aria-hidden="true">{{ utilisateur.name.charAt(0) }}</span>
+            <span
+              ><strong>{{ utilisateur.name }}</strong
+              ><span class="email">{{ utilisateur.email }}</span></span
+            >
+          </li>
+        } @empty {
+          <li>Aucun utilisateur n’a été retourné par le service.</li>
+        }
+      </ul>
+    }
+  </div>
+</section>
