@@ -1,0 +1,51 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Entretiens" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-b-20">
+    <StackLayout *ngIf="data.vehicules.length === 0" class="carte">
+      <Label text="Ajoutez d'abord un véhicule dans « Mes véhicules »." class="gris" textWrap="true"></Label>
+    </StackLayout>
+
+    <StackLayout *ngIf="data.vehicules.length > 0">
+      <Label text="Nouvel entretien" class="titre-section"></Label>
+      <StackLayout class="carte">
+        <Label text="Véhicule" class="gris"></Label>
+        <ListPicker [items]="nomsVehicules()" [selectedIndex]="indexVehicule"
+                    (selectedIndexChange)="changerVehicule($event)" height="110"></ListPicker>
+
+        <Label text="Type d'entretien" class="gris"></Label>
+        <ListPicker [items]="types" [selectedIndex]="indexType"
+                    (selectedIndexChange)="changerType($event)" height="110"></ListPicker>
+
+        <GridLayout columns="*, *">
+          <TextField col="0" [(ngModel)]="km" hint="Kilométrage" keyboardType="number" class="champ m-r-5"></TextField>
+          <TextField col="1" [(ngModel)]="cout" hint="Coût" keyboardType="number" class="champ m-l-5"></TextField>
+        </GridLayout>
+        <TextField [(ngModel)]="note" hint="Note (ex. garage Midas)" class="champ"></TextField>
+
+        <Label [text]="message" class="message" textWrap="true"></Label>
+        <Button text="➕ Enregistrer l'entretien" (tap)="ajouter()" class="bouton"></Button>
+      </StackLayout>
+
+      <Label [text]="'Historique — ' + nomsVehicules()[indexVehicule]" class="titre-section"></Label>
+      <StackLayout *ngIf="historique().length === 0" class="carte">
+        <Label text="Aucun entretien pour ce véhicule." class="gris"></Label>
+      </StackLayout>
+      <GridLayout *ngFor="let e of historique()" columns="auto, *, auto, auto" class="carte">
+        <Label col="0" [text]="icone(e.type)" fontSize="28" class="m-r-10"></Label>
+        <StackLayout col="1">
+          <Label [text]="e.type" class="gras"></Label>
+          <Label [text]="e.date + ' · ' + e.km + ' km' + (e.note ? ' · ' + e.note : '')" class="gris" textWrap="true"></Label>
+        </StackLayout>
+        <Label col="2" [text]="e.cout + ' ' + data.parametres.devise" class="gras" verticalAlignment="center"></Label>
+        <Label col="3" text="&#xf2ed;" class="fas supprimer" (tap)="supprimer(e.id)"></Label>
+      </GridLayout>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

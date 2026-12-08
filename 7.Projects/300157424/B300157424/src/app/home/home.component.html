@@ -1,0 +1,57 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="CarCare" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-b-20">
+    <Label [text]="'Bonjour ' + data.parametres.proprietaire + ' 👋'" class="titre-section"></Label>
+
+    <!-- Statistiques -->
+    <GridLayout columns="*, *, *" class="carte">
+      <StackLayout col="0">
+        <Label [text]="data.vehicules.length" class="grand"></Label>
+        <Label text="Véhicules" class="petit"></Label>
+      </StackLayout>
+      <StackLayout col="1">
+        <Label [text]="data.entretiens.length" class="grand"></Label>
+        <Label text="Entretiens" class="petit"></Label>
+      </StackLayout>
+      <StackLayout col="2">
+        <Label [text]="argent(data.total())" class="grand"></Label>
+        <Label text="Dépenses" class="petit"></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <!-- Aucun véhicule -->
+    <StackLayout *ngIf="data.vehicules.length === 0" class="carte">
+      <Label text="Votre garage est vide." class="gras" textWrap="true"></Label>
+      <Label text="Ajoutez votre première voiture pour suivre ses entretiens." class="gris" textWrap="true"></Label>
+      <Button text="Ajouter un véhicule" (tap)="aller('/vehicules')" class="bouton"></Button>
+    </StackLayout>
+
+    <!-- Une carte par véhicule -->
+    <Label *ngIf="data.vehicules.length > 0" text="Mes véhicules" class="titre-section"></Label>
+    <GridLayout *ngFor="let v of data.vehicules" columns="auto, *" class="carte" (tap)="aller('/entretiens')">
+      <Label col="0" text="🚗" fontSize="36" class="m-r-10"></Label>
+      <StackLayout col="1">
+        <Label [text]="v.marque + ' ' + v.modele + ' (' + v.annee + ')'" class="gras"></Label>
+        <Label [text]="'Kilométrage : ' + data.kmActuel(v) + ' km'" class="gris"></Label>
+        <Label [text]="texteVidange(v)" [class]="resteVidange(v) <= 0 ? 'alerte' : 'ok'" textWrap="true"></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <!-- Derniers entretiens -->
+    <Label *ngIf="data.entretiens.length > 0" text="Derniers entretiens" class="titre-section"></Label>
+    <GridLayout *ngFor="let e of data.derniersEntretiens(3)" columns="*, auto" class="carte">
+      <StackLayout col="0">
+        <Label [text]="e.type + ' — ' + data.nomVehicule(e.vehiculeId)" class="gras"></Label>
+        <Label [text]="e.date + ' · ' + e.km + ' km'" class="gris"></Label>
+      </StackLayout>
+      <Label col="1" [text]="argent(e.cout)" class="gras" verticalAlignment="center"></Label>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>

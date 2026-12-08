@@ -1,0 +1,36 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Paramètres" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-b-20">
+    <Label text="Mon profil" class="titre-section"></Label>
+    <StackLayout class="carte">
+      <Label text="Nom du propriétaire" class="gris"></Label>
+      <TextField [(ngModel)]="proprietaire" class="champ"></TextField>
+      <Label text="Vidange tous les (km)" class="gris"></Label>
+      <TextField [(ngModel)]="intervalle" keyboardType="number" class="champ"></TextField>
+      <Label text="Devise" class="gris"></Label>
+      <TextField [(ngModel)]="devise" class="champ"></TextField>
+      <Label [text]="message" class="message" textWrap="true"></Label>
+      <Button text="💾 Enregistrer" (tap)="enregistrer()" class="bouton"></Button>
+    </StackLayout>
+
+    <Label text="Données" class="titre-section"></Label>
+    <StackLayout class="carte">
+      <Label text="Les véhicules et entretiens sont sauvegardés dans le téléphone (ApplicationSettings) : ils restent après la fermeture de l'application." class="gris" textWrap="true"></Label>
+      <Button text="🗑️ Effacer toutes les données" (tap)="effacer()" class="bouton-danger"></Button>
+    </StackLayout>
+
+    <Label text="À propos" class="titre-section"></Label>
+    <StackLayout class="carte">
+      <Label text="🚗 CarCare 1.0" class="gras"></Label>
+      <Label text="Madjid Bouamara — 300157424 — INF1083" class="gris" textWrap="true"></Label>
+      <Label text="Données véhicules : API vPIC de la NHTSA" class="gris" textWrap="true"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

@@ -1,0 +1,46 @@
+<RadSideDrawer [drawerTransition]="sideDrawerTransition">
+  <GridLayout tkDrawerContent rows="auto, *" class="nt-drawer__content">
+    <StackLayout row="0" class="nt-drawer__header entete-carcare">
+      <Label class="logo" text="🚗"></Label>
+      <Label class="nt-drawer__header-brand" text="CarCare"></Label>
+      <Label class="nt-drawer__header-footnote" [text]="'Garage de ' + data.parametres.proprietaire"></Label>
+    </StackLayout>
+
+    <ScrollView row="1" class="nt-drawer__body">
+      <StackLayout>
+        <GridLayout columns="auto, *" class="nt-drawer__list-item"
+                    [class.-selected]="isComponentSelected('/home')" (tap)="onNavItemTap('/home')">
+          <Label col="0" text="&#xf3fd;" class="nt-icon fas"></Label>
+          <Label col="1" text="Tableau de bord" class="p-r-10"></Label>
+        </GridLayout>
+        <GridLayout columns="auto, *" class="nt-drawer__list-item"
+                    [class.-selected]="isComponentSelected('/vehicules')" (tap)="onNavItemTap('/vehicules')">
+          <Label col="0" text="&#xf1b9;" class="nt-icon fas"></Label>
+          <Label col="1" text="Mes véhicules" class="p-r-10"></Label>
+        </GridLayout>
+        <GridLayout columns="auto, *" class="nt-drawer__list-item"
+                    [class.-selected]="isComponentSelected('/entretiens')" (tap)="onNavItemTap('/entretiens')">
+          <Label col="0" text="&#xf0ad;" class="nt-icon fas"></Label>
+          <Label col="1" text="Entretiens" class="p-r-10"></Label>
+        </GridLayout>
+        <GridLayout columns="auto, *" class="nt-drawer__list-item"
+                    [class.-selected]="isComponentSelected('/depenses')" (tap)="onNavItemTap('/depenses')">
+          <Label col="0" text="&#xf155;" class="nt-icon fas"></Label>
+          <Label col="1" text="Dépenses" class="p-r-10"></Label>
+        </GridLayout>
+
+        <StackLayout class="hr"></StackLayout>
+
+        <GridLayout columns="auto, *" class="nt-drawer__list-item"
+                    [class.-selected]="isComponentSelected('/parametres')" (tap)="onNavItemTap('/parametres')">
+          <Label col="0" text="&#xf013;" class="nt-icon fas"></Label>
+          <Label col="1" text="Paramètres" class="p-r-10"></Label>
+        </GridLayout>
+      </StackLayout>
+    </ScrollView>
+  </GridLayout>
+
+  <GridLayout tkMainContent>
+    <page-router-outlet></page-router-outlet>
+  </GridLayout>
+</RadSideDrawer>

@@ -1,361 +1,214 @@
-# 🚗 CarCare
+# 🚗 CarCare — Projet final
 
-**Étudiant :** MADJID BOUAMARA 
-**Matricule :** 300157424
-**Programme :** TSIQ — Techniques des systèmes informatiques 
-**Projet :** 7.Projects  
-
----
-
-## 📱 Présentation
-
-**CarCare** est une application mobile développée avec **NativeScript et Angular** pour faciliter la gestion d'un véhicule.
-
-L'application permet de consulter les informations principales d'un véhicule, suivre les entretiens, enregistrer les dépenses et gérer plusieurs véhicules dans un garage virtuel.
-
-Les données importantes sont sauvegardées localement afin d'être conservées après le redémarrage de l'application.
-
----
-
-## 🎯 Objectif
-
-L'objectif du projet est de créer une application mobile fonctionnelle avec plusieurs pages accessibles à partir d'un menu de navigation.
-
-CarCare propose notamment :
-
-- 🚘 gestion des véhicules ;
-- 🔧 suivi des entretiens ;
-- 💰 gestion des dépenses ;
-- 📊 tableau de bord ;
-- ⚙️ préférences de l'application ;
-- 💾 sauvegarde locale des données.
-
----
-
-## 🎨 Maquette de l'application
-
-Une maquette a été préparée afin de présenter l'organisation générale de CarCare, ses principales pages et son système de navigation.
-
-La maquette présente :
-
-- Dashboard ;
-- Maintenance ;
-- Expenses ;
-- My Vehicles ;
-- Settings ;
-- navigation avec SideDrawer.
-
-![Maquette CarCare](images/07-maquette-carcare.png)
-
----
-
-## 🧰 Technologies utilisées
-
-| Technologie | Version / utilisation |
+| | |
 |---|---|
-| NativeScript | 9.1 |
-| Angular | 22 |
-| TypeScript | 6 |
-| RxJS | 7.8 |
-| NativeScript Theme | 3.1 |
-| Android Runtime | 9.1.1 |
+| **Étudiant** | Madjid Bouamara |
+| **Matricule** | 300157424 |
+| **Cours** | INF1083 — Développement d'applications |
+| **Laboratoire** | 7.Projects |
+| **Application** | **CarCare** |
+| **Projet** | [`B300157424`](B300157424) |
 
 ---
 
-## 🧩 Template utilisé
+## 📱 Résumé
 
-Le projet a été créé à partir du template NativeScript avec navigation par menu latéral :
+**CarCare** est une application mobile qui aide à **entretenir ses voitures**. On ajoute ses véhicules (en décodant leur numéro **VIN** grâce à une API), on note chaque entretien (vidange, pneus, freins, carburant…) avec son kilométrage et son coût, et l'application :
+
+- rappelle quand faire la **prochaine vidange**, et affiche une **alerte rouge** si elle est en retard ;
+- calcule les **dépenses** totales, par type et par véhicule, avec un graphique ;
+- **sauvegarde** toutes les données dans le téléphone : elles restent après la fermeture de l'application.
+
+---
+
+## 🫵 L'application
+
+| Tableau de bord | Mes véhicules | Entretiens | Dépenses | Menu |
+|---|---|---|---|---|
+| ![](images/1-tableau-de-bord.png) | ![](images/2-mes-vehicules.png) | ![](images/3-entretiens.png) | ![](images/4-depenses.png) | ![](images/5-menu.png) |
+
+**Appel à l'API** : décodage du VIN `2T1BURHE0JC034461`. La console affiche la réponse `{"marque":"TOYOTA","modele":"Corolla","annee":2018}`.
+
+![API VIN](images/6-api-vin-console.png)
+
+---
+
+## 🎨 Design et navigation
 
 ```text
-@nativescript/template-drawer-navigation-ng
+                    ┌──────────────────────────┐
+                    │  ☰  Menu latéral          │
+                    │  🚗 CarCare               │
+                    │  Garage de Madjid         │
+                    └────────────┬─────────────┘
+        ┌──────────────┬─────────┼────────────┬──────────────┐
+        ▼              ▼         ▼            ▼              ▼
+ ┌────────────┐ ┌────────────┐ ┌───────────┐ ┌───────────┐ ┌────────────┐
+ │ Tableau de │ │   Mes      │ │Entretiens │ │ Dépenses  │ │ Paramètres │
+ │    bord    │ │ véhicules  │ │           │ │           │ │            │
+ │ stats      │ │ VIN (API)  │ │ véhicule  │ │ total     │ │ nom        │
+ │ vidanges   │ │ marque →   │ │ type      │ │ barres    │ │ intervalle │
+ │ derniers   │ │ modèles    │ │ km, coût  │ │ par type  │ │ devise     │
+ │ entretiens │ │ (API)      │ │ historique│ │ par auto  │ │ effacer    │
+ └────────────┘ └────────────┘ └───────────┘ └───────────┘ └────────────┘
+                        │             │
+                        └──────┬──────┘
+                               ▼
+                 CarCareService (ApplicationSettings)
 ```
 
-Ce template permet d'utiliser un **SideDrawer** pour naviguer entre les différentes pages de l'application.
+Couleurs : bleu marine `#1e3a5f` (barre de titre, boutons), jaune `#ffc107` (boutons qui appellent l'API, barres du graphique), rouge pour les alertes et les suppressions.
 
 ---
 
-## 🔌 Plugin utilisé
+## 🧱 Partie technique
 
-### NativeScript UI SideDrawer
-
-```text
-nativescript-ui-sidedrawer ~15.2.0
-```
-
-Ce plugin est utilisé pour créer le menu latéral principal de CarCare.
-
-Le menu permet d'accéder rapidement aux pages :
-
-- Dashboard
-- Maintenance
-- Expenses
-- My Vehicles
-- Settings
-
----
-
-## 🗂️ Pages de l'application
-
-### 🏠 1. Dashboard
-
-Le Dashboard affiche un résumé rapide de l'état du véhicule :
-
-- véhicule principal ;
-- année ;
-- kilométrage actuel ;
-- prochain entretien ;
-- dépenses mensuelles ;
-- activité récente.
-
-![Dashboard](images/01-dashboard.png)
-
----
-
-### 🔧 2. Maintenance
-
-La page **Maintenance** permet de consulter les entretiens importants du véhicule.
-
-Elle présente notamment :
-
-- Oil Change ;
-- Tire Rotation ;
-- Brake Inspection ;
-- Battery Check ;
-- Air Filter.
-
-L'application indique également le prochain entretien et la distance restante avant celui-ci.
-
-![Maintenance](images/02-maintenance.png)
-
----
-
-### 💰 3. Expenses
-
-La page **Expenses** permet d'enregistrer les dépenses liées au véhicule.
-
-L'utilisateur peut :
-
-- ajouter une description ;
-- sélectionner une catégorie ;
-- entrer un montant ;
-- ajouter une dépense ;
-- consulter l'historique ;
-- supprimer une dépense ;
-- consulter le montant total.
-
-Les catégories disponibles comprennent :
-
-- Fuel ;
-- Maintenance ;
-- Insurance ;
-- Repairs ;
-- Other.
-
-Les dépenses sont sauvegardées localement avec `ApplicationSettings`.
-
-Clé utilisée :
-
-```text
-carcare_expenses
-```
-
-![Expenses](images/03-expenses-history.png)
-
----
-
-### 🚘 4. My Vehicles
-
-La page **My Vehicles** permet de gérer les véhicules enregistrés dans CarCare.
-
-L'utilisateur peut :
-
-- ajouter un véhicule ;
-- modifier un véhicule ;
-- supprimer un véhicule ;
-- enregistrer la marque ;
-- enregistrer le modèle ;
-- enregistrer l'année ;
-- enregistrer le kilométrage.
-
-Les véhicules restent disponibles après le redémarrage de l'application grâce au stockage local.
-
-![My Vehicles](images/04-my-vehicles.png)
-
----
-
-### ☰ 5. Navigation
-
-CarCare utilise un menu latéral pour naviguer entre les différentes fonctionnalités.
-
-Le menu contient :
-
-- 🏠 Dashboard
-- 🔧 Maintenance
-- 💰 Expenses
-- 🚘 My Vehicles
-- ⚙️ Settings
-
-![Navigation](images/05-navigation-menu.png)
-
----
-
-### ⚙️ 6. Settings
-
-La page **Settings** permet de personnaliser certaines préférences de CarCare.
-
-Fonctionnalités :
-
-- activer ou désactiver les rappels de maintenance ;
-- choisir entre **Kilometers** et **Miles** ;
-- sauvegarder automatiquement les préférences ;
-- réinitialiser les paramètres.
-
-Le bouton **Reset Settings** réinitialise uniquement les préférences. Les véhicules et les dépenses ne sont pas supprimés.
-
-Les préférences sont sauvegardées avec `ApplicationSettings`.
-
-![Settings](images/06-settings.png)
-
----
-
-## 💾 Sauvegarde locale
-
-CarCare utilise `ApplicationSettings` de `@nativescript/core` pour conserver les données localement sur l'appareil.
-
-Cette méthode est utilisée pour sauvegarder notamment :
-
-- les dépenses ;
-- les véhicules ;
-- les rappels de maintenance ;
-- l'unité de distance sélectionnée.
-
-Cela permet de conserver les informations même après avoir fermé et relancé l'application.
-
----
-
-## 🎨 Interface
-
-L'application utilise un thème automobile sombre personnalisé.
-
-Principales couleurs :
-
-- fond principal : `#101820`
-- cartes : `#1d2a36`
-- accent orange : `#ff8c42`
-- texte principal : blanc
-- texte secondaire : bleu-gris
-
-Les cartes arrondies et l'accent orange permettent de conserver une interface cohérente sur toutes les pages.
-
----
-
-## 🧪 Tests réalisés
-
-Plusieurs tests ont été effectués sur l'émulateur Android.
-
-### 💰 Expenses
-
-- ajout d'une dépense : ✅
-- affichage dans l'historique : ✅
-- calcul du total : ✅
-- suppression : ✅
-- conservation après redémarrage : ✅
-
-### 🚘 My Vehicles
-
-- ajout d'un véhicule : ✅
-- modification du kilométrage : ✅
-- suppression d'un véhicule : ✅
-- conservation après redémarrage : ✅
-
-### ⚙️ Settings
-
-- changement Kilometers / Miles : ✅
-- activation/désactivation des rappels : ✅
-- conservation des préférences après redémarrage : ✅
-- Reset Settings : ✅
-
-### ☰ Navigation
-
-- ouverture du SideDrawer : ✅
-- navigation entre les différentes pages : ✅
-
----
-
-## ▶️ Exécution
-
-À partir du dossier du projet :
+### Patron (template)
 
 ```powershell
+ns create B300157424 --template @nativescript/template-drawer-navigation-ng
+```
+
+**`@nativescript/template-drawer-navigation-ng`** : application Angular avec un **menu latéral** (tiroir). J'ai supprimé les pages d'exemple (Browse, Search, Featured, Settings) et créé mes propres pages.
+
+### Plugins et modules
+
+| Plugin / module | Version | Utilisation dans CarCare |
+|---|---|---|
+| `nativescript-ui-sidedrawer` | 15.2 | Le menu latéral `RadSideDrawer` (☰) |
+| `@nativescript/theme` | 3.1 | Thème de base (classes `nt-drawer`, `action-bar`…) |
+| `@nativescript/angular` → `NativeScriptHttpClientModule` | 22.0 | `HttpClient` pour appeler l'API |
+| `@nativescript/angular` → `NativeScriptFormsModule` | 22.0 | `[(ngModel)]` sur les champs de saisie |
+| `@nativescript/core` → `ApplicationSettings` | 9.1 | Sauvegarde locale des données (base de données du téléphone) |
+| `@nativescript/core` → `Dialogs` | 9.1 | Fenêtre de confirmation avant une suppression |
+| `rxjs` | 7.8 | `Observable`, `map`, `catchError` pour les réponses de l'API |
+
+### Les pages (5)
+
+| Page | Route | Contenu |
+|---|---|---|
+| Tableau de bord | `/home` | Statistiques, prochaine vidange de chaque véhicule (alerte si en retard), 3 derniers entretiens |
+| Mes véhicules | `/vehicules` | Ajout par **VIN (API)** ou par **marque → liste des modèles (API)**, liste du garage, suppression |
+| Entretiens | `/entretiens` | Choix du véhicule et du type (`ListPicker`), kilométrage, coût, note, historique |
+| Dépenses | `/depenses` | Total, moyenne, graphique en barres par type, total par véhicule |
+| Paramètres | `/parametres` | Nom du propriétaire, intervalle entre vidanges, devise, effacer les données |
+
+Chaque page est un **module chargé à la demande** (lazy loading) :
+
+```typescript
+const routes: Routes = [
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: 'home', loadChildren: () => import('~/app/home/home.module').then((m) => m.HomeModule) },
+  { path: 'vehicules', loadChildren: () => import('~/app/vehicules/vehicules.module').then((m) => m.VehiculesModule) },
+  { path: 'entretiens', loadChildren: () => import('~/app/entretiens/entretiens.module').then((m) => m.EntretiensModule) },
+  { path: 'depenses', loadChildren: () => import('~/app/depenses/depenses.module').then((m) => m.DepensesModule) },
+  { path: 'parametres', loadChildren: () => import('~/app/parametres/parametres.module').then((m) => m.ParametresModule) },
+]
+```
+
+### Structure
+
+```text
+B300157424/src/
+├── _app-common.scss               → styles CarCare (cartes, boutons, couleurs)
+└── app/
+    ├── app.component.html/.ts     → menu latéral (RadSideDrawer)
+    ├── app.module.ts              → HttpClient + SideDrawer
+    ├── app-routing.module.ts      → les 5 routes
+    ├── shared/
+    │   ├── modeles.ts             → Vehicule, Entretien, Parametres
+    │   ├── carcare.service.ts     → données + sauvegarde locale
+    │   └── vpic.service.ts        → appels à l'API vPIC
+    ├── home/                      → Tableau de bord
+    ├── vehicules/                 → Mes véhicules
+    ├── entretiens/                → Entretiens
+    ├── depenses/                  → Dépenses
+    └── parametres/                → Paramètres
+```
+
+---
+
+## 🌐 Accès aux données
+
+### 1. API REST : vPIC de la NHTSA
+
+L'API publique **vPIC** de la NHTSA (l'agence américaine de sécurité routière) contient les véhicules vendus en Amérique du Nord. Elle est gratuite et ne demande **aucune clé**.
+
+| Requête | URL |
+|---|---|
+| Décoder un VIN | `https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/{vin}?format=json` |
+| Modèles d'une marque | `https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMake/{marque}?format=json` |
+
+```typescript
+decoderVin(vin: string): Observable<VinDecode> {
+  const url = `${this.api}DecodeVinValues/${encodeURIComponent(vin.trim())}?format=json`
+  return this.http.get<any>(url).pipe(
+    map((rep) => rep.Results[0]),
+    map((r) => {
+      if (!r.Make) {
+        throw new Error('VIN inconnu')
+      }
+      return { marque: r.Make, modele: r.Model, annee: parseInt(r.ModelYear, 10) || 0 }
+    }),
+    catchError(() => throwError(() => 'VIN invalide ou introuvable')),
+  )
+}
+```
+
+### 2. Base de données locale : ApplicationSettings
+
+Les véhicules, les entretiens et les paramètres sont enregistrés en **JSON** dans le stockage du téléphone :
+
+```typescript
+private sauver(): void {
+  ApplicationSettings.setString(CLE_VEHICULES, JSON.stringify(this.vehicules))
+  ApplicationSettings.setString(CLE_ENTRETIENS, JSON.stringify(this.entretiens))
+  ApplicationSettings.setString(CLE_PARAMETRES, JSON.stringify(this.parametres))
+}
+```
+
+Au démarrage, le service relit ces données : rien n'est perdu quand on ferme l'application.
+
+### 3. Logique métier : la prochaine vidange
+
+```typescript
+// Prochaine vidange = dernière vidange (ou km à l'ajout) + intervalle (5000 km par défaut)
+prochaineVidange(v: Vehicule): number {
+  const vidanges = this.entretiensDe(v.id).filter((e) => e.type === 'Vidange')
+  const base = vidanges.length ? Math.max(...vidanges.map((e) => e.km)) : v.km
+  return base + this.parametres.intervalleVidange
+}
+```
+
+Si le kilométrage actuel dépasse la prochaine vidange, le tableau de bord affiche **⚠️ Vidange en retard** en rouge.
+
+---
+
+## ▶️ Exécuter le projet
+
+```powershell
+cd 7.Projects\300157424\B300157424
+npm install
 ns run android
 ```
 
-L'application est ensuite compilée et lancée sur l'émulateur Android.
+Prérequis : Node.js, NativeScript CLI 9, JDK 17, Android Studio avec un émulateur.
+
+**Pour tester l'API :** dans « Mes véhicules », tapez le VIN `2T1BURHE0JC034461` puis touchez « Décoder le VIN (API) ».
 
 ---
 
-## 📂 Structure principale
+## 💡 Problèmes rencontrés
 
-```text
-300150564
-│
-├── B300150564
-│   ├── src
-│   │   └── app
-│   │       ├── home
-│   │       ├── browse
-│   │       ├── search
-│   │       ├── featured
-│   │       └── settings
-│   │
-│   └── package.json
-│
-├── images
-│   ├── 01-dashboard.png
-│   ├── 02-maintenance.png
-│   ├── 03-expenses-history.png
-│   ├── 04-my-vehicles.png
-│   ├── 05-navigation-menu.png
-│   ├── 06-settings.png
-│   └── 07-maquette-carcare.png
-│
-└── README.md
-```
+| Problème | Solution |
+|---|---|
+| Les réponses de l'API arrivaient, mais l'écran ne se mettait pas à jour. | Mise à jour dans `NgZone.run()` puis `ChangeDetectorRef.detectChanges()`. |
+| Erreur `TS2345` dans le template sur `(itemTap)` : Angular attend un `Event` HTML. | Le paramètre de `choisirModele()` est reçu en `any` (c'est un `ItemEventData` NativeScript). |
+| L'API renvoie des modèles en double. | `Array.from(new Set(modeles)).sort()` dans le service. |
+| Le titre de la barre était illisible (bleu sur bleu). | Couleur blanche forcée sur `.action-bar-title`. |
 
 ---
 
-## 🛠️ Difficultés rencontrées
+## ✅ Conclusion
 
-### 💾 Sauvegarde des données
-
-Au départ, les informations ajoutées dans l'application pouvaient être perdues après un redémarrage.
-
-**Solution :** utilisation de `ApplicationSettings` pour sauvegarder les véhicules, les dépenses et les préférences localement.
-
-### 📝 Gestion des formulaires
-
-Les pages Expenses, My Vehicles et Settings utilisent des champs et des contrôles liés aux propriétés Angular.
-
-**Solution :** ajout de `NativeScriptFormsModule` dans les modules concernés.
-
-### 📱 Interface mobile
-
-Certains textes étaient trop longs pour l'espace disponible sur l'écran.
-
-**Solution :** réduction de certains titres et adaptation de la mise en page pour améliorer la lisibilité.
-
----
-
-## ✅ Résultat final
-
-CarCare est une application mobile fonctionnelle comportant plusieurs pages et une navigation par menu latéral.
-
-Le projet dépasse le minimum de **3 pages** demandé et intègre plusieurs fonctionnalités interactives : gestion des véhicules, suivi des dépenses, préférences et sauvegarde locale.
-
-La maquette permet également de présenter clairement la conception générale et l'organisation des différentes pages de l'application.
-
-L'application offre une interface cohérente et adaptée à la gestion quotidienne d'un véhicule.
-
----
-
-**CarCare — Drive with confidence 🚗**
+CarCare réunit ce que j'ai appris pendant la session : les **composants** et le **routage** Angular, les **formulaires** (`ngModel`), **RxJS** et `HttpClient` pour l'API, la **navigation** par menu latéral de NativeScript et le **stockage local**. Pour une prochaine version, on pourrait ajouter des rappels par notification avant la vidange, la photo du véhicule avec la caméra, et une synchronisation en ligne des données.

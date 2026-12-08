@@ -1,0 +1,51 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Mes véhicules" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-b-20">
+    <Label text="Ajouter un véhicule" class="titre-section"></Label>
+
+    <StackLayout class="carte">
+      <!-- Option 1 : décoder un VIN avec l'API -->
+      <Label text="Option 1 : numéro VIN (17 caractères)" class="gris"></Label>
+      <TextField [(ngModel)]="vin" hint="ex. 2T1BURHE0JC034461" class="champ" autocapitalizationType="allCharacters"></TextField>
+      <Button text="🔎 Décoder le VIN (API)" (tap)="decoderVin()" class="bouton-api"></Button>
+
+      <!-- Option 2 : choisir la marque puis le modèle avec l'API -->
+      <Label text="Option 2 : marque puis modèle" class="gris m-t-10"></Label>
+      <TextField [(ngModel)]="marque" hint="Marque (ex. Toyota)" class="champ"></TextField>
+      <Button text="📋 Charger les modèles (API)" (tap)="chargerModeles()" class="bouton-api"></Button>
+
+      <ListView *ngIf="modeles.length > 0" [items]="modeles" height="160" (itemTap)="choisirModele($event)">
+        <ng-template let-m="item">
+          <Label [text]="m" class="p-10"></Label>
+        </ng-template>
+      </ListView>
+
+      <TextField [(ngModel)]="modele" hint="Modèle (ex. Corolla)" class="champ"></TextField>
+      <GridLayout columns="*, *">
+        <TextField col="0" [(ngModel)]="annee" hint="Année" keyboardType="number" class="champ m-r-5"></TextField>
+        <TextField col="1" [(ngModel)]="km" hint="Kilométrage" keyboardType="number" class="champ m-l-5"></TextField>
+      </GridLayout>
+
+      <ActivityIndicator [busy]="chargement" [visibility]="chargement ? 'visible' : 'collapse'"></ActivityIndicator>
+      <Label [text]="message" class="message" textWrap="true"></Label>
+      <Button text="➕ Ajouter au garage" (tap)="ajouter()" class="bouton"></Button>
+    </StackLayout>
+
+    <Label [text]="'Mon garage (' + data.vehicules.length + ')'" class="titre-section"></Label>
+    <GridLayout *ngFor="let v of data.vehicules" columns="auto, *, auto" class="carte">
+      <Label col="0" text="🚗" fontSize="32" class="m-r-10"></Label>
+      <StackLayout col="1">
+        <Label [text]="v.marque + ' ' + v.modele" class="gras"></Label>
+        <Label [text]="v.annee + ' · ' + data.kmActuel(v) + ' km' + (v.vin ? ' · VIN ' + v.vin : '')" class="gris" textWrap="true"></Label>
+      </StackLayout>
+      <Label col="2" text="&#xf2ed;" class="fas supprimer" (tap)="supprimer(v)"></Label>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>

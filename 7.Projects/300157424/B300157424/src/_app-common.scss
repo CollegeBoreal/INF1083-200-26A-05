@@ -1,0 +1,150 @@
+@import '@nativescript/theme/core';
+@import '@nativescript/theme/default';
+
+// Place any CSS rules you want to apply on both iOS and Android here.
+// This is where the vast majority of your CSS code goes.
+
+// Font icon class
+.fab {
+  font-family: 'Font Awesome 5 Brands', 'fa-brands-400';
+  font-weight: 400;
+}
+
+.fas {
+  font-family: 'Font Awesome 5 Free', 'fa-solid-900';
+  font-weight: 900;
+}
+
+.far {
+  font-family: 'Font Awesome 5 Free', 'fa-regular-400';
+  font-weight: 400;
+}
+
+// Common page class
+.page__content {
+  &-icon,
+  &-placeholder {
+    color: const(grey);
+    font-size: 20;
+    vertical-align: center;
+    horizontal-align: center;
+  }
+
+  &-icon {
+    font-size: 72;
+    vertical-align: top;
+    margin-top: 20%;
+  }
+}
+
+// Drawer navigation custom styles
+.nt-drawer__header-image {
+  color: const(grey);
+}
+
+// ---------- Styles CarCare ----------
+$bleu: #1e3a5f;
+$jaune: #ffc107;
+
+Page {
+  background-color: #f2f4f7;
+}
+.action-bar {
+  background-color: $bleu;
+  color: white;
+  .action-bar-title,
+  Label {
+    color: white;
+    font-weight: bold;
+  }
+}
+.entete-carcare {
+  background-color: $bleu;
+  .logo {
+    font-size: 44;
+    horizontal-align: center;
+  }
+}
+.carte {
+  background-color: white;
+  border-radius: 14;
+  padding: 14;
+  margin: 6 12;
+}
+.titre-section {
+  font-size: 18;
+  font-weight: bold;
+  color: $bleu;
+  margin: 14 14 4 14;
+}
+.grand {
+  font-size: 26;
+  font-weight: bold;
+  color: $bleu;
+  text-align: center;
+}
+.petit {
+  font-size: 13;
+  color: #6b7280;
+  text-align: center;
+}
+.gras {
+  font-weight: bold;
+  font-size: 16;
+}
+.gris {
+  color: #6b7280;
+  font-size: 13;
+}
+.alerte {
+  color: #d32f2f;
+  font-weight: bold;
+}
+.ok {
+  color: #2e7d32;
+  font-weight: bold;
+}
+.champ {
+  border-bottom-width: 1;
+  border-color: #c5cbd3;
+  padding: 8 4;
+  margin-bottom: 8;
+  font-size: 16;
+}
+.bouton {
+  background-color: $bleu;
+  color: white;
+  border-radius: 10;
+  margin: 6 0;
+  font-weight: bold;
+}
+.bouton-api {
+  background-color: $jaune;
+  color: #222;
+  border-radius: 10;
+  margin: 6 0;
+  font-weight: bold;
+}
+.bouton-danger {
+  background-color: #d32f2f;
+  color: white;
+  border-radius: 10;
+  margin: 6 0;
+}
+.supprimer {
+  color: #d32f2f;
+  font-size: 22;
+  vertical-align: center;
+  padding: 0 8;
+}
+.message {
+  text-align: center;
+  color: $bleu;
+  margin: 6;
+}
+.barre {
+  background-color: $jaune;
+  height: 14;
+  border-radius: 7;
+  horizontal-align: left;
+}

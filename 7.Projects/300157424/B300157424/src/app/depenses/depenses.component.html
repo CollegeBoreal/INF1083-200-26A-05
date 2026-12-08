@@ -1,0 +1,41 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Dépenses" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-b-20">
+    <StackLayout class="carte">
+      <Label text="Total dépensé" class="petit"></Label>
+      <Label [text]="argent(data.total())" class="grand" fontSize="36"></Label>
+      <Label [text]="data.entretiens.length + ' entretien(s) · moyenne ' + argent(moyenne())" class="petit"></Label>
+    </StackLayout>
+
+    <StackLayout *ngIf="data.entretiens.length === 0" class="carte">
+      <Label text="Aucune dépense pour l'instant. Ajoutez un entretien pour voir les graphiques." class="gris" textWrap="true"></Label>
+    </StackLayout>
+
+    <!-- Graphique en barres par type -->
+    <Label *ngIf="data.entretiens.length > 0" text="Par type" class="titre-section"></Label>
+    <StackLayout *ngIf="data.entretiens.length > 0" class="carte">
+      <GridLayout *ngFor="let t of data.totalParType()" columns="100, *, auto" rows="auto" class="m-b-10">
+        <Label col="0" [text]="t.type" class="gras"></Label>
+        <Label col="1" class="barre" [width]="largeur(t.total)"></Label>
+        <Label col="2" [text]="argent(t.total)" class="m-l-10"></Label>
+      </GridLayout>
+    </StackLayout>
+
+    <!-- Total par véhicule -->
+    <Label *ngIf="data.vehicules.length > 0" text="Par véhicule" class="titre-section"></Label>
+    <GridLayout *ngFor="let v of data.vehicules" columns="*, auto" class="carte">
+      <StackLayout col="0">
+        <Label [text]="v.marque + ' ' + v.modele" class="gras"></Label>
+        <Label [text]="data.entretiensDe(v.id).length + ' entretien(s)'" class="gris"></Label>
+      </StackLayout>
+      <Label col="1" [text]="argent(data.total(data.entretiensDe(v.id)))" class="gras" verticalAlignment="center"></Label>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>
