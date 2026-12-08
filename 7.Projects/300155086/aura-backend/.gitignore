@@ -1,0 +1,24 @@
+node_modules/
+.env
+.env.local
+*.log
+audio-cache/
+# Dependencies
+node_modules/
+
+# API credentials
+.env
+.env.*
+!.env.example
+
+# Audio cache
+audio-cache/
+
+# Logs
+*.log
+
+# Backup files
+*.backup.mjs
+
+# Temporary files
+*.tmp

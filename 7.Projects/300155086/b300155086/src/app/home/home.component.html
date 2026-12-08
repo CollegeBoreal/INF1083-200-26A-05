@@ -1,0 +1,1693 @@
+<GridLayout rows="*" [class]="themeService.theme() === 'dark'
+        ? 'aura-dark'
+        : 'aura-light'">
+
+    <!-- WELCOME SCREEN -->
+
+    @if (!started()) {
+
+    <GridLayout rows="auto,*,auto,auto" class="screen">
+
+        <GridLayout row="0" columns="*,auto">
+
+            <Label text="AURA / 01" class="eyebrow">
+            </Label>
+
+            <Label col="1" [text]="themeService.theme() === 'dark'
+        ? icons['sun'] : icons['moon']" class="theme-button" (tap)="toggleTheme()">
+            </Label>
+
+        </GridLayout>
+
+        <StackLayout row="1" verticalAlignment="center">
+
+            <WebView src="~/assets/orb/sphere.html" width="310" height="310" horizontalAlignment="center"
+                class="neural-sphere" (loaded)="prepareSphere($event)" (loadFinished)="sphereLoaded($event)">
+            </WebView>
+            @if (voiceFullscreen()) {
+
+            <StackLayout class="live-voice-interface">
+
+                <Label text="AURA VOICE" class="live-voice-heading">
+                </Label>
+
+                <Label [text]="liveVoiceStatus" class="live-voice-status" textWrap="true">
+                </Label>
+
+                <Label text="Your personal intelligence" class="live-voice-subtitle">
+                </Label>
+
+                <GridLayout columns="*,*,*" class="live-voice-controls">
+
+                    <!-- MICROPHONE -->
+
+                    <StackLayout col="0">
+
+                        <Label [text]="microphone.listening()
+    ? icons['mic-off']
+    : icons['mic']">
+                        </Label>
+
+                        <Label text="Microphone" class="live-control-label">
+                        </Label>
+
+                    </StackLayout>
+
+                    <!-- END CONVERSATION -->
+
+                    <StackLayout col="1">
+
+                        <Label [text]="icons['x']" class="live-end-button" (tap)="closeVoiceMode()">
+                        </Label>
+
+                        <Label text="End" class="live-control-label">
+                        </Label>
+
+                    </StackLayout>
+
+                    <!-- STOP AUDIO -->
+
+                    <StackLayout col="2">
+
+                        <Label [text]="icons['volume-x']" class="live-control-button" (tap)="stopVoice()">
+                        </Label>
+
+                        <Label text="Stop audio" class="live-control-label">
+                        </Label>
+
+                    </StackLayout>
+
+                </GridLayout>
+
+            </StackLayout>
+
+            }
+            <Label text="aura." class="brand-logo"></Label>
+
+            <Label text="YOUR PERSONAL INTELLIGENCE" class="brand-caption"></Label>
+
+        </StackLayout>
+
+        <StackLayout row="2" (loaded)="animateContent($event)">
+
+            <Label text="Make life&#10;effortless." textWrap="true" class="welcome-title"></Label>
+
+            <Label text="A little more clarity. Every day.&#10;Everything you need, beautifully connected."
+                textWrap="true" class="welcome-description"></Label>
+
+        </StackLayout>
+
+        <StackLayout row="3">
+
+            <GridLayout columns="*,auto,*" class="primary-button" (tap)="start()">
+
+                <Label col="1" text="Get started" verticalAlignment="center">
+                </Label>
+
+                <Label col="2" [text]="icons['arrow-right']" class="start-arrow" horizontalAlignment="left"
+                    verticalAlignment="center">
+                </Label>
+
+            </GridLayout>
+            <Label text="DESIGNED FOR YOUR EVERYDAY." class="footer-text"></Label>
+
+        </StackLayout>
+
+    </GridLayout>
+
+    } @else {
+
+    <!-- MAIN APPLICATION -->
+
+    <GridLayout rows="auto,*,auto,auto">
+        <!-- HEADER -->
+
+        <GridLayout row="0" columns="auto,*,auto,auto" class="dashboard-header">
+
+            @if (activeTab() === 'assistant' && !voiceFullscreen()) {
+
+            <StackLayout col="0" class="fixed-menu-button" accessibilityLabel="Open conversations" (tap)="openDrawer()">
+
+                <StackLayout class="menu-line-top">
+                </StackLayout>
+
+                <StackLayout class="menu-line-bottom">
+                </StackLayout>
+
+            </StackLayout>
+
+            }
+
+            <!-- AURA LOGO -->
+
+            <Label col="1" text="aura." class="small-logo">
+            </Label>
+
+            <!-- THEME BUTTON -->
+
+            <Label col="2" [text]="themeService.theme() === 'dark'
+            ? icons['sun']
+            : icons['moon']" class="theme-button" (tap)="toggleTheme()">
+            </Label>
+
+            <!-- PROFILE -->
+
+            <Label col="3" text="TA" class="avatar" (tap)="selectTab('profile')">
+            </Label>
+
+        </GridLayout>
+
+        <!-- MAIN CONTENT -->
+
+        <ScrollView row="1" id="mainScroll" (loaded)="registerMainScroll($any($event))"
+            scrollBarIndicatorVisible="false">
+
+            <StackLayout class="dashboard-content">
+
+                <!-- HOME -->
+
+                @if (activeTab() === 'home') {
+
+                <StackLayout (loaded)="animateContent($event)">
+
+                    <Label [text]="today" class="eyebrow"></Label>
+
+                    <Label [text]="greeting" class="dashboard-title"></Label>
+
+                    <Label text="Let's make today extraordinary." class="muted-text"></Label>
+
+                    <!-- INTELLIGENCE CARD -->
+
+                    <GridLayout columns="*,110" class="hero-card" (tap)="selectTab('assistant')">
+
+                        <StackLayout col="0">
+
+                            <GridLayout columns="20,*">
+
+                                <Label col="0" [text]="icons['orbit']" class="accent-inline-icon">
+                                </Label>
+
+                                <Label col="1" text="AURA INTELLIGENCE" class="accent-eyebrow"
+                                    verticalAlignment="center">
+                                </Label>
+
+                            </GridLayout>
+                            <Label text="Your world.&#10;In harmony." textWrap="true" class="hero-title"></Label>
+
+                            <Label text="Everything starts here." textWrap="true" class="muted-text"></Label>
+
+                            <GridLayout columns="auto,24" horizontalAlignment="left">
+
+                                <Label col="0" text="Explore Aura" class="hero-link">
+                                </Label>
+
+                                <Label col="1" [text]="icons['arrow-up-right']" class="inline-link-icon">
+                                </Label>
+
+                            </GridLayout>
+                        </StackLayout>
+
+                        <WebView col="1" src="~/assets/orb/sphere.html" width="110" height="150"
+                            horizontalAlignment="center" isUserInteractionEnabled="false"
+                            (loaded)="prepareSphere($event)" (loadFinished)="sphereLoaded($event)">
+                        </WebView>
+
+                    </GridLayout>
+
+                    <!-- OVERVIEW -->
+
+                    <Label text="Your overview" class="section-title"></Label>
+
+                    <GridLayout rows="150,150" columns="*,*" class="overview-grid">
+
+                        <StackLayout row="0" col="0" class="metric-card" (tap)="selectTab('weather')">
+
+                            <Label [text]="weatherService.weather()?.icon ?? icons['cloud']" class="metric-icon">
+                            </Label>
+
+                            <Label [text]="weatherService.weather()
+            ? weatherService.weather()?.temperature + '°'
+            : '--°'" class="metric-value">
+                            </Label>
+
+                            <Label [text]="weatherService.loading()
+            ? 'Loading...'
+            : weatherService.weather()?.description
+                ?? 'Weather'" class="muted-text">
+                            </Label>
+
+                            <Label text="Toronto" class="metric-detail">
+                            </Label>
+
+                        </StackLayout>
+
+                        <StackLayout row="0" col="1" class="metric-card" (tap)="selectTab('finance')">
+
+                            <Label [text]="icons['wallet']" class="metric-icon green-icon"></Label>
+
+                            <Label [text]="showBalance() ? formatMoney(financeService.balance()) : '••••'"
+                                class="metric-value"></Label>
+
+                            <Label text="Balance" class="muted-text"></Label>
+
+                            <Label text="Your finances" class="metric-detail"></Label>
+
+                        </StackLayout>
+
+                        <StackLayout row="1" col="0" class="metric-card" (tap)="selectTab('planner')">
+
+                            <Label [text]="icons['calendar-days']" class="metric-icon blue-icon"></Label>
+
+                            <Label [text]="plannerService.todayTasks().length + ' tasks'" class="metric-value">
+                            </Label>
+                            <Label text="Your schedule" class="muted-text"></Label>
+
+                            <Label text="Stay organized" class="metric-detail"></Label>
+
+                        </StackLayout>
+
+                        <StackLayout row="1" col="1" class="metric-card" (tap)="selectTab('focus')">
+
+                            <Label [text]="icons['timer']" class="metric-icon pink-icon"></Label>
+
+                            <Label [text]="focusService.formattedTime()" class="metric-value">
+                            </Label>
+                            <Label text="Focus mode" class="muted-text"></Label>
+
+                            <Label text="Find your flow" class="metric-detail"></Label>
+
+                        </StackLayout>
+
+                    </GridLayout>
+
+                    <!-- DAILY PROGRESS -->
+
+                    <Label text="Daily objectives" class="section-title"></Label>
+
+                    <StackLayout class="progress-card">
+
+                        <GridLayout columns="*,auto">
+
+                            <Label text="Your progress" class="card-title"></Label>
+
+                            <Label col="1" [text]="plannerService.dailyProgress() + '%'" class="accent-text">
+                            </Label>
+
+                        </GridLayout>
+
+                        <GridLayout height="6" class="progress-track">
+
+                            <GridLayout horizontalAlignment="left" [width]="plannerService.dailyProgress() + '%'"
+                                [visibility]="plannerService.dailyProgress() > 0
+        ? 'visible' : 'collapse'" class="planner-progress-fill">
+                            </GridLayout>
+
+                        </GridLayout>
+
+                        <Label text="A fresh start. Make today count." class="muted-text"></Label>
+
+                    </StackLayout>
+
+                    <Label text="ONE DAY AT A TIME." class="dashboard-footer"></Label>
+
+                </StackLayout>
+
+                }
+                <!-- WEATHER -->
+
+                @if (activeTab() === 'weather') {
+
+                <StackLayout (loaded)="animateContent($event)">
+
+                    <GridLayout columns="*,auto">
+
+                        <!-- BACK BUTTON -->
+
+                        <GridLayout col="0" columns="24,auto" horizontalAlignment="left" (tap)="selectTab('home')">
+
+                            <Label col="0" [text]="icons['arrow-left']" class="inline-link-icon">
+                            </Label>
+
+                            <Label col="1" text="Back" class="hero-link">
+                            </Label>
+
+                        </GridLayout>
+
+                        <!-- REFRESH BUTTON -->
+
+                        <GridLayout col="1" columns="24,auto" (tap)="weatherService.loadWeather(true)">
+
+                            <Label col="0" [text]="icons['refresh-cw']" class="inline-link-icon">
+                            </Label>
+
+                            <Label col="1" text="Refresh" class="hero-link">
+                            </Label>
+
+                        </GridLayout>
+
+                    </GridLayout>
+
+                    <Label text="YOUR LOCAL WEATHER" class="eyebrow" marginTop="24">
+                    </Label>
+
+                    <Label text="Weather." class="dashboard-title">
+                    </Label>
+
+                    @if (weatherService.loading()) {
+
+                    <ActivityIndicator busy="true" height="60" color="#A78BFA">
+                    </ActivityIndicator>
+
+                    }
+
+                    @if (weatherService.weather(); as w) {
+
+                    <StackLayout class="weather-hero">
+
+                        <Label text="TORONTO, CANADA" class="accent-eyebrow" textAlignment="center">
+                        </Label>
+
+                        <Label [text]="w.icon" class="weather-symbol">
+                        </Label>
+
+                        <Label [text]="w.temperature + '°'" class="weather-temperature">
+                        </Label>
+
+                        <Label [text]="w.description" class="weather-description">
+                        </Label>
+
+                        <Label [text]="'Feels like ' + w.feelsLike + '°'" class="profile-caption">
+                        </Label>
+
+                    </StackLayout>
+
+                    <GridLayout columns="*,*" rows="145">
+
+                        <StackLayout col="0" class="metric-card">
+
+                            <Label [text]="icons['droplets']" class="metric-icon blue-icon">
+                            </Label>
+
+                            <Label [text]="w.humidity + '%'" class="metric-value">
+                            </Label>
+
+                            <Label text="Humidity" class="muted-text">
+                            </Label>
+
+                        </StackLayout>
+
+                        <StackLayout col="1" class="metric-card">
+
+                            <Label [text]="icons['wind']" class="metric-icon">
+                            </Label>
+
+                            <Label [text]="w.windSpeed + ' km/h'" class="metric-value">
+                            </Label>
+
+                            <Label text="Wind speed" class="muted-text">
+                            </Label>
+
+                        </StackLayout>
+
+                    </GridLayout>
+
+                    <Label text="Data source" class="section-title">
+                    </Label>
+
+                    <StackLayout class="progress-card">
+
+                        <Label text="Open-Meteo" class="card-title">
+                        </Label>
+
+                        <Label text="Weather model data via REST API" textWrap="true" class="muted-text">
+                        </Label>
+
+                    </StackLayout>
+
+                    }
+
+                    @if (weatherService.error()) {
+
+                    <StackLayout class="progress-card">
+
+                        <Label [text]="weatherService.error()" class="card-title">
+                        </Label>
+
+                        <Label text="Check your internet connection." class="muted-text">
+                        </Label>
+
+                        <Label text="Try again" class="hero-link" (tap)="weatherService.loadWeather()">
+                        </Label>
+
+                    </StackLayout>
+
+                    }
+
+                </StackLayout>
+
+                }
+                <!-- FINANCE -->
+                @if (activeTab() === 'finance') {
+                <StackLayout (loaded)="animateContent($event)">
+                    <Label text="YOUR MONEY. YOUR FREEDOM." class="eyebrow"></Label>
+                    <Label text="Finance." class="dashboard-title"></Label>
+                    <Label text="Take control of your finances." class="muted-text"></Label>
+                    <StackLayout class="hero-card">
+                        <GridLayout columns="*,auto">
+                            <Label text="TOTAL BALANCE / CAD" class="accent-eyebrow"></Label>
+                            <Label col="1" [text]="showBalance() ? icons['eye'] : icons['eye-off']" class="finance-icon"
+                                (tap)="toggleBalance()"></Label>
+                        </GridLayout>
+                        <Label [text]="showBalance() ? formatMoney(financeService.balance()) : '••••••'"
+                            class="balance-value"></Label>
+                        <GridLayout columns="*,*" class="finance-summary">
+                            <StackLayout col="0">
+                                <Label [text]="icons['arrow-down-left']" class="finance-icon income-color"></Label>
+                                <Label text="Income" class="muted-text"></Label>
+                                <Label [text]="showBalance() ? formatMoney(financeService.income()) : '••••'"
+                                    class="finance-amount income-color"></Label>
+                            </StackLayout>
+                            <StackLayout col="1">
+                                <Label [text]="icons['arrow-up-right']" class="finance-icon expense-color"></Label>
+                                <Label text="Expenses" class="muted-text"></Label>
+                                <Label [text]="showBalance() ? formatMoney(financeService.expenses()) : '••••'"
+                                    class="finance-amount"></Label>
+                            </StackLayout>
+                        </GridLayout>
+                    </StackLayout>
+                    <GridLayout columns="*,*">
+                        <Label col="0" text="+  Income" class="finance-action income-button"
+                            (tap)="openTransaction('income')"></Label>
+                        <Label col="1" text="−  Expense" class="finance-action expense-button"
+                            (tap)="openTransaction('expense')"></Label>
+                    </GridLayout>
+                    @if (showTransactionForm()) {
+                    <StackLayout class="progress-card transaction-form">
+                        <GridLayout columns="*,auto">
+                            <Label [text]="transactionType() === 'income' ? 'New income' : 'New expense'"
+                                class="section-title form-title"></Label>
+                            <Label col="1" [text]="icons['x']" class="finance-icon" (tap)="closeTransaction()"></Label>
+                        </GridLayout>
+                        <Label text="Transaction name" class="form-label"></Label>
+                        <TextField [(ngModel)]="transactionTitle" hint="e.g. Salary, Groceries..."
+                            class="finance-input"></TextField>
+                        <Label text="Amount (CAD)" class="form-label"></Label>
+                        <TextField [(ngModel)]="transactionAmount" hint="0.00" keyboardType="decimal"
+                            class="finance-input amount-input"></TextField>
+                        <Label text="Category" class="form-label"></Label>
+                        <WrapLayout>
+                            @for (category of (transactionType() === 'income' ? incomeCategories : expenseCategories);
+                            track category) {
+                            <Label [text]="category" class="category-chip"
+                                [class.category-selected]="transactionCategory() === category"
+                                (tap)="transactionCategory.set(category)"></Label>
+                            }
+                        </WrapLayout>
+                        <Label text="Save transaction" class="primary-button save-transaction"
+                            (tap)="saveTransaction()"></Label>
+                        <Label text="Cancel" class="cancel-button" (tap)="closeTransaction()"></Label>
+                    </StackLayout>
+                    }
+                    <Label text="Spending overview" class="section-title"></Label>
+                    <StackLayout class="progress-card">
+                        @if (spendingBreakdown.length === 0) {
+                        <Label [text]="icons['chart-pie']" class="finance-empty-icon"></Label>
+                        <Label text="No expenses yet." class="empty-title"></Label>
+                        <Label text="Your spending insights will appear here." class="profile-caption"
+                            textWrap="true"></Label>
+                        }
+                        @for (item of spendingBreakdown; track item.category) {
+                        <GridLayout columns="*,auto" marginTop="10">
+                            <Label [text]="item.category" class="form-label"></Label>
+                            <Label col="1" [text]="showBalance() ? formatMoney(item.amount) : '••••'"
+                                class="form-label"></Label>
+                        </GridLayout>
+                        <GridLayout height="7" class="spending-track">
+                            <GridLayout horizontalAlignment="left" [width]="item.percent + '%'"
+                                [backgroundColor]="item.color" borderRadius="4"></GridLayout>
+                        </GridLayout>
+                        }
+                    </StackLayout>
+                    <GridLayout columns="*,auto">
+                        <Label text="Transactions" class="section-title"></Label>
+                        <Label col="1" [text]="financeService.transactions().length + ' items'" class="muted-text"
+                            verticalAlignment="center"></Label>
+                    </GridLayout>
+                    @if (financeService.transactions().length === 0) {
+                    <StackLayout class="progress-card">
+                        <Label [text]="icons['wallet']" class="finance-empty-icon"></Label>
+                        <Label text="No transactions yet." class="empty-title"></Label>
+                        <Label text="Start by adding income or an expense." textWrap="true"
+                            class="profile-caption"></Label>
+                    </StackLayout>
+                    }
+                    @for (transaction of financeService.transactions(); track transaction.id) {
+                    <GridLayout columns="48,*,auto,32" class="transaction-card">
+                        <GridLayout col="0" class="transaction-icon-box">
+                            <Label
+                                [text]="transaction.type === 'income' ? icons['arrow-down-left'] : icons['arrow-up-right']"
+                                [class]="transaction.type === 'income' ? 'finance-icon income-color' : 'finance-icon expense-color'"
+                                horizontalAlignment="center" verticalAlignment="center"></Label>
+                        </GridLayout>
+                        <StackLayout col="1" verticalAlignment="center">
+                            <Label [text]="transaction.title" class="transaction-name" textWrap="true"></Label>
+                            <Label [text]="transaction.category + ' · ' + formatDate(transaction.date)"
+                                class="metric-detail" textWrap="true"></Label>
+                        </StackLayout>
+                        <Label col="2"
+                            [text]="showBalance() ? (transaction.type === 'income' ? '+' : '−') + formatMoney(transaction.amount) : '••••'"
+                            [class]="transaction.type === 'income' ? 'transaction-value income-color' : 'transaction-value'"
+                            verticalAlignment="center"></Label>
+                        <Label col="3" [text]="icons['trash-2']" class="delete-icon"
+                            (tap)="removeTransaction(transaction.id)"></Label>
+                    </GridLayout>
+                    }
+                    <Label text="YOUR FINANCES. YOUR FUTURE." class="dashboard-footer"></Label>
+                </StackLayout>
+                }
+
+                <!-- ASSISTANT -->
+
+                @if (activeTab() === 'assistant') {
+
+                <StackLayout (loaded)="animateContent($event)">
+
+                    <!-- ASSISTANT HEADER -->
+
+                    <GridLayout columns="*,42">
+
+                        <StackLayout verticalAlignment="center">
+
+                            <Label text="PERSONAL INTELLIGENCE" class="eyebrow">
+                            </Label>
+
+                            <Label text="Your personal assistant" class="muted-text">
+                            </Label>
+
+                        </StackLayout>
+
+                        <Label col="1" [text]="icons['square-pen']" class="chat-new-button" (tap)="newConversation()">
+                        </Label>
+
+                    </GridLayout>
+
+                    <!-- NEURAL SPHERE -->
+
+                    <WebView src="~/assets/orb/sphere.html"
+                        [width]="voiceFullscreen() ? 340 : (assistantService.messages().length === 0 ? 270 : 160)"
+                        [height]="voiceFullscreen() ? 340 : (assistantService.messages().length === 0 ? 270 : 160)"
+                        horizontalAlignment="center" class="neural-sphere" (loaded)="prepareSphere($event)"
+                        (loadFinished)="sphereLoaded($event)">
+                    </WebView>
+                    @if (voiceFullscreen()) {
+
+                    <StackLayout class="live-voice-interface">
+
+                        <Label text="AURA LIVE INTELLIGENCE" class="live-voice-heading">
+                        </Label>
+
+                        <Label [text]="liveVoiceStatus" class="live-voice-status" textWrap="true">
+                        </Label>
+
+                        <Label text="Your personal intelligence" class="live-voice-subtitle">
+                        </Label>
+
+                        <Label [text]="microphone.error()" class="neural-voice-error" textWrap="true">
+                        </Label>
+
+                        <StackLayout class="live-voice-controls">
+
+                            <Label [text]="icons['x']" class="live-end-button" horizontalAlignment="center"
+                                (tap)="closeVoiceMode()">
+                            </Label>
+
+                        </StackLayout>
+
+                        <Label text="End conversation" class="live-voice-subtitle">
+                        </Label>
+
+                    </StackLayout>
+
+                    }
+                    <!-- WELCOME STATE -->
+
+                    @if (assistantService.messages().length === 0) {
+
+                    <Label text="How can I help?" class="welcome-title">
+                    </Label>
+
+                    <Label text="Your world, intelligently connected." class="welcome-description" textWrap="true">
+                    </Label>
+
+                    <Label text="EXPLORE WITH AURA" class="chat-section-caption">
+                    </Label>
+
+                    @for (
+                    suggestion of chatSuggestions;
+                    track suggestion.title
+                    ) {
+
+                    <GridLayout columns="42,*,28" class="chat-suggestion" (tap)="askAura(suggestion.title)">
+
+                        <GridLayout col="0" class="chat-suggestion-icon-box">
+
+                            <Label [text]="icons[suggestion.icon]" class="chat-suggestion-icon">
+                            </Label>
+
+                        </GridLayout>
+
+                        <StackLayout col="1" verticalAlignment="center">
+
+                            <Label [text]="suggestion.title" class="chat-suggestion-title" textWrap="true">
+                            </Label>
+
+                            <Label [text]="suggestion.subtitle" class="muted-text" textWrap="true">
+                            </Label>
+
+                        </StackLayout>
+
+                        <Label col="2" [text]="icons['arrow-up-right']" class="chat-arrow">
+                        </Label>
+
+                    </GridLayout>
+
+                    }
+
+                    }
+
+                    <!-- CONVERSATION -->
+
+                    @if (assistantService.messages().length > 0) {
+
+                    <Label text="YOUR CONVERSATION" class="chat-section-caption"
+                        [visibility]="voiceFullscreen() ? 'collapse' : 'visible'">
+                    </Label>
+
+                    }
+
+                    @for (
+                    message of assistantService.messages();
+                    track message.id
+                    ) {
+
+
+
+                    <!-- USER MESSAGE -->
+
+                    @if (message.role === 'user') {
+
+                    <GridLayout columns="40,*" class="chat-message-row"
+                        [visibility]="voiceFullscreen() ? 'collapse' : 'visible'">
+
+                        <StackLayout col="1" class="chat-user-bubble">
+
+                            <Label [text]="message.content" class="chat-user-text" textWrap="true">
+                            </Label>
+
+                            <Label [text]="formatChatTime(message.date)" class="chat-time" textAlignment="right">
+                            </Label>
+
+                        </StackLayout>
+
+                    </GridLayout>
+                    }
+                    <!-- AURA RESPONSE -->
+
+                    @if (message.role === 'assistant') {
+
+                    <GridLayout columns="40,*" class="chat-message-row"
+                        [visibility]="voiceFullscreen() ? 'collapse' : 'visible'">
+
+                        <GridLayout col="0" width="30" height="30" verticalAlignment="top" horizontalAlignment="center"
+                            class="chat-aura-avatar">
+
+                            <Label [text]="icons['orbit']" fontFamily="lucide" fontSize="19" textAlignment="center"
+                                verticalAlignment="center" horizontalAlignment="center">
+                            </Label>
+
+                        </GridLayout>
+
+                        <StackLayout col="1" class="chat-aura-bubble">
+
+                            <Label text="AURA" class="chat-author">
+                            </Label>
+
+                            <!-- SMART MESSAGE CONTENT -->
+
+                            @for (
+                            block of parseMessage(message.content);
+                            track $index;
+                            let blockIndex = $index
+                            ) {
+
+                            @if (block.type === 'text') {
+
+                            <Label [text]="block.content" class="chat-response-text" textWrap="true">
+                            </Label>
+
+                            }
+
+                            @if (block.type === 'code') {
+
+                            <StackLayout class="smart-code-card">
+
+                                <!-- CODE HEADER -->
+
+                                <GridLayout columns="*,auto" class="smart-code-header">
+
+                                    <Label [text]="block.language" class="smart-code-language">
+                                    </Label>
+
+                                    <Label col="1" [text]="copiedMessage() ===
+                        message.id + '-' + blockIndex
+                            ? 'Copied'
+                            : 'Copy code'" class="smart-copy-label" (tap)="copyMessage(
+                        block.content,
+                        message.id + '-' + blockIndex
+                    )">
+                                    </Label>
+
+                                </GridLayout>
+
+                                <!-- CODE CONTENT -->
+
+                                <ScrollView orientation="horizontal">
+
+                                    <ScrollView orientation="horizontal">
+
+                                        <StackLayout class="smart-code-lines">
+
+                                            @for (line of block.content.split('\n'); track $index) {
+
+                                            <Label [text]="line || ' '" class="smart-code-line" textWrap="false">
+                                            </Label>
+
+                                            }
+
+                                        </StackLayout>
+
+                                    </ScrollView>
+
+                                </ScrollView>
+
+                            </StackLayout>
+
+                            }
+
+                            }
+
+                            <!-- MESSAGE ACTIONS -->
+
+                            <GridLayout columns="25,*,35,auto" class="smart-message-actions">
+
+                                <!-- COPY ICON -->
+
+                                <Label col="0" [text]="copiedMessage() === message.id
+            ? icons['check']
+            : icons['copy']" class="smart-action-icon" (tap)="copyMessage(message.content, message.id)">
+                                </Label>
+
+                                <!-- COPY RESPONSE -->
+
+                                <Label col="1" [text]="copiedMessage() === message.id
+            ? 'Copied'
+            : 'Copy response'" class="smart-copy-label" (tap)="copyMessage(message.content, message.id)">
+                                </Label>
+
+                                <!-- VOICE BUTTON -->
+
+                                <!-- NEURAL VOICE BUTTON -->
+
+                                <Label col="2" [text]="neuralVoice.speakingId() === message.id
+        ? (neuralVoice.loading()
+    ? icons['audio-lines']
+    : icons['square'])
+: icons['volume-2']" [class]="neuralVoice.speakingId() === message.id
+        ? 'smart-voice-icon voice-active'
+        : 'smart-voice-icon'" (tap)="speakMessage(message.content, message.id)">
+                                </Label>
+
+                                <!-- MESSAGE TIME -->
+
+                                <Label col="3" [text]="formatChatTime(message.date)" class="smart-message-time">
+                                </Label>
+
+                            </GridLayout>
+
+                        </StackLayout>
+
+                    </GridLayout>
+
+                    }
+
+                    }
+
+                    <!-- THINKING INDICATOR -->
+
+                    @if (assistantService.thinking()) {
+
+                    <GridLayout columns="35,*" class="chat-thinking-card">
+
+                        <ActivityIndicator col="0" busy="true" color="#A78BFA" width="24" height="24">
+                        </ActivityIndicator>
+
+                        <Label col="1" text="Aura is thinking..." class="muted-text" verticalAlignment="center">
+                        </Label>
+
+                    </GridLayout>
+
+                    }
+
+                </StackLayout>
+
+                }
+                <!-- PLANNER -->
+
+                @if (activeTab() === 'planner') {
+
+                <StackLayout (loaded)="animateContent($event)">
+
+                    <Label text="MAKE EVERY MOMENT COUNT" class="eyebrow">
+                    </Label>
+
+                    <Label text="Planner." class="dashboard-title">
+                    </Label>
+
+                    <Label text="Create space for what matters." class="muted-text">
+                    </Label>
+
+                    <!-- CALENDAR HEADER -->
+
+                    <GridLayout columns="*,40,40" class="calendar-header">
+
+                        <Label [text]="calendarMonth" textWrap="true" class="calendar-month">
+                        </Label>
+
+                        <Label col="1" [text]="icons['chevron-left']" class="calendar-arrow" (tap)="changeWeek(-1)">
+                        </Label>
+
+                        <Label col="2" [text]="icons['chevron-right']" class="calendar-arrow" (tap)="changeWeek(1)">
+                        </Label>
+
+                    </GridLayout>
+
+                    <!-- WEEK CALENDAR -->
+
+                    <GridLayout columns="*,*,*,*,*,*,*" class="week-calendar">
+
+                        @for (
+                        day of calendarDays;
+                        track day.date;
+                        let i = $index
+                        ) {
+
+                        <StackLayout [col]="i" class="calendar-day" [class.calendar-selected]="
+                        plannerService.selectedDate() === day.date
+                    " (tap)="selectCalendarDay(day.date)">
+
+                            <Label [text]="day.name" class="calendar-day-name">
+                            </Label>
+
+                            <Label [text]="day.day" class="calendar-day-number">
+                            </Label>
+
+                            <Label [text]="day.hasTasks ? '•' : ' '" class="calendar-dot">
+                            </Label>
+
+                        </StackLayout>
+
+                        }
+
+                    </GridLayout>
+
+                    <Label text="Back to today" class="calendar-today" (tap)="goToToday()">
+                    </Label>
+
+                    <!-- DAILY PROGRESS -->
+
+                    <StackLayout class="hero-card">
+
+                        <Label text="DAILY PROGRESS" class="accent-eyebrow">
+                        </Label>
+
+                        <GridLayout columns="*,auto">
+
+                            <Label [text]="plannerService.selectedProgress() + '%'" class="planner-progress-value">
+                            </Label>
+
+                            <Label col="1" [text]="icons['circle-check']" class="planner-progress-icon">
+                            </Label>
+
+                        </GridLayout>
+
+                        <Label [text]="selectedCompleted
+                    + ' of '
+                    + plannerService.selectedTasks().length
+                    + ' tasks completed'" class="muted-text">
+                        </Label>
+
+                        <GridLayout height="8" class="progress-track">
+
+                            <GridLayout horizontalAlignment="left" [width]="plannerService.selectedProgress() + '%'"
+                                [visibility]="plannerService.selectedProgress() > 0
+        ? 'visible' : 'collapse'" class="planner-progress-fill">
+                            </GridLayout>
+                        </GridLayout>
+
+                    </StackLayout>
+
+                    <!-- TASK HEADER -->
+
+                    <GridLayout columns="*,auto">
+
+                        <Label text="Your timeline" class="section-title">
+                        </Label>
+
+                        <Label col="1" [text]="icons['plus']" class="new-task-icon" (tap)="openTaskForm()">
+                        </Label>
+
+                    </GridLayout>
+
+                    <!-- NEW TASK FORM -->
+
+                    @if (showTaskForm()) {
+
+                    <StackLayout class="progress-card transaction-form">
+
+                        <GridLayout columns="*,auto">
+
+                            <Label text="New task" class="section-title form-title">
+                            </Label>
+
+                            <Label col="1" [text]="icons['x']" class="finance-icon" (tap)="closeTaskForm()">
+                            </Label>
+
+                        </GridLayout>
+
+                        <Label text="Task name" class="form-label">
+                        </Label>
+
+                        <TextField [(ngModel)]="taskTitle" hint="What do you want to do?" class="finance-input">
+                        </TextField>
+
+                        <Label text="Description (optional)" class="form-label">
+                        </Label>
+
+                        <TextField [(ngModel)]="taskDescription" hint="Add some details..." class="finance-input">
+                        </TextField>
+
+                        <Label text="Time (HH:mm)" class="form-label">
+                        </Label>
+
+                        <TextField [(ngModel)]="taskTime" hint="09:00" class="finance-input">
+                        </TextField>
+
+                        <Label text="Category" class="form-label">
+                        </Label>
+
+                        <WrapLayout>
+
+                            @for (
+                            category of taskCategories;
+                            track category
+                            ) {
+
+                            <Label [text]="category" class="category-chip" [class.category-selected]="
+                                taskCategory() === category
+                            " (tap)="taskCategory.set(category)">
+                            </Label>
+
+                            }
+
+                        </WrapLayout>
+
+                        <Label text="Priority" class="form-label">
+                        </Label>
+
+                        <GridLayout columns="*,*,*">
+
+                            @for (
+                            priority of taskPriorities;
+                            track priority;
+                            let i = $index
+                            ) {
+
+                            <Label [col]="i" [text]="priority" class="category-chip priority-chip"
+                                [class.category-selected]="
+                                taskPriority() === priority
+                            " (tap)="taskPriority.set(priority)">
+                            </Label>
+
+                            }
+
+                        </GridLayout>
+
+                        <Label text="Save task" class="primary-button save-transaction" (tap)="saveTask()">
+                        </Label>
+
+                        <Label text="Cancel" class="cancel-button" (tap)="closeTaskForm()">
+                        </Label>
+
+                    </StackLayout>
+
+                    }
+
+                    <!-- EMPTY STATE -->
+
+                    @if (
+                    plannerService.selectedTasks().length === 0
+                    ) {
+
+                    <StackLayout class="progress-card">
+
+                        <Label [text]="icons['calendar-check']" class="finance-empty-icon">
+                        </Label>
+
+                        <Label text="Your schedule is clear." class="empty-title">
+                        </Label>
+
+                        <Label text="Make room for new goals." class="profile-caption">
+                        </Label>
+
+                    </StackLayout>
+
+                    }
+
+                    <!-- TASK LIST -->
+
+                    @for (
+                    task of plannerService.selectedTasks();
+                    track task.id
+                    ) {
+
+                    <GridLayout columns="48,*" class="timeline-row">
+
+                        <Label [text]="task.time" class="timeline-time">
+                        </Label>
+
+                        <GridLayout col="1" columns="4,*,38,30" class="task-card">
+
+                            <GridLayout col="0" [backgroundColor]="
+                            getPriorityColor(task.priority)
+                        " borderRadius="2">
+                            </GridLayout>
+
+                            <StackLayout col="1" class="task-content">
+
+                                <Label [text]="task.title" class="task-name" [class.task-completed]="
+                                task.completed
+                            " textWrap="true">
+                                </Label>
+
+                                <Label [text]="task.category
+                                + ' · '
+                                + task.priority" class="metric-detail">
+                                </Label>
+
+                                @if (task.description) {
+
+                                <Label [text]="task.description" class="muted-text" textWrap="true">
+                                </Label>
+
+                                }
+
+                            </StackLayout>
+
+                            <Label col="2" [text]="task.completed
+                            ? icons['circle-check']
+                            : icons['circle']" class="task-check" [class.task-check-active]="
+                            task.completed
+                        " (tap)="toggleTask(task.id)">
+                            </Label>
+
+                            <Label col="3" [text]="icons['trash-2']" class="delete-icon" (tap)="removeTask(task.id)">
+                            </Label>
+
+                        </GridLayout>
+
+                    </GridLayout>
+
+                    }
+
+                    <Label text="+ New task" class="primary-button planner-add-button" (tap)="openTaskForm()">
+                    </Label>
+
+                    <Label text="PROGRESS, NOT PERFECTION." class="dashboard-footer">
+                    </Label>
+
+                </StackLayout>
+
+                }
+                <!-- PROFILE -->
+
+                @if (activeTab() === 'profile') {
+
+                <StackLayout (loaded)="animateContent($event)">
+
+                    <Label text="YOUR PERSONAL SPACE" class="eyebrow"></Label>
+
+                    <Label text="Profile." class="dashboard-title"></Label>
+
+                    <StackLayout class="progress-card">
+
+                        <Label text="TA" class="profile-avatar"></Label>
+
+                        <Label text="Tarek Akli" class="profile-name"></Label>
+
+                        <Label text="Aura member" class="profile-caption"></Label>
+
+                    </StackLayout>
+
+                    <Label text="Appearance" class="section-title"></Label>
+
+                    <GridLayout columns="32,*" class="suggestion-card" (tap)="toggleTheme()">
+
+                        <Label col="0" [text]="themeService.theme() === 'dark'
+            ? icons['moon']
+            : icons['sun']" class="appearance-icon">
+                        </Label>
+
+                        <Label col="1" [text]="themeService.theme() === 'dark'
+            ? 'Obsidian Dark'
+            : 'Porcelain Light'" verticalAlignment="center">
+                        </Label>
+
+                    </GridLayout>
+
+                    <Label text="Replay welcome screen" class="suggestion-card" (tap)="back()"></Label>
+                    <!-- PRIVACY & SECURITY -->
+
+                    <Label text="Privacy & Security" class="section-title">
+                    </Label>
+
+                    <StackLayout class="progress-card">
+
+                        <!-- SMART MEMORY -->
+
+                        <GridLayout columns="32,*,auto" class="privacy-row">
+
+                            <Label col="0" [text]="icons['brain']" class="privacy-icon">
+                            </Label>
+
+                            <StackLayout col="1">
+
+                                <Label text="Smart Memory" class="privacy-title">
+                                </Label>
+
+                                <Label text="Remember useful personal information." class="privacy-description"
+                                    textWrap="true">
+                                </Label>
+
+                            </StackLayout>
+
+                            <Switch col="2" [checked]="memoryService.enabled()" (checkedChange)="toggleSmartMemory()"
+                                class="privacy-switch">
+                            </Switch>
+
+                        </GridLayout>
+
+                        <StackLayout class="privacy-divider">
+                        </StackLayout>
+
+                        <!-- LOCAL STORAGE -->
+
+                        <GridLayout columns="32,*" class="privacy-row">
+
+                            <Label col="0" [text]="icons['shield-check']" class="privacy-icon green-icon">
+                            </Label>
+
+                            <StackLayout col="1">
+
+                                <Label text="Local Storage" class="privacy-title">
+                                </Label>
+
+                                <Label text="Memories and conversations are stored on this device."
+                                    class="privacy-description" textWrap="true">
+                                </Label>
+
+                            </StackLayout>
+
+                        </GridLayout>
+
+                        <StackLayout class="privacy-divider">
+                        </StackLayout>
+
+                        <!-- API SECURITY -->
+
+                        <GridLayout columns="32,*" class="privacy-row">
+
+                            <Label col="0" [text]="icons['lock']" class="privacy-icon">
+                            </Label>
+
+                            <StackLayout col="1">
+
+                                <Label text="API Key Protection" class="privacy-title">
+                                </Label>
+
+                                <Label text="API credentials are managed by the backend." class="privacy-description"
+                                    textWrap="true">
+                                </Label>
+
+                            </StackLayout>
+
+                        </GridLayout>
+
+                    </StackLayout>
+
+                    <!-- DATA MANAGEMENT -->
+
+                    <Label text="Data Management" class="section-title">
+                    </Label>
+
+                    <StackLayout class="progress-card">
+
+                        <GridLayout columns="32,*,24" class="privacy-row" (tap)="clearSavedMemories()">
+
+                            <Label col="0" [text]="icons['brain']" class="privacy-danger-icon">
+                            </Label>
+
+                            <StackLayout col="1">
+
+                                <Label text="Clear saved memories" class="privacy-danger-title">
+                                </Label>
+
+                                <Label [text]="memoryService.memories().length + ' saved memories'"
+                                    class="privacy-description">
+                                </Label>
+
+                            </StackLayout>
+
+                            <Label col="2" [text]="icons['chevron-right']" class="privacy-chevron">
+                            </Label>
+
+                        </GridLayout>
+
+                        <StackLayout class="privacy-divider">
+                        </StackLayout>
+
+                        <GridLayout columns="32,*,24" class="privacy-row" (tap)="clearAllConversations()">
+
+                            <Label col="0" [text]="icons['trash-2']" class="privacy-danger-icon">
+                            </Label>
+
+                            <StackLayout col="1">
+
+                                <Label text="Clear conversation history" class="privacy-danger-title" textWrap="true">
+                                </Label>
+
+                                <Label text="Delete current and archived chats." class="privacy-description"
+                                    textWrap="true">
+                                </Label>
+
+                            </StackLayout>
+
+                            <Label col="2" [text]="icons['chevron-right']" class="privacy-chevron">
+                            </Label>
+
+                        </GridLayout>
+
+                    </StackLayout>
+
+                    <Label
+                        text="Messages and relevant context may be processed by Google Gemini. Local storage is not currently encrypted."
+                        class="privacy-notice" textWrap="true">
+                    </Label>
+                    <Label text="About Aura" class="section-title"></Label>
+
+                    <StackLayout class="progress-card">
+
+                        <Label text="AURA — Version 1.0" class="card-title"></Label>
+
+                        <Label text="INF1083 • Final Project" class="muted-text"></Label>
+
+                        <Label text="Collège Boréal" class="muted-text"></Label>
+
+                        <Label text="300155086" class="muted-text"></Label>
+
+                    </StackLayout>
+
+                </StackLayout>
+
+                }
+
+                <!-- FOCUS -->
+
+                @if (activeTab() === 'focus') {
+
+                <StackLayout (loaded)="animateContent($event)">
+
+                    <Label text="FIND YOUR FLOW" class="eyebrow">
+                    </Label>
+
+                    <Label text="Focus." class="dashboard-title">
+                    </Label>
+
+                    <Label text="Make space for deep work." class="muted-text">
+                    </Label>
+
+                    <!-- FOCUS MODES -->
+
+                    <GridLayout columns="*,*,*" class="focus-modes">
+
+                        @for (mode of focusModes; track mode.id; let i = $index) {
+
+                        <Label [col]="i" [text]="mode.label" class="focus-mode-chip"
+                            [class.focus-mode-selected]="focusService.mode() === mode.id"
+                            (tap)="selectFocusMode(mode.id)">
+                        </Label>
+
+                        }
+
+                    </GridLayout>
+
+                    <!-- ANIMATED TIMER -->
+
+                    <GridLayout width="300" height="300" horizontalAlignment="center">
+
+                        <WebView src="~/assets/focus/ring.html" width="300" height="300"
+                            isUserInteractionEnabled="false" (loaded)="prepareFocusRing($event)"
+                            (loadFinished)="focusRingLoaded($event)" (unloaded)="focusRingUnloaded()">
+                        </WebView>
+
+                        <StackLayout verticalAlignment="center" horizontalAlignment="center"
+                            isUserInteractionEnabled="false">
+
+                            <Label [text]="focusService.formattedTime()" class="focus-timer-value">
+                            </Label>
+
+                            <Label [text]="focusService.mode() === 'focus'
+                        ? 'DEEP WORK'
+                        : 'REST & RESET'" class="focus-timer-caption">
+                            </Label>
+
+                        </StackLayout>
+
+                    </GridLayout>
+
+                    <!-- STATUS -->
+
+                    <Label [text]="focusStatus" class="focus-status">
+                    </Label>
+
+                    <Label text="One task. No distractions." class="profile-caption">
+                    </Label>
+
+                    <!-- CONTROLS -->
+
+                    <GridLayout columns="60,90,60" horizontalAlignment="center" class="focus-controls">
+
+                        <Label col="0" [text]="icons['rotate-ccw']" class="focus-control" (tap)="resetFocus()">
+                        </Label>
+
+                        <Label col="1" [text]="focusService.running()
+                    ? icons['pause']
+                    : icons['play']" class="focus-play" (tap)="toggleFocus()">
+                        </Label>
+
+                        <Label col="2" [text]="icons['skip-forward']" class="focus-control" (tap)="nextFocusMode()">
+                        </Label>
+
+                    </GridLayout>
+
+                    <!-- STATISTICS -->
+
+                    <Label text="Today's performance" class="section-title">
+                    </Label>
+
+                    <GridLayout columns="*,*" rows="145">
+
+                        <StackLayout col="0" class="metric-card">
+
+                            <Label [text]="icons['timer']" class="metric-icon">
+                            </Label>
+
+                            <Label [text]="focusService.focusedMinutes() + ' min'" class="metric-value">
+                            </Label>
+
+                            <Label text="Time focused" class="muted-text">
+                            </Label>
+
+                        </StackLayout>
+
+                        <StackLayout col="1" class="metric-card">
+
+                            <Label [text]="icons['target']" class="metric-icon green-icon">
+                            </Label>
+
+                            <Label [text]="focusService.sessionsCompleted()" class="metric-value">
+                            </Label>
+
+                            <Label text="Sessions completed" class="muted-text" textWrap="true">
+                            </Label>
+
+                        </StackLayout>
+
+                    </GridLayout>
+
+                    <Label text="Back to home" class="suggestion-card focus-back" (tap)="selectTab('home')">
+                    </Label>
+
+                    <Label text="BE PRESENT. BE PRODUCTIVE." class="dashboard-footer">
+                    </Label>
+
+                </StackLayout>
+
+                }
+
+
+            </StackLayout>
+
+        </ScrollView>
+        <!-- FIXED CHAT COMPOSER -->
+
+        @if (activeTab() === 'assistant') {
+
+        <StackLayout row="2" class="fixed-chat-panel" [visibility]="voiceFullscreen() ? 'collapse' : 'visible'">
+            <!-- ENGINE STATUS -->
+
+            <Label [text]="assistantService.thinking()
+                ? '● Processing your request'
+                : assistantService.engine() === 'gemini'
+                    ? '● Gemini Intelligence'
+                    : '● Local Intelligence'" [class]="assistantService.thinking()
+                ? 'chat-status status-thinking'
+                : assistantService.engine() === 'gemini'
+                    ? 'chat-status status-gemini'
+                    : 'chat-status status-local'">
+            </Label>
+
+            <!-- MESSAGE INPUT -->
+
+            <!-- MICROPHONE STATUS -->
+
+            @if (microphone.listening()) {
+
+            <Label text="Aura is listening..." class="microphone-status">
+            </Label>
+
+            <Label [text]="microphone.transcript() || 'Speak now...'" class="microphone-transcript" textWrap="true">
+            </Label>
+
+            }
+
+            @if (microphone.processing()) {
+
+            <Label text="Transcribing your voice..." class="microphone-status">
+            </Label>
+
+            }
+
+            @if (microphone.error()) {
+
+            <Label [text]="microphone.error()" class="neural-voice-error" textWrap="true">
+            </Label>
+
+            }
+
+            <!-- MESSAGE INPUT -->
+
+            <GridLayout columns="*,42,48" class="fixed-chat-composer">
+
+                <!-- CHAT INPUT -->
+
+                <TextField col="0" [(ngModel)]="chatInput" hint="Ask Aura anything..." class="aura-composer-input"
+                    (returnPress)="sendChat()">
+                </TextField>
+
+                <!-- MICROPHONE -->
+
+                <Label col="1" [text]="microphone.listening()
+            ? icons['mic-off']
+            : icons['mic']" [class]="microphone.listening()
+            ? 'microphone-button composer-mic microphone-active'
+            : 'microphone-button composer-mic'" (tap)="toggleMicrophone()">
+                </Label>
+
+                <!-- SEND OR LIVE VOICE -->
+
+                @if (chatInput.trim().length > 0) {
+
+                <Label col="2" [text]="icons['arrow-up']" class="chat-send-button" (tap)="sendChat()">
+                </Label>
+
+                } @else {
+
+                <Label col="2" [text]="icons['audio-lines']" class="chat-send-button"
+                    accessibilityLabel="Start Live Voice" (tap)="openVoiceMode()">
+                </Label>
+
+                }
+
+            </GridLayout>
+            <Label text="Messages and recent conversation context may be sent to Gemini." class="fixed-chat-privacy"
+                textWrap="true">
+            </Label>
+
+        </StackLayout>
+        <!-- NEURAL VOICE STATUS -->
+
+        @if (neuralVoice.loading()) {
+
+        <Label text="Generating neural voice..." class="neural-voice-status">
+        </Label>
+
+        }
+
+        @if (neuralVoice.speaking()) {
+
+        <Label text="Aura is speaking..." class="neural-voice-status">
+        </Label>
+
+        }
+
+        @if (neuralVoice.error()) {
+
+        <Label [text]="neuralVoice.error()" class="neural-voice-error" textWrap="true">
+        </Label>
+
+        }
+        }
+        <!-- BOTTOM NAVIGATION -->
+
+        <GridLayout row="3" columns="*,*,*,*,*" class="bottom-nav"
+            [visibility]="voiceFullscreen() ? 'collapse' : 'visible'">
+
+            @for (tab of tabs; track tab.id; let i = $index) {
+
+            <StackLayout [col]="i" class="nav-item" [class.nav-active]="activeTab() === tab.id"
+                (tap)="selectTab(tab.id)">
+
+                <Label [text]="tab.icon" [class]="tab.id === 'assistant'
+                                ? 'nav-icon nav-center'
+                                : 'nav-icon'"></Label>
+
+                <Label [text]="tab.label" class="nav-label"></Label>
+
+            </StackLayout>
+
+            }
+
+        </GridLayout>
+
+    </GridLayout>
+
+    }
+    <!-- CONVERSATION SIDE DRAWER -->
+
+    @if (started() && drawerOpen() && !voiceFullscreen()) {
+
+    <GridLayout row="0" columns="*,70" class="drawer-overlay">
+
+        <!-- CLOSE AREA -->
+
+        <GridLayout colSpan="2" class="drawer-backdrop" (tap)="closeDrawer()">
+        </GridLayout>
+
+        <!-- DRAWER PANEL -->
+
+        <GridLayout col="0" rows="auto,auto,auto,*,auto" class="conversation-drawer"
+            (loaded)="animateDrawer($any($event))">
+
+            <!-- HEADER -->
+
+            <GridLayout row="0" columns="*,40" class="drawer-header">
+
+                <Label text="aura." class="drawer-logo">
+                </Label>
+
+                <Label col="1" [text]="icons['x']" class="drawer-close" (tap)="closeDrawer()">
+                </Label>
+
+            </GridLayout>
+
+            <!-- SEARCH -->
+
+            <TextField row="1" hint="Search conversations..." [ngModel]="archiveSearch()"
+                (ngModelChange)="updateArchiveSearch($event)" class="drawer-search">
+            </TextField>
+
+            <!-- NEW CONVERSATION -->
+
+            <GridLayout row="2" columns="32,*" class="drawer-new-chat" (tap)="newConversation()">
+
+                <Label [text]="icons['square-pen']" class="drawer-icon">
+                </Label>
+
+                <Label col="1" text="New conversation" class="drawer-new-title">
+                </Label>
+
+            </GridLayout>
+
+            <!-- CONVERSATION HISTORY -->
+
+            <ScrollView row="3" scrollBarIndicatorVisible="false">
+
+                <StackLayout>
+
+                    <Label text="YOUR CONVERSATIONS" class="drawer-section-title">
+                    </Label>
+
+                    @for (
+                    conversation of filteredConversations;
+                    track conversation.id
+                    ) {
+
+                    <StackLayout class="drawer-conversation" (tap)="openConversation(conversation.id)">
+
+                        <Label [text]="conversation.title" class="drawer-conversation-title" textWrap="true">
+                        </Label>
+
+                        <Label [text]="conversation.updatedAt.slice(0, 10)" class="drawer-conversation-date">
+                        </Label>
+
+                    </StackLayout>
+
+                    } @empty {
+
+                    <Label text="No conversations found" class="drawer-empty" textWrap="true">
+                    </Label>
+
+                    }
+
+                </StackLayout>
+
+            </ScrollView>
+
+            <!-- DRAWER FOOTER -->
+
+            <StackLayout row="4" class="drawer-footer">
+
+                <Label text="AURA INTELLIGENCE" class="drawer-section-title">
+                </Label>
+
+                <Label text="Your intelligence. Your history." class="drawer-conversation-date">
+                </Label>
+
+            </StackLayout>
+
+        </GridLayout>
+
+    </GridLayout>
+
+    }
+</GridLayout>
