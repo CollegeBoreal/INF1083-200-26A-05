@@ -1,6 +1,12 @@
 {
   "name": "b300150411",
   "version": "0.0.0",
+  "description": "Projet d'introduction à Angular pour le laboratoire INF1083.",
+  "private": true,
+  "packageManager": "npm@11.20.0",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || ^26.0.0"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -8,8 +14,6 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
-  "private": true,
-  "packageManager": "npm@11.20.0",
   "dependencies": {
     "@angular/common": "^22.2.0",
     "@angular/compiler": "^22.2.0",

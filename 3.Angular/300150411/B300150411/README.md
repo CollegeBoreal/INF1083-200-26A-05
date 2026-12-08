@@ -1,40 +1,32 @@
+# B300150411 — Projet Angular INF1083
 
-# Car Rental Application
+Application pédagogique en français pour pratiquer les composants Angular, le data binding,
+les événements, les directives, le routage et un appel HTTP vers une API REST publique.
 
-**Student:** Bourhane Kessouri  
-**Student ID:** 300150411
+## Lancer sous Windows PowerShell
 
-## Project Description
+Depuis la racine du dépôt GitHub, exécute :
 
-This project is a car rental booking application.
+```powershell
+cd 3.Angular/300150411/B300150411
+node --version
+npm.cmd ci
+npm.cmd start
+```
 
-Users can enter their personal information and select a vehicle for their reservation.
+Ouvre ensuite <http://localhost:4200/>. Pour arrêter le serveur, appuie sur **Ctrl+C**.
+`npm.cmd ci` installe les versions verrouillées dans `package-lock.json`; il n’est pas nécessaire d’installer Angular CLI globalement.
 
-## Features
+## Construire l’application
 
-- Full name
-- Email address
-- Username
-- Phone number
-- Car type selection
-- Pick-up location
-- Pick-up date
-- Return date
-- Additional insurance
-- Booking form validation
+```powershell
+npm.cmd run build
+```
 
-## Technologies Used
+Les fichiers générés sont placés dans `dist/`.
 
-- Angular
-- TypeScript
-- HTML
-- CSS
-- Reactive Forms
+## Prérequis
 
-## How to Run
-
-1. Open the project folder.
-2. Open the terminal.
-3. Run `npm install`.
-4. Run `npm start`.
-5. Open http://localhost:4200 in your browser.
+Angular 22 prend en charge Node.js `^22.22.3`, `^24.15.0` ou `^26.0.0`.
+Le projet a été préparé avec Node.js 26.13.1, npm 11.20.0 et Angular CLI 22.2.7.
+La page **Exemples Angular** appelle JSONPlaceholder et nécessite une connexion Internet; l’accueil reste disponible hors ligne.
