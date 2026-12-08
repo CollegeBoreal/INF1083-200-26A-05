@@ -1,8 +1,8 @@
 # MovieApp – Application mobile de films
 
 **Cours :** INF1083 – Angular et NativeScript  
-**Étudiant :** 300157301  
-**Projet :** MovieApp
+**Étudiant :**MEHANI ABDENOUR 300157301  
+**7.Projets :** MovieApp
 
 ## 1. Présentation du projet
 
@@ -32,15 +32,18 @@ Les informations des films sont enregistrées directement dans le projet sous fo
 
 ### Page d'accueil
 
-![Page d'accueil](images/accueil.png)
+<img width="672" height="1477" alt="acceuil" src="https://github.com/user-attachments/assets/e181b87b-d0b4-4b31-bcd3-6e02c5fedd67" />
+
 
 ### Page de recherche
 
-![Page de recherche](images/recherche.png)
+<img width="670" height="1504" alt="recherche" src="https://github.com/user-attachments/assets/81e35d74-8581-4c6e-ba42-8109c58e5d21" />
+
 
 ### Page des favoris
 
-![Page des favoris](images/favoris.png)
+<img width="672" height="1500" alt="favoris" src="https://github.com/user-attachments/assets/20025811-f3ff-4e05-b1aa-756638469fdb" />
+
 
 *Les images présentées sont des maquettes illustratives de l'interface.*
 
