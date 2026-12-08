@@ -1,0 +1,14 @@
+<header>
+  <h1>🚗 {{ nomApp }}</h1>
+  <nav>
+    <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+    <a routerLink="/vehicules" routerLinkActive="actif">Véhicules</a>
+    <a routerLink="/contact" routerLinkActive="actif">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer>{{ auteur }} — INF1083</footer>

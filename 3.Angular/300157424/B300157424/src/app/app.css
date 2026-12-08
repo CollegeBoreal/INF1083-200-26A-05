@@ -1,0 +1,25 @@
+header {
+  background: #1e3a5f;
+  color: white;
+  padding: 16px 24px;
+}
+nav a {
+  color: #cfe0f5;
+  margin-right: 16px;
+  text-decoration: none;
+  font-weight: bold;
+}
+nav a.actif {
+  color: #ffc107;
+  border-bottom: 2px solid #ffc107;
+}
+main {
+  padding: 24px;
+  min-height: 60vh;
+}
+footer {
+  text-align: center;
+  padding: 12px;
+  color: #666;
+  border-top: 1px solid #ddd;
+}

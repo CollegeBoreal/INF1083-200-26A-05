@@ -1,0 +1,18 @@
+<h2>🚘 Modèles de véhicules (API REST)</h2>
+<p>Choisissez une marque pour charger ses modèles depuis l'API de la NHTSA :</p>
+
+@for (marque of marques; track marque) {
+  <button (click)="charger(marque)">{{ marque.toUpperCase() }}</button>
+}
+
+@if (chargement()) {
+  <p>Chargement...</p>
+} @else if (modeles().length > 0) {
+  <h3>Modèles {{ marqueChoisie().toUpperCase() }} ({{ modeles().length }})</h3>
+  <table>
+    <tr><th>Marque</th><th>Modèle</th></tr>
+    @for (m of modeles(); track m.Model_Name) {
+      <tr><td>{{ m.Make_Name }}</td><td>{{ m.Model_Name }}</td></tr>
+    }
+  </table>
+}

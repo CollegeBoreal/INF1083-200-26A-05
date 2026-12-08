@@ -1,0 +1,18 @@
+<h2>{{ titre }}</h2>
+<p>Propriétaire : <strong>{{ proprietaire }}</strong></p>
+
+<button (click)="saluer()">Dire bonjour</button>
+<button (click)="basculerOuverture()">Ouvrir / Fermer le garage</button>
+
+@if (ouvert) {
+  <p class="ouvert">🟢 Le garage est ouvert</p>
+} @else {
+  <p class="ferme">🔴 Le garage est fermé</p>
+}
+
+<h3>Nos services</h3>
+<ul>
+  @for (service of services; track service) {
+    <li>🔧 {{ service }}</li>
+  }
+</ul>

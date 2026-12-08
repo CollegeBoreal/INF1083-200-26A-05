@@ -1,0 +1,12 @@
+button {
+  margin: 4px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #ffc107;
+  font-weight: bold;
+  cursor: pointer;
+}
+table { border-collapse: collapse; margin-top: 12px; background: white; }
+th, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }
+th { background: #1e3a5f; color: white; }
