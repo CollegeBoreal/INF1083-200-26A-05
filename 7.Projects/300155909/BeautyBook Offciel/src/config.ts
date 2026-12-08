@@ -1,1 +1,2 @@
-export const API_BASE_URL = 'http://10.7.236.193:3000';
+
+export const API_BASE = 'http://10.7.236.231:3000';
