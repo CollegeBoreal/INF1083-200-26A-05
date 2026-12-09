@@ -1,36 +1,117 @@
-# World Explorer – Projet mobile
+# 🌍 World Explorer – Projet mobile
 
-**Étudiante :** Hana Rekhila
-**Matricule :** 300155466
-**Cours :** INF1083 – Développement d'applications
+## Informations générales
 
-## Présentation du projet
+- Étudiante : Hana Rekhila
+- Matricule : 300155466
+- Cours : INF1083 – Développement d'applications
+- Session : Automne 2026
 
-World Explorer est une application mobile qui permet
-de rechercher et de découvrir les pays du monde.
+## 1. Présentation du projet
 
-## Technologies utilisées
+World Explorer est une application mobile éducative permettant de découvrir les pays du monde, leurs drapeaux, leurs capitales et leurs continents.
 
-- NativeScript Angular
+L'objectif est de faciliter la découverte des pays grâce à une interface simple et intuitive.
+
+## 2. Technologies utilisées
+
+- NativeScript
+- Angular
 - TypeScript
-- RxJS
-- HttpClient
+- HTML et CSS
+- Visual Studio Code
+- Android Emulator
+- GitHub
 
-## Template
+## 3. Template utilisé
 
-Drawer Navigation
+`@nativescript/template-drawer-navigation-ng`
 
-## Pages de l'application
+Ce template permet de créer une application avec un menu de navigation latéral et plusieurs pages.
 
-- Accueil
-- Recherche de pays
-- Détails des pays
+## 4. Plugins et bibliothèques utilisés
 
-## API
+- `nativescript-ui-sidedrawer` : menu de navigation.
+- `@nativescript/core` : fonctionnalités natives et requêtes HTTP.
+- `@nativescript/angular` : intégration avec Angular.
 
-REST Countries : https://restcountries.com/
+## 5. Création du projet
 
-## Captures d'écran
+```bash
+ns create world-explorer --template @nativescript/template-drawer-navigation-ng
+cd world-explorer
+ns run android
+```
 
-Les captures seront ajoutées après le développement
-de l'application.
+## 6. Présentation des pages
+
+### Page 1 – Accueil
+
+La page d'accueil présente le nom de l'application, son objectif et un bouton pour accéder au menu.
+
+![Accueil](images/accueil.png)
+
+### Menu de navigation
+
+Le menu latéral permet de naviguer entre les différentes pages de l'application.
+
+![Menu](images/menu.png)
+
+### Page 2 – Les pays du monde
+
+Cette page est conçue pour afficher les pays, leurs drapeaux et leurs continents.
+
+Le chargement des données reste à corriger.
+
+### Page 3 – Détails des pays
+
+Cette page est conçue pour présenter les informations géographiques des pays, notamment leurs capitales et leurs régions.
+
+La validation de cette page reste à terminer.
+
+## 7. Accès aux données externes
+
+Le projet utilise une source de données externe au format JSON.
+
+Source utilisée :
+
+https://raw.githubusercontent.com/mledoze/countries/master/countries.json
+
+Les données contiennent notamment :
+
+- Le nom des pays.
+- Les capitales.
+- Les régions.
+- Les codes des pays.
+
+La connexion à cette source a été testée avec succès depuis Chrome sur l'émulateur Android.
+
+![Test API](images/test-api-emulateur.png)
+
+## 8. Tests réalisés
+
+| Test | Résultat |
+|---|---|
+| Création du projet | Réussi |
+| Compilation Android | Réussi |
+| Installation sur l'émulateur | Réussi |
+| Affichage de l'accueil | Réussi |
+| Menu de navigation | Réussi |
+| Connexion Internet | Réussi |
+| Accès aux données JSON depuis Chrome | Réussi |
+| Chargement des pays dans l'application | À corriger |
+| Validation de la troisième page | À terminer |
+
+## 9. Conclusion
+
+Ce projet m'a permis de découvrir le développement d'une application mobile avec NativeScript et Angular.
+
+J'ai appris à créer une interface mobile, à utiliser un menu de navigation, à travailler avec un émulateur Android et à accéder à des données externes au format JSON.
+
+## 10. Références
+
+- https://nativescript.org/
+- https://angular.dev/
+- https://market.nativescript.org/
+- https://github.com/mledoze/countries
+
