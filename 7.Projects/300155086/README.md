@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="b300155086/images/aura-banner.svg" alt="AURA — Personal Intelligence" width="100%" />
+<img src="images/aura-banner.svg" alt="AURA — Personal Intelligence" width="100%" />
 
 # AURA — Personal Intelligence
 
@@ -36,7 +36,7 @@ Quatre planches de présentation illustrent les douze écrans d'AURA. Les visuel
 ### 01 — Visual Experience
 
 <div align="center">
-  <img src="b300155086/images/interface-banner-1.png" alt="AURA — Welcome, Obsidian Dark et Porcelain Light" width="100%" />
+  <img src="images/interface-banner-1.png" alt="AURA — Welcome, Obsidian Dark et Porcelain Light" width="100%" />
 </div>
 
 Écran de bienvenue, tableau de bord sombre et tableau de bord clair : une expérience cohérente dans les deux thèmes.
@@ -44,7 +44,7 @@ Quatre planches de présentation illustrent les douze écrans d'AURA. Les visuel
 ### 02 — Personal Intelligence
 
 <div align="center">
-  <img src="b300155086/images/interface-banner-2.png" alt="AURA — Assistant, Live Voice et historique des conversations" width="100%" />
+  <img src="images/interface-banner-2.png" alt="AURA — Assistant, Live Voice et historique des conversations" width="100%" />
 </div>
 
 Assistant conversationnel, interaction vocale avec sphère animée et historique consultable des conversations.
@@ -52,7 +52,7 @@ Assistant conversationnel, interaction vocale avec sphère animée et historique
 ### 03 — Everyday Essentials
 
 <div align="center">
-  <img src="b300155086/images/interface-banner-3.png" alt="AURA — Finance, Weather, Planner et Focus" width="100%" />
+  <img src="images/interface-banner-3.png" alt="AURA — Finance, Weather, Planner et Focus" width="100%" />
 </div>
 
 Gestion des finances, météo de Toronto, planification des tâches et minuteur de concentration réunis dans une seule application.
@@ -60,7 +60,7 @@ Gestion des finances, météo de Toronto, planification des tâches et minuteur 
 ### 04 — Profile & Security
 
 <div align="center">
-  <img src="b300155086/images/interface-banner-4.png" alt="AURA — Profile, Privacy and Security" width="100%" />
+  <img src="images/interface-banner-4.png" alt="AURA — Profile, Privacy and Security" width="100%" />
 </div>
 
 Personnalisation de l'apparence, activation de Smart Memory, gestion des souvenirs et suppression de l'historique local.
