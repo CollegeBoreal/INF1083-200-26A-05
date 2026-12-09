@@ -1,12 +1,12 @@
-<div align="center">
+﻿<div align="center">
 
-<img src="images/aura-banner.svg" alt="AURA — Personal Intelligence" width="100%" />
+<img src="b300155086/images/aura-banner.svg" alt="AURA â€” Personal Intelligence" width="100%" />
 
-# AURA — Personal Intelligence
+# AURA â€” Personal Intelligence
 
 **Your world. In harmony.**
 
-Un assistant personnel mobile qui réunit intelligence artificielle, finances, organisation et productivité dans une expérience unifiée.
+Un assistant personnel mobile qui rÃ©unit intelligence artificielle, finances, organisation et productivitÃ© dans une expÃ©rience unifiÃ©e.
 
 ![NativeScript](https://img.shields.io/badge/NativeScript-20232A?logo=nativescript&logoColor=C4B5FD)
 ![Angular](https://img.shields.io/badge/Angular-20232A?logo=angular&logoColor=C4B5FD)
@@ -15,82 +15,82 @@ Un assistant personnel mobile qui réunit intelligence artificielle, finances, o
 ![Android](https://img.shields.io/badge/Android-20232A?logo=android&logoColor=C4B5FD)
 ![Version](https://img.shields.io/badge/Version-1.0-7955B8)
 
-**Tarek Akli · 300155086 · INF1083 · Collège Boréal**
+**Tarek Akli Â· 300155086 Â· INF1083 Â· CollÃ¨ge BorÃ©al**
 
-[Présentation](#présentation) · [Interfaces](#interfaces) · [Architecture](#architecture) · [Installation](#installation) · [Limites](#limites-et-perspectives)
+[PrÃ©sentation](#prÃ©sentation) Â· [Interfaces](#interfaces) Â· [Architecture](#architecture) Â· [Installation](#installation) Â· [Limites](#limites-et-perspectives)
 
 </div>
 
 ---
 
-## Présentation
+## PrÃ©sentation
 
-AURA est une application mobile développée dans le cadre du projet final INF1083. Elle centralise plusieurs besoins du quotidien : consulter la météo, gérer ses finances, planifier ses tâches, se concentrer et dialoguer avec un assistant intelligent.
+AURA est une application mobile dÃ©veloppÃ©e dans le cadre du projet final INF1083. Elle centralise plusieurs besoins du quotidien : consulter la mÃ©tÃ©o, gÃ©rer ses finances, planifier ses tÃ¢ches, se concentrer et dialoguer avec un assistant intelligent.
 
-Le projet associe une interface NativeScript Angular à un serveur Express qui communique avec Google Gemini. Certaines fonctionnalités sont traitées localement, sans solliciter le modèle génératif.
+Le projet associe une interface NativeScript Angular Ã  un serveur Express qui communique avec Google Gemini. Certaines fonctionnalitÃ©s sont traitÃ©es localement, sans solliciter le modÃ¨le gÃ©nÃ©ratif.
 
 ## Interfaces
 
-Quatre planches de présentation illustrent les douze écrans d'AURA. Les visuels promotionnels sont réalisés à partir des captures de l'application, avec des cadres de smartphones et une identité graphique commune.
+Quatre planches de prÃ©sentation illustrent les douze Ã©crans d'AURA. Les visuels promotionnels sont rÃ©alisÃ©s Ã  partir des captures de l'application, avec des cadres de smartphones et une identitÃ© graphique commune.
 
-### 01 — Visual Experience
+### 01 â€” Visual Experience
 
 <div align="center">
-  <img src="images/interface-banner-1.png" alt="AURA — Welcome, Obsidian Dark et Porcelain Light" width="100%" />
+  <img src="b300155086/images/interface-banner-1.png" alt="AURA â€” Welcome, Obsidian Dark et Porcelain Light" width="100%" />
 </div>
 
-Écran de bienvenue, tableau de bord sombre et tableau de bord clair : une expérience cohérente dans les deux thèmes.
+Ã‰cran de bienvenue, tableau de bord sombre et tableau de bord clair : une expÃ©rience cohÃ©rente dans les deux thÃ¨mes.
 
-### 02 — Personal Intelligence
+### 02 â€” Personal Intelligence
 
 <div align="center">
-  <img src="images/interface-banner-2.png" alt="AURA — Assistant, Live Voice et historique des conversations" width="100%" />
+  <img src="b300155086/images/interface-banner-2.png" alt="AURA â€” Assistant, Live Voice et historique des conversations" width="100%" />
 </div>
 
-Assistant conversationnel, interaction vocale avec sphère animée et historique consultable des conversations.
+Assistant conversationnel, interaction vocale avec sphÃ¨re animÃ©e et historique consultable des conversations.
 
-### 03 — Everyday Essentials
+### 03 â€” Everyday Essentials
 
 <div align="center">
-  <img src="images/interface-banner-3.png" alt="AURA — Finance, Weather, Planner et Focus" width="100%" />
+  <img src="b300155086/images/interface-banner-3.png" alt="AURA â€” Finance, Weather, Planner et Focus" width="100%" />
 </div>
 
-Gestion des finances, météo de Toronto, planification des tâches et minuteur de concentration réunis dans une seule application.
+Gestion des finances, mÃ©tÃ©o de Toronto, planification des tÃ¢ches et minuteur de concentration rÃ©unis dans une seule application.
 
-### 04 — Profile & Security
+### 04 â€” Profile & Security
 
 <div align="center">
-  <img src="images/interface-banner-4.png" alt="AURA — Profile, Privacy and Security" width="100%" />
+  <img src="b300155086/images/interface-banner-4.png" alt="AURA â€” Profile, Privacy and Security" width="100%" />
 </div>
 
 Personnalisation de l'apparence, activation de Smart Memory, gestion des souvenirs et suppression de l'historique local.
 
-> Les bannières sont des montages promotionnels générés à partir des captures fournies ; de légères différences graphiques peuvent exister par rapport à l'application. La météo est configurée pour Toronto et le profil ne constitue pas un système de comptes authentifiés.
+> Les banniÃ¨res sont des montages promotionnels gÃ©nÃ©rÃ©s Ã  partir des captures fournies ; de lÃ©gÃ¨res diffÃ©rences graphiques peuvent exister par rapport Ã  l'application. La mÃ©tÃ©o est configurÃ©e pour Toronto et le profil ne constitue pas un systÃ¨me de comptes authentifiÃ©s.
 
-## Fonctionnalités
+## FonctionnalitÃ©s
 
-| Module | Fonctionnalités |
+| Module | FonctionnalitÃ©s |
 | :--- | :--- |
-| Dashboard | Vue synthétique des finances, de la météo, des tâches et du focus |
-| Finance | Revenus, dépenses, solde et stockage local |
-| Aura Assistant | Conversations Gemini, réponses locales, copie des réponses et historique |
-| Live Voice | Synthèse vocale Gemini Sulafat, solution de secours Android, reconnaissance vocale et sphère animée |
-| Smart Memory | Mémorisation de préférences et récupération de contexte pertinent, activation/désactivation |
-| Planner | Gestion des tâches et suivi de progression |
+| Dashboard | Vue synthÃ©tique des finances, de la mÃ©tÃ©o, des tÃ¢ches et du focus |
+| Finance | Revenus, dÃ©penses, solde et stockage local |
+| Aura Assistant | Conversations Gemini, rÃ©ponses locales, copie des rÃ©ponses et historique |
+| Live Voice | SynthÃ¨se vocale Gemini Sulafat, solution de secours Android, reconnaissance vocale et sphÃ¨re animÃ©e |
+| Smart Memory | MÃ©morisation de prÃ©fÃ©rences et rÃ©cupÃ©ration de contexte pertinent, activation/dÃ©sactivation |
+| Planner | Gestion des tÃ¢ches et suivi de progression |
 | Focus | Minuteur de concentration et animation du cercle de progression |
-| Weather | Données Open-Meteo pour Toronto, cache de cinq minutes et actualisation manuelle |
-| Profile | Thèmes, paramètres de confidentialité et suppression des données locales |
+| Weather | DonnÃ©es Open-Meteo pour Toronto, cache de cinq minutes et actualisation manuelle |
+| Profile | ThÃ¨mes, paramÃ¨tres de confidentialitÃ© et suppression des donnÃ©es locales |
 
 ## Design system
 
 | Couleur | Code | Usage |
 | :--- | :--- | :--- |
-| Obsidian | `#09090E` | Arrière-plan sombre |
+| Obsidian | `#09090E` | ArriÃ¨re-plan sombre |
 | Lavender | `#C4B5FD` | Accent sombre |
-| Porcelain | `#F7F5F0` | Arrière-plan clair |
+| Porcelain | `#F7F5F0` | ArriÃ¨re-plan clair |
 | Purple | `#7955B8` | Accent clair |
 
-L'interface privilégie des cartes arrondies, une navigation inférieure fixe, des icônes Lucide et une identité Orbit. Les animations de la sphère et du minuteur sont réalisées dans des WebView.
+L'interface privilÃ©gie des cartes arrondies, une navigation infÃ©rieure fixe, des icÃ´nes Lucide et une identitÃ© Orbit. Les animations de la sphÃ¨re et du minuteur sont rÃ©alisÃ©es dans des WebView.
 
 ## Architecture
 
@@ -107,12 +107,12 @@ flowchart TD
     API --> UI
 ```
 
-| Couche | Technologies et responsabilités |
+| Couche | Technologies et responsabilitÃ©s |
 | :--- | :--- |
 | Frontend | NativeScript, Angular, TypeScript, Signals, CSS |
-| Navigation | Onglets et tiroir de conversations personnalisés |
+| Navigation | Onglets et tiroir de conversations personnalisÃ©s |
 | Backend | Node.js, Express, dotenv, Google Gen AI SDK |
-| Données | ApplicationSettings, cache audio sur le serveur |
+| DonnÃ©es | ApplicationSettings, cache audio sur le serveur |
 | Services externes | Google Gemini, Open-Meteo |
 | Design | Lucide, HTML/CSS/JavaScript dans les WebView |
 
@@ -120,23 +120,23 @@ flowchart TD
 
 ```text
 300155086/
-├── b300155086/
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── home/
-│   │   │   ├── services/
-│   │   │   └── models/icons.ts
-│   │   ├── assets/
-│   │   │   ├── orb/sphere.html
-│   │   │   └── focus/ring.html
-│   │   ├── fonts/lucide.ttf
-│   │   └── app.css
-│   ├── images/
-│   └── README.md
-└── aura-backend/
-    ├── server.mjs
-    ├── package.json
-    └── .env.example
+â”œâ”€â”€ b300155086/
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”‚   â”œâ”€â”€ home/
+â”‚   â”‚   â”‚   â”œâ”€â”€ services/
+â”‚   â”‚   â”‚   â””â”€â”€ models/icons.ts
+â”‚   â”‚   â”œâ”€â”€ assets/
+â”‚   â”‚   â”‚   â”œâ”€â”€ orb/sphere.html
+â”‚   â”‚   â”‚   â””â”€â”€ focus/ring.html
+â”‚   â”‚   â”œâ”€â”€ fonts/lucide.ttf
+â”‚   â”‚   â””â”€â”€ app.css
+â”‚   â”œâ”€â”€ images/
+â”‚   â””â”€â”€ README.md
+â””â”€â”€ aura-backend/
+    â”œâ”€â”€ server.mjs
+    â”œâ”€â”€ package.json
+    â””â”€â”€ .env.example
 ```
 
 ### Flux de navigation
@@ -157,15 +157,15 @@ flowchart LR
 
 ## Installation
 
-### Prérequis
+### PrÃ©requis
 
-- Node.js et npm compatibles avec les dépendances du projet
-- NativeScript CLI et environnement Android (SDK, JDK, émulateur)
-- Clé Google Gemini valide pour les fonctionnalités génératives
+- Node.js et npm compatibles avec les dÃ©pendances du projet
+- NativeScript CLI et environnement Android (SDK, JDK, Ã©mulateur)
+- ClÃ© Google Gemini valide pour les fonctionnalitÃ©s gÃ©nÃ©ratives
 
 Depuis le dossier `300155086`, ouvrir deux terminaux.
 
-**Terminal 1 — Backend**
+**Terminal 1 â€” Backend**
 
 ```powershell
 cd aura-backend
@@ -174,7 +174,7 @@ Copy-Item .env.example .env
 code .env
 ```
 
-Renseigner la clé API dans `.env`. Si `.env.example` n'est pas encore disponible, créer ce fichier de configuration en utilisant les variables suivantes :
+Renseigner la clÃ© API dans `.env`. Si `.env.example` n'est pas encore disponible, crÃ©er ce fichier de configuration en utilisant les variables suivantes :
 
 ```ini
 GEMINI_API_KEY=YOUR_API_KEY
@@ -189,7 +189,7 @@ PORT=3000
 node server.mjs
 ```
 
-**Terminal 2 — Frontend**
+**Terminal 2 â€” Frontend**
 
 ```powershell
 cd b300155086
@@ -197,24 +197,24 @@ npm ci
 ns run android
 ```
 
-L'émulateur Android accède au serveur local via `http://10.0.2.2:3000`. Un appareil physique nécessite une configuration réseau différente. Le backend actuel écoute sur la boucle locale de l'ordinateur.
+L'Ã©mulateur Android accÃ¨de au serveur local via `http://10.0.2.2:3000`. Un appareil physique nÃ©cessite une configuration rÃ©seau diffÃ©rente. Le backend actuel Ã©coute sur la boucle locale de l'ordinateur.
 
 ### API
 
-| Méthode | Route | Description |
+| MÃ©thode | Route | Description |
 | :--- | :--- | :--- |
-| GET | `/health` | Vérification du serveur |
-| POST | `/api/chat` | Génération de réponse conversationnelle |
-| POST | `/api/voice` | Génération audio WAV encodée en Base64 |
+| GET | `/health` | VÃ©rification du serveur |
+| POST | `/api/chat` | GÃ©nÃ©ration de rÃ©ponse conversationnelle |
+| POST | `/api/voice` | GÃ©nÃ©ration audio WAV encodÃ©e en Base64 |
 
-## Sécurité et confidentialité
+## SÃ©curitÃ© et confidentialitÃ©
 
-- Clé Gemini conservée côté serveur, dans un fichier `.env` exclu du suivi Git.
-- Limitation des requêtes, taille des requêtes et délais d'attente.
-- En-têtes HTTP de protection et gestion des erreurs.
-- Possibilité de désactiver la récupération automatique des souvenirs et de supprimer les souvenirs ou les conversations locales.
+- ClÃ© Gemini conservÃ©e cÃ´tÃ© serveur, dans un fichier `.env` exclu du suivi Git.
+- Limitation des requÃªtes, taille des requÃªtes et dÃ©lais d'attente.
+- En-tÃªtes HTTP de protection et gestion des erreurs.
+- PossibilitÃ© de dÃ©sactiver la rÃ©cupÃ©ration automatique des souvenirs et de supprimer les souvenirs ou les conversations locales.
 
-Les messages et le contexte pertinent peuvent être transmis à Gemini. Le stockage local de l'application et le cache audio ne bénéficient pas d'un chiffrement applicatif dédié. La suppression locale ne supprime pas les données éventuellement conservées par les services externes ni le cache audio serveur.
+Les messages et le contexte pertinent peuvent Ãªtre transmis Ã  Gemini. Le stockage local de l'application et le cache audio ne bÃ©nÃ©ficient pas d'un chiffrement applicatif dÃ©diÃ©. La suppression locale ne supprime pas les donnÃ©es Ã©ventuellement conservÃ©es par les services externes ni le cache audio serveur.
 
 ## Tests et validation
 
@@ -229,21 +229,21 @@ npm audit --omit=dev
 Invoke-RestMethod http://127.0.0.1:3000/health
 ```
 
-Les interfaces, les réponses Gemini, les réponses météo locales et les en-têtes HTTP ont fait l'objet de vérifications pendant le développement. Les tests complets du mode vocal sur appareil physique, les suppressions de données et la validation exhaustive des deux thèmes restent à effectuer. Le dernier audit backend observé ne signalait aucune vulnérabilité ; des alertes frontend restent à traiter.
+Les interfaces, les rÃ©ponses Gemini, les rÃ©ponses mÃ©tÃ©o locales et les en-tÃªtes HTTP ont fait l'objet de vÃ©rifications pendant le dÃ©veloppement. Les tests complets du mode vocal sur appareil physique, les suppressions de donnÃ©es et la validation exhaustive des deux thÃ¨mes restent Ã  effectuer. Le dernier audit backend observÃ© ne signalait aucune vulnÃ©rabilitÃ© ; des alertes frontend restent Ã  traiter.
 
 ## Limites et perspectives
 
-- Recherche Web en temps réel non intégrée : envisagée pour une prochaine version.
-- Météo actuellement configurée pour Toronto.
-- Disponibilité des fonctionnalités Gemini soumise aux quotas, au réseau et aux modèles accessibles.
-- Reconnaissance vocale sur appareil physique à valider ; iOS non validé.
-- Renforcement du stockage sécurisé, limitation du cache audio et traitement des dépendances frontend à poursuivre.
+- Recherche Web en temps rÃ©el non intÃ©grÃ©e : envisagÃ©e pour une prochaine version.
+- MÃ©tÃ©o actuellement configurÃ©e pour Toronto.
+- DisponibilitÃ© des fonctionnalitÃ©s Gemini soumise aux quotas, au rÃ©seau et aux modÃ¨les accessibles.
+- Reconnaissance vocale sur appareil physique Ã  valider ; iOS non validÃ©.
+- Renforcement du stockage sÃ©curisÃ©, limitation du cache audio et traitement des dÃ©pendances frontend Ã  poursuivre.
 
 ## Auteur
 
-**Tarek Akli** — Étudiant en Techniques des systèmes informatiques  
-Collège Boréal · Campus de Toronto  
-INF1083 — Projet final · 300155086
+**Tarek Akli** â€” Ã‰tudiant en Techniques des systÃ¨mes informatiques  
+CollÃ¨ge BorÃ©al Â· Campus de Toronto  
+INF1083 â€” Projet final Â· 300155086
 
 <div align="center">
 
@@ -253,3 +253,4 @@ INF1083 — Projet final · 300155086
 *Designed for your everyday.*
 
 </div>
+
