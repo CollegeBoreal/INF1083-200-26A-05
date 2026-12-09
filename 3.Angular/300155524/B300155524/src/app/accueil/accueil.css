@@ -1,0 +1,36 @@
+﻿.carte {
+  max-width: 620px;
+  margin: 40px auto;
+  padding: 28px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+h1 {
+  color: #dd0031;
+  margin-top: 0;
+}
+.actions {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+}
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #dd0031;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+button.secondaire {
+  background: #1976d2;
+}
+.liste {
+  background: #f6f8fa;
+  padding: 16px 20px;
+  border-radius: 8px;
+}

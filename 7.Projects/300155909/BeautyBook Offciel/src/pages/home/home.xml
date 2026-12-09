@@ -1,0 +1,17 @@
+<Page navigatingTo="navigatingTo">
+  <ActionBar title="BeautyBook" backgroundColor="#E8B7C3" color="#463A3D" />
+  <ScrollView>
+    <StackLayout padding="18" verticalAlignment="center">
+      <Label text="L'élégance Beauty" class="heading" textWrap="true" />
+      <Label text="Votre beauté, notre élégance" fontSize="17" color="#B89555" marginTop="8" />
+      <Label text="Bienvenue dans votre espace beauté." class="muted" marginTop="14" />
+      <StackLayout class="card" marginTop="24">
+        <Label text="Un moment rien que pour vous" fontSize="20" fontWeight="bold" />
+        <Label text="Découvrez nos soins visage, ongles, cils et épilation laser dans une ambiance douce et raffinée." textWrap="true" marginTop="8" />
+      </StackLayout>
+      <Button text="Découvrir les prestations" class="action" tap="onServices" />
+      <Button text="Prendre rendez-vous" class="secondary" tap="onBooking" />
+      <Button text="Mon profil" class="secondary" tap="onProfile" />
+    </StackLayout>
+  </ScrollView>
+</Page>

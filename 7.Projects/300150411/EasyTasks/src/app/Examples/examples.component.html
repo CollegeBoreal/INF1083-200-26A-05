@@ -1,14 +1,19 @@
-﻿<ActionBar title="Exemples de tâches"></ActionBar>
+<ActionBar title="Exemples de tâches"></ActionBar>
 
 <ScrollView>
   <StackLayout padding="20">
     <Label text="Exemples de tâches" class="h1" style="color: #1976D2;"></Label>
-    <Label text="Ces exemples sont chargés depuis une API publique." textWrap="true" style="margin-top: 8;"></Label>
+    <Label text="Les exemples viennent d’une API publique. Touchez Ajouter pour les enregistrer dans Mes tâches sur cet appareil." textWrap="true" style="margin-top: 8;"></Label>
+
     <ActivityIndicator *ngIf="isLoading" busy="true" style="margin-top: 20;"></ActivityIndicator>
     <Label *ngIf="errorMessage" [text]="errorMessage" textWrap="true" class="text-center" style="margin-top: 20;"></Label>
+    <Button *ngIf="errorMessage" text="Réessayer" (tap)="loadExamples()" style="margin-top: 10;"></Button>
+    <Label *ngIf="!isLoading && !errorMessage && tasks.length === 0" text="Aucun exemple reçu. Réessayez." textWrap="true" class="text-center" style="margin-top: 20;"></Label>
+
     <StackLayout *ngFor="let task of tasks" style="margin-top: 14; padding: 12; border-width: 1; border-color: #dddddd; border-radius: 8;">
       <Label [text]="task.title" textWrap="true" style="font-size: 16;"></Label>
-      <Label [text]="task.completed ? 'Terminée' : 'À faire'" style="color: #1976D2; margin-top: 5;"></Label>
+      <Label [text]="task.completed ? 'Terminée dans l’exemple' : 'À faire dans l’exemple'" style="color: #1976D2; margin-top: 5;"></Label>
+      <Button [text]="addedTaskIds.has(task.id) ? 'Ajoutée à Mes tâches' : 'Ajouter à Mes tâches'" [isEnabled]="!addedTaskIds.has(task.id)" (tap)="addToMyTasks(task)" style="margin-top: 8;"></Button>
     </StackLayout>
   </StackLayout>
 </ScrollView>
