@@ -2,50 +2,108 @@
 
 **Étudiante :** Hana Rekhila  
 **Matricule :** 300155466  
-**Cours :** INF1083 – Développement d'applications
+**GitHub :** rekhilahana34-tech  
+**Cours :** INF1083 – Développement d'applications  
+**Session :** Automne 2026
 
 ## 1. Objectif
 
-Découvrir les animations dans une application mobile NativeScript Angular.
+L'objectif de ce laboratoire est de découvrir les animations
+dans une application mobile NativeScript Angular.
 
 ## 2. Création du projet
 
-```powershell
+J'ai créé un projet NativeScript Angular avec le modèle
+Drawer Navigation.
+
+```bash
 ns.cmd create animations300155466 --template @nativescript/template-drawer-navigation-ng
 cd animations300155466
 ```
 
-## 3. Animation déclarative CSS
+### Capture 1 – Création du projet
 
-Dans la page Home, j'ai ajouté un bouton Animation CSS.
+![Création du projet](images/01-animations-projet.png)
 
-J'ai modifié les fichiers suivants :
+## 3. Animation déclarative avec CSS
 
-- src/app/home/home.component.html
-- src/app.android.scss
+J'ai modifié la page Home pour ajouter un bouton animé
+avec mon nom et mon numéro étudiant.
 
-L'animation utilise les keyframes pour changer progressivement la couleur du bouton du bleu au violet, puis revenir au bleu.
+Le bouton utilise une animation CSS qui change
+progressivement sa couleur du bleu au violet.
 
-La durée totale du cycle est de 4 secondes.
+### Code CSS
 
-## 4. Exécution sur Android
+```css
+.bouton-animation {
+    background-color: #2563EB;
+    color: white;
+    border-radius: 12;
+    height: 55;
+    animation-name: changementCouleur;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+}
 
-```powershell
+@keyframes changementCouleur {
+    0% {
+        background-color: #2563EB;
+    }
+    50% {
+        background-color: #9333EA;
+    }
+    100% {
+        background-color: #2563EB;
+    }
+}
+```
+
+### Capture 2 – Configuration de l'animation CSS
+
+![Code CSS](images/02-animation-css.png)
+
+## 4. Exécution de l'application
+
+J'ai compilé et installé l'application sur
+l'émulateur Android avec la commande suivante :
+
+```bash
 ns.cmd run android
 ```
 
-Après avoir rencontré un problème avec l'émulateur, j'ai redémarré Android et lancé directement l'application.
+Après avoir résolu un problème de démarrage
+de l'émulateur, j'ai réussi à ouvrir l'application.
 
-## 5. Résultat
+## 5. Résultats
 
-L'application affiche mon nom, mon matricule et le bouton Animation CSS.
+Le bouton Animation CSS change automatiquement
+de couleur selon les étapes définies dans
+les keyframes.
+
+### Capture 3 – Animation CSS
 
 ![Animation CSS](images/animation-css-1.png)
 
-## 6. Animation impérative TypeScript
+### Capture 4 – Deuxième état de l'animation
 
-Cette partie reste à réaliser et à tester.
+![Animation CSS](images/animation-css-1%20%281%29.png)
+
+## 6. Technologies utilisées
+
+- NativeScript
+- Angular
+- HTML
+- SCSS
+- Android Emulator
+- Visual Studio Code
+- GitHub
 
 ## 7. Conclusion
 
-J'ai créé une application NativeScript Angular et mis en place une animation déclarative CSS sur la page Home.
+Ce laboratoire m'a permis de comprendre le
+fonctionnement des animations CSS dans NativeScript.
+
+J'ai appris à utiliser les keyframes, à définir
+la durée d'une animation et à répéter automatiquement
+une animation sur un bouton.
