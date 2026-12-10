@@ -2,229 +2,50 @@
 
 **Étudiante :** Hana Rekhila  
 **Matricule :** 300155466  
-**GitHub :** rekhilahana34-tech  
-**Cours :** INF1083 – Développement d'applications  
-**Session :** Automne 2026
+**Cours :** INF1083 – Développement d'applications
 
-## 1. Introduction
+## 1. Objectif
 
-Ce laboratoire porte sur les animations dans une
-application mobile avec NativeScript Angular.
+Découvrir les animations dans une application mobile NativeScript Angular.
 
-## 2. Objectifs
+## 2. Création du projet
 
-- Comprendre les animations déclaratives avec CSS.
-- Utiliser les animations impératives avec TypeScript.
-- Modifier la couleur, la position et la taille
-  des éléments d'une application.
-- Améliorer les interactions avec l'utilisateur.
-
-## 3. Création du projet
-
-Les commandes nécessaires pour créer et lancer
-le projet sont les suivantes :
-
-```bash
-ns create b300155466 --template @nativescript/template-drawer-navigation-ng
-cd b300155466
-ns run android
+```powershell
+ns.cmd create animations300155466 --template @nativescript/template-drawer-navigation-ng
+cd animations300155466
 ```
 
-### Illustration de la création du projet
+## 3. Animation déclarative CSS
 
-![Simulation de création du projet](images/creation-projet.png)
+Dans la page Home, j'ai ajouté un bouton Animation CSS.
 
-## 4. Animation déclarative – Page Home
+J'ai modifié les fichiers suivants :
 
-Cette animation permet de modifier automatiquement
-la couleur d'un bouton du rouge au vert pendant
-une durée de deux secondes.
+- src/app/home/home.component.html
+- src/app.android.scss
 
-### Fichier home.component.html
+L'animation utilise les keyframes pour changer progressivement la couleur du bouton du bleu au violet, puis revenir au bleu.
 
-```html
-<GridLayout class="page__content">
-    <Button text="{N}" class="background"></Button>
-</GridLayout>
+La durée totale du cycle est de 4 secondes.
+
+## 4. Exécution sur Android
+
+```powershell
+ns.cmd run android
 ```
 
-### Fichier home.component.scss
+Après avoir rencontré un problème avec l'émulateur, j'ai redémarré Android et lancé directement l'application.
 
-```scss
-@keyframes bgAnimation {
-    from {
-        background-color: red;
-    }
+## 5. Résultat
 
-    to {
-        background-color: green;
-    }
-}
+L'application affiche mon nom, mon matricule et le bouton Animation CSS.
 
-.background {
-    animation-name: bgAnimation;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
-    width: 200;
-    height: 200;
-    border-radius: 100;
-    font-size: 48;
-    color: white;
-}
-```
+![Animation CSS](images/animation-css-1.png)
 
-### Configuration du composant Home
+## 6. Animation impérative TypeScript
 
-```typescript
-@Component({
-    standalone: false,
-    selector: 'Home',
-    templateUrl: './home.component.html',
-    styleUrls: ['./home.component.scss'],
-})
-```
+Cette partie reste à réaliser et à tester.
 
-### Explication
+## 7. Conclusion
 
-- keyframes : définit les étapes de l'animation.
-- animation-duration : définit la durée.
-- animation-fill-mode : conserve la couleur finale.
-- border-radius : permet d'obtenir un bouton rond.
-
-### Exemple du résultat attendu
-
-Image provenant du travail de Rayan Lounis.
-
-![Animation CSS](images/animation-css.png)
-
-## 5. Animation impérative – Page Browse
-
-Cette animation utilise la méthode animate()
-de NativeScript pour appliquer plusieurs effets
-à une image.
-
-### Fichier browse.component.html
-
-```html
-<StackLayout>
-    <AbsoluteLayout width="300"
-                    height="300"
-                    class="bg-primary m-15"
-                    borderRadius="20">
-
-        <Image #cible
-               src="~/assets/hana.png"
-               width="120"
-               height="120"
-               left="90"
-               top="90">
-        </Image>
-
-    </AbsoluteLayout>
-
-    <Button text="Animate"
-            (tap)="animate(cible)"
-            class="btn btn-primary">
-    </Button>
-</StackLayout>
-```
-
-### Fichier browse.component.ts
-
-Importer View depuis NativeScript :
-
-```typescript
-import { View } from '@nativescript/core';
-```
-
-Ajouter cette méthode dans BrowseComponent :
-
-```typescript
-animate(cible: unknown) {
-
-    const view = cible as View;
-    const duration = 300;
-
-    view.animate({ opacity: 0, duration })
-
-        .then(() => view.animate({
-            opacity: 1, duration
-        }))
-
-        .then(() => view.animate({
-            translate: { x: 200, y: 200 },
-            duration
-        }))
-
-        .then(() => view.animate({
-            translate: { x: 0, y: 0 },
-            duration
-        }))
-
-        .then(() => view.animate({
-            scale: { x: 5, y: 5 },
-            duration
-        }))
-
-        .then(() => view.animate({
-            scale: { x: 1, y: 1 },
-            duration
-        }))
-
-        .then(() => view.animate({
-            rotate: 180, duration
-        }))
-
-        .then(() => view.animate({
-            rotate: 0, duration
-        }))
-
-        .then(() => {
-            console.log('Animation finished');
-        })
-
-        .catch(e => {
-            console.log(e.message);
-        });
-}
-```
-
-## 6. Explication des animations
-
-| Propriété | Effet |
-|-----------|-------|
-| opacity | Disparition et réapparition |
-| translate | Déplacement de l'image |
-| scale | Agrandissement et réduction |
-| rotate | Rotation de l'image |
-| duration | Durée de l'animation |
-
-Chaque étape dure 300 millisecondes.
-
-## 7. Illustrations de la page Browse
-
-### Avant l'animation
-
-![Simulation de la page Browse](images/browse.png)
-
-### Pendant l'animation
-
-![Simulation de l'agrandissement](images/animation-image.png)
-
-## 8. Vérification
-
-Le message Animation finished doit apparaître
-dans la console lorsque toutes les animations
-sont terminées.
-
-Les illustrations présentent les résultats attendus.
-L'exécution et les tests réels restent à valider.
-
-## 9. Conclusion
-
-Ce laboratoire permet de comprendre la différence
-entre les animations déclaratives avec CSS et
-les animations impératives avec TypeScript.
-
-Ces animations permettent de rendre une application
-mobile plus dynamique et interactive.
+J'ai créé une application NativeScript Angular et mis en place une animation déclarative CSS sur la page Home.
