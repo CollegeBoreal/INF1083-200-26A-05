@@ -1,0 +1,32 @@
+.page {
+  padding: 30;
+  background-color: #f4f7fb;
+}
+
+.title {
+  font-size: 24;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 25;
+  color: #1f4f78;
+}
+
+.input {
+  font-size: 16;
+  padding: 12;
+  margin-bottom: 15;
+  background-color: white;
+  border-width: 1;
+  border-color: #cfd8e3;
+  border-radius: 8;
+}
+
+.button {
+  margin-top: 10;
+  height: 50;
+  background-color: #1f4f78;
+  color: white;
+  font-size: 17;
+  font-weight: bold;
+  border-radius: 8;
+}

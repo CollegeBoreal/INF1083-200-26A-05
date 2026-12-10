@@ -1,0 +1,33 @@
+<ActionBar title="Reactive Forms"></ActionBar>
+
+<StackLayout
+  [formGroup]="signUpForm"
+  class="page"
+  backgroundColor="white"
+  color="black">
+
+  <Label
+    text="INF1083 — ReactiveForms"
+    class="title">
+  </Label>
+
+  <TextField
+    formControlName="email"
+    hint="Email"
+    keyboardType="email"
+    class="input">
+  </TextField>
+
+  <TextField
+    formControlName="username"
+    hint="Username"
+    class="input">
+  </TextField>
+
+  <Button
+    text="SIGN UP"
+    (tap)="onButtonTap()"
+    class="button">
+  </Button>
+
+</StackLayout>
