@@ -16,7 +16,11 @@ Projet réalisé : **`B300157416`**
 ├── README.md
 ├── images/
 │   ├── 01-accueil.png
-│   └── 02-utilisateurs.png
+│   ├── 02-utilisateurs.png
+│   ├── 03-ng-version.png
+│   ├── 04-ng-serve.png
+│   ├── 05-clic-bouton.png
+│   └── 06-recherche.png
 └── B300157416/                       ← projet Angular
     └── src/app/
         ├── app.ts / app.html / app.css   ← barre de navigation + router-outlet
@@ -41,6 +45,8 @@ npm install -g @angular/cli
 ng version
 ```
 
+<img src="images/03-ng-version.png" width="650" alt="Résultat de ng version">
+
 ---
 
 ## 🚀 2. Création du projet
@@ -50,6 +56,8 @@ ng new B300157416 --routing --style=css
 cd B300157416
 ng serve
 ```
+
+<img src="images/04-ng-serve.png" width="650" alt="Serveur ng serve démarré">
 
 Ouvrir : <http://localhost:4200>
 
@@ -159,9 +167,23 @@ Résultat : **6 tests réussis** (4 fichiers), dont un test qui vérifie le filt
 
 <img src="images/01-accueil.png" width="700" alt="Page Accueil">
 
+### Après les clics
+
+Après deux clics sur **Cliquez-moi**, le message *Bonjour Prof ! (clic n° 2)* s'affiche. Le bouton **Se déconnecter** fait passer l'état à *Déconnecté*.
+
+<img src="images/05-clic-bouton.png" width="700" alt="Page Accueil après les clics">
+
 ### Utilisateurs (API REST)
 
+Les 10 utilisateurs sont chargés depuis l'API :
+
 <img src="images/02-utilisateurs.png" width="700" alt="Page Utilisateurs">
+
+### Recherche
+
+La recherche **south** filtre les utilisateurs par ville : il en reste 2.
+
+<img src="images/06-recherche.png" width="700" alt="Recherche d'utilisateurs">
 
 ---
 
