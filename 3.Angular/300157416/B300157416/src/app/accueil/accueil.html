@@ -1,0 +1,31 @@
+<section class="carte">
+  <h1>{{ titre }}</h1>
+  <p>Enseignant : <strong>{{ nom }}</strong></p>
+</section>
+
+<section class="carte">
+  <h2>🖱️ Évènements</h2>
+  <button (click)="saluer()">Cliquez-moi</button>
+  @if (message()) {
+    <p class="message">{{ message() }}</p>
+  }
+</section>
+
+<section class="carte">
+  <h2>📋 Condition</h2>
+  @if (connecte()) {
+    <p class="etat ok">✅ Connecté</p>
+  } @else {
+    <p class="etat ko">⛔ Déconnecté</p>
+  }
+  <button (click)="basculerConnexion()">{{ connecte() ? 'Se déconnecter' : 'Se connecter' }}</button>
+</section>
+
+<section class="carte">
+  <h2>📋 Liste</h2>
+  <ul>
+    @for (n of noms; track n) {
+      <li>{{ n }}</li>
+    }
+  </ul>
+</section>
