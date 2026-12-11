@@ -1,0 +1,16 @@
+<ActionBar>
+  <NavigationButton (tap)="onBackTap()" android.systemIcon="ic_menu_back"></NavigationButton>
+  <Label [text]="nom" textTransform="none"></Label>
+</ActionBar>
+
+<GridLayout rows="auto, *">
+  <Label row="0" [text]="message" padding="12 16" color="#6b7280" textTransform="none"></Label>
+  <ListView row="1" [items]="recettes">
+    <ng-template let-item="item">
+      <GridLayout columns="80, *" padding="8 16" [nsRouterLink]="['../../recette', item.id]">
+        <Image col="0" [src]="item.image" width="72" height="72" stretch="aspectFill" borderRadius="10"></Image>
+        <Label col="1" [text]="item.nom" fontSize="16" textWrap="true" verticalAlignment="center" marginLeft="12" textTransform="none"></Label>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

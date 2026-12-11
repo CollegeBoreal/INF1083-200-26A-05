@@ -1,0 +1,30 @@
+<ActionBar>
+  <NavigationButton (tap)="onBackTap()" android.systemIcon="ic_menu_back"></NavigationButton>
+  <Label [text]="recette?.nom || 'Recette'"></Label>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout padding="16">
+    <Label *ngIf="message" [text]="message" textWrap="true" textTransform="none"></Label>
+
+    <StackLayout *ngIf="recette">
+      <Image [src]="recette.image" height="230" stretch="aspectFill" borderRadius="16"></Image>
+
+      <Label [text]="recette.nom" fontSize="24" fontWeight="bold" textWrap="true" textTransform="none" marginTop="12"></Label>
+      <Label [text]="'🍽️ ' + recette.categorie + '   ·   🌍 ' + recette.origine" color="#6b7280" textTransform="none" marginTop="4"></Label>
+
+      <GridLayout columns="*, *" marginTop="12">
+        <Button col="0" [text]="favori ? '★ Retirer' : '☆ Favori'" (tap)="basculerFavori()" class="btn btn-primary"></Button>
+        <Button col="1" text="↗ Partager" (tap)="partager()" class="btn btn-outline"></Button>
+      </GridLayout>
+
+      <Label text="Ingrédients" fontSize="19" fontWeight="bold" textTransform="none" marginTop="16"></Label>
+      <Label [text]="ingredientsTexte" textWrap="true" textTransform="none" lineHeight="6" marginTop="6"></Label>
+
+      <Label text="Préparation" fontSize="19" fontWeight="bold" textTransform="none" marginTop="16"></Label>
+      <Label [text]="recette.instructions" textWrap="true" textTransform="none" lineHeight="4" marginTop="6"></Label>
+
+      <Button *ngIf="recette.youtube" text="▶ Voir la vidéo" (tap)="ouvrirVideo()" class="btn btn-outline" marginTop="12"></Button>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

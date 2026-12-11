@@ -1,0 +1,30 @@
+<ActionBar backgroundColor="#ea580c">
+  <Label text="Recherche" color="white" fontWeight="bold" textTransform="none"></Label>
+</ActionBar>
+
+<GridLayout rows="auto, auto, auto, *">
+  <GridLayout row="0" columns="*, auto" padding="12 12 0 12">
+    <TextField col="0" hint="Nom du plat…" [(ngModel)]="texte" returnKeyType="search" (returnPress)="rechercher()"
+      autocorrect="false" autocapitalizationType="none" fontSize="16"></TextField>
+    <Button col="1" text="Chercher" (tap)="rechercher()" class="btn btn-primary"></Button>
+  </GridLayout>
+
+  <WrapLayout row="1" padding="4 12">
+    <Label *ngFor="let s of suggestions" [text]="s" (tap)="suggestion(s)" padding="6 12" margin="4" borderRadius="14"
+      backgroundColor="#ffedd5" color="#9a3412" textTransform="none"></Label>
+  </WrapLayout>
+
+  <Label row="2" [text]="message" textWrap="true" padding="4 16 8 16" color="#6b7280" textTransform="none"></Label>
+
+  <ListView row="3" [items]="resultats">
+    <ng-template let-item="item">
+      <GridLayout columns="80, *" padding="8 16" [nsRouterLink]="['../recette', item.id]">
+        <Image col="0" [src]="item.image" width="72" height="72" stretch="aspectFill" borderRadius="10"></Image>
+        <StackLayout col="1" marginLeft="12" verticalAlignment="center">
+          <Label [text]="item.nom" fontSize="16" fontWeight="bold" textWrap="true" textTransform="none"></Label>
+          <Label [text]="item.categorie + ' · ' + item.origine" color="#6b7280" textTransform="none"></Label>
+        </StackLayout>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>

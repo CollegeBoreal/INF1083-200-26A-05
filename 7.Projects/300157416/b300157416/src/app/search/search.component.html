@@ -1,0 +1,17 @@
+<ActionBar backgroundColor="#ea580c">
+  <Label text="Mes favoris" color="white" fontWeight="bold" textTransform="none"></Label>
+</ActionBar>
+
+<GridLayout rows="auto, *">
+  <Label row="0" [text]="favoris.length ? favoris.length + ' recette(s) enregistrée(s) sur le téléphone' : 'Aucun favori pour l\'instant. Ouvrez une recette et touchez ☆ Favori.'"
+    textWrap="true" padding="12 16" color="#6b7280" textTransform="none"></Label>
+  <ListView row="1" [items]="favoris">
+    <ng-template let-item="item">
+      <GridLayout columns="80, *, auto" padding="8 16">
+        <Image col="0" [src]="item.image" width="72" height="72" stretch="aspectFill" borderRadius="10" [nsRouterLink]="['../recette', item.id]"></Image>
+        <Label col="1" [text]="item.nom" fontSize="16" fontWeight="bold" textWrap="true" verticalAlignment="center" marginLeft="12" textTransform="none" [nsRouterLink]="['../recette', item.id]"></Label>
+        <Button col="2" text="✕" (tap)="retirer(item)" class="btn btn-outline" width="56"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</GridLayout>
