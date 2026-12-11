@@ -1,0 +1,23 @@
+﻿<ActionBar title="WeatherNow"></ActionBar>
+
+<ScrollView>
+  <StackLayout padding="20">
+    <Label text="☀️" fontSize="70" textAlignment="center"></Label>
+    <Label text="WeatherNow" fontSize="28" fontWeight="bold" color="#1976d2" textAlignment="center"></Label>
+    <Label text="Votre météo en temps réel" fontSize="16" color="gray" textAlignment="center"></Label>
+    <Label text="Consultez rapidement la météo actuelle et les prévisions de vos villes préférées." textWrap="true" textAlignment="center" marginTop="15"></Label>
+
+    <StackLayout backgroundColor="#42a5f5" borderRadius="16" padding="16" marginTop="20">
+      <Label [text]="ville" fontSize="18" fontWeight="bold" color="white" textAlignment="center"></Label>
+      <Label [text]="temperature" fontSize="34" fontWeight="bold" color="white" textAlignment="center"></Label>
+      <Label [text]="condition" color="white" textAlignment="center"></Label>
+    </StackLayout>
+
+    <Label text="Fonctionnalités" fontSize="20" fontWeight="bold" color="#1976d2" marginTop="25"></Label>
+    <Label text="🔍 Recherche de ville" fontSize="16" marginTop="12"></Label>
+    <Label text="🌡️ Température actuelle" fontSize="16" marginTop="12"></Label>
+    <Label text="💨 Vitesse du vent" fontSize="16" marginTop="12"></Label>
+    <Label text="☁️ Conditions météo" fontSize="16" marginTop="12"></Label>
+    <Label text="📅 Prévisions" fontSize="16" marginTop="12"></Label>
+  </StackLayout>
+</ScrollView>

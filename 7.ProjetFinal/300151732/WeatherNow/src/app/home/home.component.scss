@@ -1,0 +1,87 @@
+.container {
+    padding: 20;
+}
+
+@keyframes pulseSun {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.weather-icon {
+    font-size: 80;
+    text-align: center;
+    margin-top: 30;
+    animation-name: pulseSun;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+}
+
+.weather-title {
+    font-size: 30;
+    font-weight: bold;
+    text-align: center;
+    color: #1976d2;
+}
+
+.weather-subtitle {
+    font-size: 18;
+    text-align: center;
+    color: #666666;
+    margin-bottom: 20;
+}
+
+.weather-description {
+    font-size: 16;
+    text-align: center;
+    margin-bottom: 25;
+}
+
+.section-title {
+    font-size: 22;
+    font-weight: bold;
+    color: #1565c0;
+    margin-top: 20;
+    margin-bottom: 15;
+}
+
+.feature {
+    font-size: 18;
+    margin-top: 8;
+    margin-bottom: 8;
+}
+.weather-card {
+    background-color: #42a5f5;
+    border-radius: 20;
+    padding: 20;
+    margin-top: 20;
+    margin-bottom: 20;
+}
+
+.card-city {
+    color: white;
+    font-size: 20;
+    font-weight: bold;
+    text-align: center;
+}
+
+.card-temp {
+    color: white;
+    font-size: 36;
+    font-weight: bold;
+    text-align: center;
+}
+
+.card-status {
+    color: white;
+    font-size: 16;
+    text-align: center;
+}

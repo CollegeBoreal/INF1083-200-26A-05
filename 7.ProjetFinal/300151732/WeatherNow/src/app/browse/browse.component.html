@@ -1,0 +1,15 @@
+<ActionBar title="WeatherNow"></ActionBar>
+
+<ScrollView>
+  <StackLayout padding="20">
+    <Label text="🌤️ Prévisions météo" fontSize="26" fontWeight="bold" color="#1976d2" textAlignment="center" textWrap="true"></Label>
+
+    <StackLayout *ngFor="let p of previsions" backgroundColor="#e3f2fd" borderRadius="16" padding="16" marginTop="15">
+      <Label [text]="p.jour" fontSize="20" fontWeight="bold"></Label>
+      <Label [text]="'Température : ' + p.temp"></Label>
+      <Label [text]="'Conditions : ' + p.condition"></Label>
+      <Label [text]="'Vent : ' + p.vent"></Label>
+      <Label [text]="'Humidité : ' + p.humidite"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

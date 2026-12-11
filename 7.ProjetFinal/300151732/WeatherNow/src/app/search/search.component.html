@@ -1,0 +1,15 @@
+<ActionBar title="WeatherNow"></ActionBar>
+
+<StackLayout padding="20">
+  <Label text="🔍 Recherche Météo" fontSize="26" fontWeight="bold" color="#1976d2" textAlignment="center"></Label>
+  <TextField hint="Entrez une ville" [(ngModel)]="ville" (returnPress)="rechercher()" marginTop="20"></TextField>
+  <Button text="Rechercher" (tap)="rechercher()"></Button>
+  <Label [text]="message" textAlignment="center"></Label>
+
+  <StackLayout *ngIf="meteo" backgroundColor="#e3f2fd" borderRadius="16" padding="16">
+    <Label [text]="meteo.ville" fontSize="22" fontWeight="bold"></Label>
+    <Label [text]="'Température : ' + meteo.temperature + '°C'"></Label>
+    <Label [text]="'Vent : ' + meteo.vent + ' km/h'"></Label>
+    <Label [text]="'Humidité : ' + meteo.humidite + ' %'"></Label>
+  </StackLayout>
+</StackLayout>
