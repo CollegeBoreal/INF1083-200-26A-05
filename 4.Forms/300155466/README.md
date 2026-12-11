@@ -1,88 +1,135 @@
-# 🧮 Laboratoire 4 – Forms Angular
+# 🧮 Laboratoire 4 – Forms
 
-## 👩‍💻 Informations personnelles
+## Informations personnelles
 
-- Étudiante : Hana Rekhila
-- Matricule : 300155466
-- Cours : INF1083-200-26A-05
+- **Étudiante :** Hana Rekhila
+- **Matricule :** 300155466
+- **Cours :** INF1083-200-26A-05
+- **Technologies :** NativeScript et Angular
+- **Projet :** B300155466
 
-## 🎯 Objectif
+## 🎯 Objectif du laboratoire
 
-Comprendre les layouts et les formulaires réactifs Angular avec NativeScript.
+L'objectif de ce laboratoire est de comprendre les layouts de NativeScript et les formulaires réactifs d'Angular (ReactiveForms).
+
+L'application permet de saisir un courriel et un nom d'utilisateur, puis de transmettre les valeurs du formulaire à la console.
 
 ## 1. Vérification de l'environnement
 
-J'ai vérifié l'installation de NativeScript et la configuration Android dans PowerShell.
+J'ai vérifié l'installation de NativeScript et la configuration de l'environnement Android avec PowerShell.
 
 ```powershell
 ns.cmd --version
 ns.cmd doctor android
 ```
 
-NativeScript 9.1.2 est installé et l'environnement Android est correctement configuré.
+NativeScript 9.1.2 est installé et aucun problème de configuration Android n'a été détecté.
 
-![Environnement](images/01-environnement.png)
+<img src="images/01-environnement.png" width="600">
 
-## 2. Création du projet
+## 2. Création du projet NativeScript
 
-J'ai créé mon application avec le template Angular demandé.
+J'ai créé un projet Angular en utilisant le template Blank.
 
 ```powershell
 ns.cmd create B300155466 --template @nativescript/template-blank-ng
+```
+
+Ensuite, j'ai ouvert le projet dans Visual Studio Code.
+
+```powershell
 cd B300155466
 code .
 ```
 
-![Création du projet](images/02-creation-projet.png)
+<img src="images/creation-projet%20%283%29.png" width="600">
 
-## 3. Création du formulaire
+## 3. Création du formulaire HTML
 
-J'ai modifié le fichier `home.component.html` en remplaçant GridLayout par StackLayout.
+Dans le fichier `src/app/home/home.component.html`, j'ai remplacé le GridLayout par un StackLayout contenant :
 
-Le formulaire contient deux champs, Email et Username, ainsi qu'un bouton Sign up.
+- Un champ Email.
+- Un champ Username.
+- Un bouton Sign up.
 
-![Formulaire HTML](images/03-formulaire-html.png)
+```html
+<StackLayout [formGroup]="signUpForm">
+    <TextField
+        formControlName="email"
+        hint="Email"
+        keyboardType="email">
+    </TextField>
 
-## 4. Configuration de ReactiveForms
+    <TextField
+        formControlName="username"
+        hint="Username">
+    </TextField>
 
-J'ai modifié le fichier `home.component.ts` en utilisant :
+    <Button
+        text="Sign up"
+        (tap)="onButtonTap()">
+    </Button>
+</StackLayout>
+```
 
-- FormBuilder pour créer le formulaire.
-- FormGroup pour regrouper les champs.
-- Validators.required pour définir les champs obligatoires.
-- ReactiveFormsModule pour gérer les formulaires réactifs.
-- onButtonTap() pour afficher les données dans la console.
+<img src="images/03-formulaire-html.png" width="600">
 
-![ReactiveForms](images/04-reactive-forms.png)
+## 4. Configuration des ReactiveForms
 
-## 5. Compilation Android
+Dans le fichier `home.component.ts`, j'ai utilisé FormBuilder, FormGroup et Validators pour gérer les données du formulaire.
 
-J'ai exécuté la commande suivante :
+```typescript
+signUpForm!: FormGroup;
+
+constructor(private formBuilder: FormBuilder) {}
+
+ngOnInit(): void {
+    this.signUpForm = this.formBuilder.group({
+        email: ['', Validators.required],
+        username: ['', Validators.required],
+    });
+}
+
+onButtonTap() {
+    console.log(JSON.stringify(this.signUpForm.value));
+}
+```
+
+La méthode `onButtonTap()` permet d'afficher les données saisies dans la console au format JSON.
+
+<img src="images/04-reactive-forms.png" width="600">
+
+## 5. Exécution sur Android
+
+J'ai lancé l'application sur l'émulateur Android avec la commande suivante :
 
 ```powershell
 ns.cmd run android
 ```
 
-![Compilation](images/05-compilation-android.png)
+Après la correction des imports Angular, la compilation et la synchronisation de l'application ont réussi.
 
-## 6. Résolution des problèmes
+<img src="images/06-formulaire-android%20%282%29.png" width="300">
 
-J'ai rencontré un problème de connexion avec l'émulateur Android. J'ai redémarré ADB et l'émulateur.
+## 6. Résultat attendu
 
-J'ai également corrigé l'erreur Angular NG0201 en ajoutant ReactiveFormsModule.
+L'utilisateur saisit son courriel et son nom d'utilisateur, puis clique sur le bouton Sign up.
 
-La compilation et la synchronisation de l'application ont ensuite réussi.
+Exemple de résultat attendu dans la console :
 
-## 7. Résultat
-
-L'application est compilée et synchronisée sur l'émulateur Android. Le test final de la saisie et de l'affichage des données JSON dans la console reste à confirmer.
+```json
+{
+    "email": "hana@example.com",
+    "username": "hana"
+}
+```
 
 ## Conclusion
 
-Ce laboratoire m'a permis de comprendre la création d'un formulaire réactif Angular, la disposition des éléments avec StackLayout et la résolution des erreurs de compilation et d'exécution.
+Ce laboratoire m'a permis de comprendre l'utilisation de StackLayout, des ReactiveForms, de FormBuilder et de la gestion des événements avec Angular et NativeScript.
 
 ## 📚 Références
 
-- [NativeScript](https://docs.nativescript.org/)
-- [Angular Forms](https://angular.dev/guide/forms)
-- [Laboratoire du professeur](https://github.com/CollegeBoreal/INF1083-200-26A-05/tree/main/4.Forms)
+- [Documentation NativeScript](https://docs.nativescript.org/)
+- [Angular Reactive Forms](https://angular.dev/guide/forms/reactive-forms)
+- [Cours INF1083 – Forms](https://github.com/CollegeBoreal/INF1083-200-26A-05/tree/main/4.Forms)
