@@ -138,8 +138,8 @@ Les champs du formulaire s'affichent dans la console :
 <img src="images/05-console.png" width="800" alt="Console : courriel et utilisateur">
 
 ```text
-JS: CONSOLE LOG: {"email":"younes@exemple.ca","username":"lounisyounes"}
-JS: CONSOLE LOG: Courriel : younes@exemple.ca
+JS: CONSOLE LOG: {"email":"youneslounis@monboreal.ca","username":"lounisyounes"}
+JS: CONSOLE LOG: Courriel : youneslounis@monboreal.ca
 JS: CONSOLE LOG: Utilisateur : lounisyounes
 ```
 
