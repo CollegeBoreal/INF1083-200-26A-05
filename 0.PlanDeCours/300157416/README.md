@@ -1,7 +1,7 @@
 # 🚀 INF1083 — Développement d'applications
 
 👤 **Younes Lounis** · 🆔 **300157416** · [@lounisyounes](https://github.com/lounisyounes)
-Collège Boréal · Automne 2026
+Collège Boréal · INF1083 — Développement d'applications · Automne 2026
 
 <p align="center">
   <img src="images/banniere.svg" alt="Bannière INF1083" width="600">
