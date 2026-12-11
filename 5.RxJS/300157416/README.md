@@ -33,6 +33,16 @@ Projet réalisé : **`b300157416`**
 
 ---
 
+## ▶️ Exécuter le projet
+
+```powershell
+cd 5.RxJS\300157416\b300157416
+npm install
+ns run android
+```
+
+---
+
 ## 🅰️ 1. Création du projet
 
 ```powershell

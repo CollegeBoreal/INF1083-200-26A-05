@@ -26,6 +26,16 @@ Projet réalisé : **`B300157416`**
 
 ---
 
+## ▶️ Exécuter le projet
+
+```powershell
+cd 2.NativeScript\300157416\B300157416
+npm install
+ns run android
+```
+
+---
+
 ## 🛠️ 1. Environnement (Windows)
 
 | Outil | Version |

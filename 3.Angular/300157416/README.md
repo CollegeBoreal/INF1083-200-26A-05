@@ -33,6 +33,18 @@ Projet réalisé : **`B300157416`**
 
 ---
 
+## ▶️ Exécuter le projet
+
+```powershell
+cd 3.Angular\300157416\B300157416
+npm install
+ng serve
+```
+
+Ouvrir : <http://localhost:4200>
+
+---
+
 ## 📦 1. Installation
 
 | Outil | Version |
