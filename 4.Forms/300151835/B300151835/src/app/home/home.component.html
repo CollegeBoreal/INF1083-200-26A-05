@@ -1,0 +1,23 @@
+﻿<ActionBar title="Inscription - INF1083"></ActionBar>
+
+<StackLayout [formGroup]="signUpForm" padding="20">
+
+  <Label text="Liza Benhammouche - 300151835" fontSize="18"></Label>
+
+  <Label text="Email" marginTop="20"></Label>
+  <TextField formControlName="email"
+             hint="Enter your email"
+             keyboardType="email"></TextField>
+
+  <Label text="Username"></Label>
+  <TextField formControlName="username"
+             hint="Enter your username"></TextField>
+
+  <Button text="Sign up"
+          backgroundColor="#174da5"
+          color="white"
+          (tap)="onButtonTap()"></Button>
+
+  <Label [text]="message" textWrap="true"></Label>
+
+</StackLayout>
