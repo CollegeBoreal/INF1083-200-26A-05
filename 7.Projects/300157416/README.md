@@ -1,6 +1,6 @@
 # 🍲 MiamBoréal — Projet mobile INF1083
 
-👤 **Younes Lounis** · 🆔 **300157416** · [@lounisyounes](https://github.com/lounisyounes)
+👤 **Lounis Younes** · 🆔 **300157416** · [@lounisyounes](https://github.com/lounisyounes)
 Collège Boréal · INF1083 — Développement d'applications · Automne 2026
 
 <img src="images/01-accueil.png" width="230" alt="Accueil MiamBoréal">
