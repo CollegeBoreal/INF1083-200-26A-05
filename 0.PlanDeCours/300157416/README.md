@@ -1,6 +1,6 @@
 # 🚀 INF1083 — Développement d'applications
 
-👤 **Younes Lounis** · 🆔 **300157416** · :octocat: [@lounisyounes](https://github.com/lounisyounes)
+👤 **Younes Lounis** · 🆔 **300157416** · [@lounisyounes](https://github.com/lounisyounes)
 Collège Boréal · Automne 2026
 
 <p align="center">
