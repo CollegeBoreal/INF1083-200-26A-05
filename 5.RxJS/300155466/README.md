@@ -13,7 +13,7 @@ Comprendre l'utilisation de RxJS et des Observables dans une application NativeS
 
 ## 1. Code source et exécution
 
-Le code source du projet est disponible dans le dossier [b300155466](./b300155466).
+Le code source est disponible dans le dossier [b300155466](./b300155466).
 
 Depuis le dossier 5.RxJS/300155466, exécuter :
 
@@ -31,7 +31,7 @@ Création du projet NativeScript Angular avec le template de navigation par ongl
 ns.cmd create b300155466 --template @nativescript/template-tab-navigation-ng
 ```
 
-<img src="images/01-projet.png" width="600">
+<img src="images/01-projet.png" width="500">
 
 ## 3. Structure du projet
 
@@ -41,7 +41,7 @@ L'application contient trois onglets :
 - Browse
 - Search
 
-<img src="images/02-structure.png" width="500">
+<img src="images/02-structure.png" width="450">
 
 ## 4. Organisation des données
 
@@ -71,7 +71,7 @@ Le composant Search utilise les fonctions suivantes :
 
 - defer() : création de l'Observable.
 - map() : filtrage des pays selon leur capitale.
-- subscribe() : récupération des résultats.
+- subscribe() : abonnement à l'Observable et récupération des résultats.
 
 Capture de référence :
 
@@ -81,7 +81,7 @@ Capture de référence :
 
 L'interface contient :
 
-- Un champ de saisie TextField.
+- Un champ TextField pour saisir une capitale.
 - Un bouton Rechercher.
 - Une zone d'affichage des résultats.
 
@@ -103,22 +103,14 @@ Capture de référence :
 
 Exemple de recherche :
 
-- Capitale : Ottawa
-- Pays attendu : Canada
+- Capitale : Ottawa.
+- Pays attendu : Canada.
 
-Illustration de référence :
+Illustration de référence, et non résultat de mon test actuel :
 
 <img src="images/08-resultat.png" width="300">
 
-## 10. Vérification dans la console
-
-La console permet de vérifier les données et de détecter les erreurs éventuelles.
-
-Illustration de référence :
-
-<img src="images/09-console.png" width="600">
-
-## 11. Exécution réelle de mon application
+## 10. Exécution réelle de mon application
 
 J'ai compilé et lancé mon application sur l'émulateur Android.
 
@@ -138,7 +130,7 @@ Capture personnelle de mon application :
 
 <img src="images/10-execution.png" width="300">
 
-## 12. Publication sur GitHub
+## 11. Publication sur GitHub
 
 Le code source a été ajouté au dépôt GitHub.
 
@@ -161,9 +153,9 @@ git push origin main
 
 ## Conclusion
 
-Ce laboratoire m'a permis de comprendre les Observables, les requêtes HTTP et le filtrage des données avec RxJS.
+Ce laboratoire m'a permis de découvrir les Observables, les requêtes HTTP et le filtrage des données avec RxJS.
 
-Le code source est disponible sur GitHub. L'application compile et démarre correctement sur Android. La récupération des résultats de recherche reste à valider.
+Le code source est disponible sur GitHub. L'application compile et démarre correctement sur Android. La récupération des résultats reste à valider.
 
 ## Références
 
