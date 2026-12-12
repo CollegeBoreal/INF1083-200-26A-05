@@ -7,15 +7,15 @@
 - **Cours :** INF1083-200-26A-05
 - **Session :** Automne 2026
 
-## Objectif du laboratoire
+## Objectif
 
-L'objectif est de comprendre l'utilisation de RxJS et des Observables dans une application NativeScript Angular afin de rechercher un pays à partir de sa capitale.
+Comprendre l'utilisation de RxJS et des Observables dans une application NativeScript Angular permettant de rechercher un pays à partir de sa capitale.
 
-## 1. Code source et instructions d'exécution
+## 1. Code source et exécution
 
 Le code source du projet est disponible dans le dossier [b300155466](./b300155466).
 
-Depuis le répertoire 5.RxJS/300155466, exécuter les commandes suivantes :
+Depuis le dossier 5.RxJS/300155466, exécuter :
 
 ```powershell
 cd b300155466
@@ -23,17 +23,15 @@ npm install
 ns.cmd run android
 ```
 
-Un émulateur Android doit être démarré.
-
 ## 2. Création du projet
 
-Le projet utilise le template NativeScript Angular avec navigation par onglets.
+Création du projet NativeScript Angular avec le template de navigation par onglets.
 
 ```powershell
 ns.cmd create b300155466 --template @nativescript/template-tab-navigation-ng
 ```
 
-![Création du projet](images/01-projet.png)
+<img src="images/01-projet.png" width="600">
 
 ## 3. Structure du projet
 
@@ -43,61 +41,90 @@ L'application contient trois onglets :
 - Browse
 - Search
 
-Les principaux fichiers du projet sont :
+<img src="images/02-structure.png" width="500">
 
-- package.json
-- nativescript.config.ts
-- src/app/app.component.html
-- src/app/search/search.component.ts
-- src/app/search/search.component.html
-- src/app/search/search.module.ts
+## 4. Organisation des données
 
-![Structure du projet](images/02-structure.png)
+Le modèle Country et le service APICall représentent l'organisation étudiée dans le laboratoire.
 
-## 4. Récupération des données
+Capture de référence :
 
-J'utilise Http.getJSON() de NativeScript pour récupérer les informations des pays depuis la source suivante :
+<img src="images/03-shared.png" width="600">
+
+## 5. Requêtes HTTP
+
+Le laboratoire présente l'utilisation de HttpClient pour récupérer des données distantes.
+
+Dans la version actuelle du projet, j'utilise Http.getJSON() de NativeScript.
+
+Source des données :
 
 https://raw.githubusercontent.com/mledoze/countries/master/countries.json
 
-## 5. Utilisation de RxJS
+Capture de référence :
+
+<img src="images/04-httpclient.png" width="600">
+
+## 6. Utilisation de RxJS
 
 Le composant Search utilise les fonctions suivantes :
 
 - defer() : création de l'Observable.
-- map() : filtrage des pays selon la capitale.
+- map() : filtrage des pays selon leur capitale.
 - subscribe() : récupération des résultats.
 
-La méthode searchCapital() permet de lancer la recherche.
+Capture de référence :
 
-## 6. Interface utilisateur
+<img src="images/05-search.png" width="600">
+
+## 7. Interface utilisateur
 
 L'interface contient :
 
-- Un champ TextField pour saisir une capitale.
+- Un champ de saisie TextField.
 - Un bouton Rechercher.
-- Un message indiquant l'état de la recherche.
-- Une zone d'affichage des pays.
+- Une zone d'affichage des résultats.
 
-La valeur saisie est récupérée directement depuis le champ TextField.
+Capture de référence :
 
-## 7. Compilation du projet
+<img src="images/06-template.png" width="500">
 
-Pour compiler le projet Android :
+## 8. Récupération de la saisie
 
-```powershell
-ns.cmd build android
-```
+Le laboratoire présente les formulaires Angular et la directive ngModel.
 
-La compilation du projet a été réalisée avec succès.
+Dans mon code actuel, la valeur est récupérée directement depuis le champ TextField.
 
-## 8. Exécution et tests
+Capture de référence :
+
+<img src="images/07-forms.png" width="600">
+
+## 9. Résultat attendu
+
+Exemple de recherche :
+
+- Capitale : Ottawa
+- Pays attendu : Canada
+
+Illustration de référence :
+
+<img src="images/08-resultat.png" width="300">
+
+## 10. Vérification dans la console
+
+La console permet de vérifier les données et de détecter les erreurs éventuelles.
+
+Illustration de référence :
+
+<img src="images/09-console.png" width="600">
+
+## 11. Exécution réelle de mon application
+
+J'ai compilé et lancé mon application sur l'émulateur Android.
 
 ```powershell
 ns.cmd run android
 ```
-
-L'application a été installée et lancée sur l'émulateur Android.
 
 Test effectué :
 
@@ -105,22 +132,15 @@ Test effectué :
 - Résultat attendu : France.
 - Résultat observé : Recherche en cours.
 
-La saisie et le bouton fonctionnent. La récupération des résultats depuis Android reste à valider.
+La compilation et le lancement de l'application ont réussi. La récupération des résultats reste à valider.
 
-## 9. Difficultés rencontrées
+Capture personnelle de mon application :
 
-Pendant ce laboratoire, j'ai rencontré plusieurs difficultés :
+<img src="images/10-execution.png" width="300">
 
-- Connexion de l'émulateur Android.
-- Configuration de la navigation.
-- Récupération du texte saisi.
-- Chargement des données distantes.
+## 12. Publication sur GitHub
 
-J'ai corrigé les problèmes de compilation et de démarrage de l'application.
-
-## 10. Publication du code source
-
-Le projet a été ajouté au dépôt GitHub avec les commandes suivantes :
+Le code source a été ajouté au dépôt GitHub.
 
 ```powershell
 git add .
@@ -128,9 +148,7 @@ git commit -m "Ajout du code source du laboratoire 5 RxJS"
 git push origin main
 ```
 
-Le code source est disponible pour permettre la compilation et l'exécution du projet.
-
-## 11. Technologies utilisées
+## Technologies utilisées
 
 - NativeScript
 - Angular
@@ -139,13 +157,13 @@ Le code source est disponible pour permettre la compilation et l'exécution du p
 - HTTP
 - Visual Studio Code
 - Android Emulator
-- Git et GitHub
+- GitHub
 
 ## Conclusion
 
-Ce laboratoire m'a permis de découvrir les Observables de RxJS, les requêtes HTTP, le filtrage des données et la création d'une interface mobile avec NativeScript Angular.
+Ce laboratoire m'a permis de comprendre les Observables, les requêtes HTTP et le filtrage des données avec RxJS.
 
-Le projet compile et démarre correctement. La récupération complète des résultats reste à valider.
+Le code source est disponible sur GitHub. L'application compile et démarre correctement sur Android. La récupération des résultats de recherche reste à valider.
 
 ## Références
 
