@@ -7,144 +7,149 @@
 - **Cours :** INF1083-200-26A-05
 - **Session :** Automne 2026
 
-## Introduction
+## Objectif du laboratoire
 
-L'objectif de ce laboratoire est de découvrir l'utilisation de RxJS dans une application NativeScript Angular.
+L'objectif est de comprendre l'utilisation de RxJS et des Observables dans une application NativeScript Angular afin de rechercher un pays à partir de sa capitale.
 
-L'application permet de rechercher un pays à partir du nom de sa capitale en utilisant une API REST et les Observables de RxJS.
+## 1. Code source et instructions d'exécution
 
-Les captures présentées sont des illustrations de référence. La réalisation et les tests personnels restent à valider.
+Le code source du projet est disponible dans le dossier [b300155466](./b300155466).
 
-## 1. Création du projet
+Depuis le répertoire 5.RxJS/300155466, exécuter les commandes suivantes :
 
-Pour créer le projet NativeScript Angular, on utilise la commande suivante :
-
-```bash
-ns create b300155466 --template @nativescript/template-tab-navigation-ng
+```powershell
 cd b300155466
+npm install
+ns.cmd run android
 ```
 
-Le template utilisé permet de créer une application mobile avec plusieurs onglets.
+Un émulateur Android doit être démarré.
+
+## 2. Création du projet
+
+Le projet utilise le template NativeScript Angular avec navigation par onglets.
+
+```powershell
+ns.cmd create b300155466 --template @nativescript/template-tab-navigation-ng
+```
 
 ![Création du projet](images/01-projet.png)
 
-## 2. Structure du projet
+## 3. Structure du projet
 
-L'application contient trois onglets principaux :
+L'application contient trois onglets :
 
-- Home : page d'accueil.
-- Browse : page de consultation.
-- Search : page de recherche.
+- Home
+- Browse
+- Search
 
-Chaque composant possède ses propres fichiers pour gérer son interface et son fonctionnement.
+Les principaux fichiers du projet sont :
+
+- package.json
+- nativescript.config.ts
+- src/app/app.component.html
+- src/app/search/search.component.ts
+- src/app/search/search.component.html
+- src/app/search/search.module.ts
 
 ![Structure du projet](images/02-structure.png)
 
-## 3. Création du dossier Shared
+## 4. Récupération des données
 
-Le dossier shared contient les éléments communs utilisés dans l'application :
+J'utilise Http.getJSON() de NativeScript pour récupérer les informations des pays depuis la source suivante :
 
-- Le modèle Country pour représenter les informations des pays.
-- Le service APICall pour récupérer les données depuis l'API REST.
+https://raw.githubusercontent.com/mledoze/countries/master/countries.json
 
-Cette organisation permet de séparer la récupération des données de l'interface utilisateur.
+## 5. Utilisation de RxJS
 
-![Dossier Shared](images/03-shared.png)
+Le composant Search utilise les fonctions suivantes :
 
-## 4. Configuration de HttpClient
+- defer() : création de l'Observable.
+- map() : filtrage des pays selon la capitale.
+- subscribe() : récupération des résultats.
 
-Le module NativeScriptHttpClientModule permet d'effectuer des requêtes HTTP vers une API externe.
+La méthode searchCapital() permet de lancer la recherche.
 
-Les données retournées peuvent ensuite être utilisées dans les composants Angular.
+## 6. Interface utilisateur
 
-![Configuration HTTP](images/04-httpclient.png)
+L'interface contient :
 
-## 5. Modification du composant Search
+- Un champ TextField pour saisir une capitale.
+- Un bouton Rechercher.
+- Un message indiquant l'état de la recherche.
+- Une zone d'affichage des pays.
 
-Le composant Search permet de rechercher un pays à partir de sa capitale.
+La valeur saisie est récupérée directement depuis le champ TextField.
 
-La méthode searchCapital() utilise le service APICall pour envoyer une requête à l'API.
+## 7. Compilation du projet
 
-La méthode subscribe() permet de récupérer les données retournées par l'Observable.
+Pour compiler le projet Android :
 
-![Composant Search](images/05-search.png)
-
-## 6. Création de l'interface utilisateur
-
-L'interface de recherche contient :
-
-- Un champ de saisie pour entrer une capitale.
-- Un bouton Search pour lancer la recherche.
-- Une liste permettant d'afficher les résultats.
-
-L'objectif est de proposer une interface simple et facile à utiliser.
-
-![Interface Search](images/06-template.png)
-
-## 7. Activation des formulaires Angular
-
-Le module NativeScriptFormsModule permet d'utiliser les formulaires Angular dans l'application.
-
-La directive ngModel permet de récupérer la valeur saisie par l'utilisateur et de la transmettre au composant Search.
-
-![Configuration des formulaires](images/07-forms.png)
-
-## 8. Test de l'application
-
-Pour lancer l'application sur Android, on utilise la commande :
-
-```bash
-ns run android
+```powershell
+ns.cmd build android
 ```
 
-### Exemple de recherche attendu
+La compilation du projet a été réalisée avec succès.
 
-- Capitale saisie : Ottawa
-- Pays correspondant : Canada
+## 8. Exécution et tests
 
-![Exemple de recherche](images/08-resultat.png)
+```powershell
+ns.cmd run android
+```
 
-## 9. Vérification des résultats dans la console
+L'application a été installée et lancée sur l'émulateur Android.
 
-La console permet de consulter les données retournées par l'API et de vérifier les résultats de la recherche.
+Test effectué :
 
-Elle permet également d'identifier les erreurs éventuelles lors de l'exécution de l'application.
+- Capitale saisie : Paris.
+- Résultat attendu : France.
+- Résultat observé : Recherche en cours.
 
-![Exemple de résultat dans la console](images/09-console.png)
+La saisie et le bouton fonctionnent. La récupération des résultats depuis Android reste à valider.
 
-## 10. Technologies utilisées
+## 9. Difficultés rencontrées
+
+Pendant ce laboratoire, j'ai rencontré plusieurs difficultés :
+
+- Connexion de l'émulateur Android.
+- Configuration de la navigation.
+- Récupération du texte saisi.
+- Chargement des données distantes.
+
+J'ai corrigé les problèmes de compilation et de démarrage de l'application.
+
+## 10. Publication du code source
+
+Le projet a été ajouté au dépôt GitHub avec les commandes suivantes :
+
+```powershell
+git add .
+git commit -m "Ajout du code source du laboratoire 5 RxJS"
+git push origin main
+```
+
+Le code source est disponible pour permettre la compilation et l'exécution du projet.
+
+## 11. Technologies utilisées
 
 - NativeScript
 - Angular
 - TypeScript
 - RxJS
-- API REST
-- HttpClient
+- HTTP
 - Visual Studio Code
 - Android Emulator
-- GitHub
-
-## 11. Notions abordées
-
-| Notion | Description |
-|---|---|
-| RxJS | Gestion des opérations asynchrones |
-| Observable | Récupération de données asynchrones |
-| subscribe() | Abonnement à un Observable |
-| HttpClient | Envoi de requêtes HTTP |
-| API REST | Accès aux données externes |
-| ngModel | Liaison entre la saisie et le composant |
-| Service Angular | Gestion et partage des données |
+- Git et GitHub
 
 ## Conclusion
 
-Ce laboratoire permet de comprendre le fonctionnement de RxJS et des Observables dans une application NativeScript Angular.
+Ce laboratoire m'a permis de découvrir les Observables de RxJS, les requêtes HTTP, le filtrage des données et la création d'une interface mobile avec NativeScript Angular.
 
-Il permet également de découvrir l'utilisation des services Angular, des requêtes HTTP, des formulaires et de l'affichage dynamique des données provenant d'une API REST.
+Le projet compile et démarre correctement. La récupération complète des résultats reste à valider.
 
 ## Références
 
 - https://rxjs.dev/
 - https://angular.dev/
-- https://rapidapi.com/
 - https://docs.nativescript.org/
+- https://github.com/mledoze/countries
