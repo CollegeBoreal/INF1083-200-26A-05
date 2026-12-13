@@ -91,7 +91,7 @@ Fichier `src/app/browse/browse.component.html` :
 ```xml
 <StackLayout class="page__content">
   <AbsoluteLayout #cible width="300" height="300" class="bg-primary m-15" borderRadius="20">
-    <Label text="Cible" class="h2 text-center" width="300" top="130" color="white"></Label>
+    <Image src="res://icon" width="200" height="200" left="50" top="50"></Image>
   </AbsoluteLayout>
   <Button text="Animate" (tap)="animate(cible)" class="btn btn-primary btn-active"></Button>
 </StackLayout>
@@ -161,7 +161,7 @@ ns run android --no-hmr             # lancement sur l'émulateur
 - Sur la page Home, le bouton passe du rouge au vert en 2 secondes et garde la couleur verte.
 - Sur la page Browse, le bouton Animate lance la séquence d'animations. La capture 04 montre la cible en rotation pendant la séquence. Le message `Animation finished` s'affiche dans les journaux à la fin.
 - La transition rouge vers vert de la page Home n'est pas capturée en cours d'animation : la capture 01 montre l'état final (vert).
-- Première version : la cible était une image `res://icon` qui ne se chargeait pas sur l'émulateur (`Missing Image with resourceID: res://icon`). L'animation s'appliquait donc à une image vide. J'ai remplacé la cible par la boîte colorée elle-même, qui porte maintenant le texte « Cible ».
+- Première version : la cible était une image `res://icon` qui ne se chargeait pas sur l'émulateur (`Missing Image with resourceID: res://icon`), et l'animation s'appliquait à une image vide. Correction : l'icône a été copiée dans `App_Resources/Android/src/main/res/drawable-*/icon.png`, et l'image est de nouveau la cible, comme dans l'énoncé.
 
 ---
 
