@@ -325,12 +325,10 @@ export class HomeComponent implements OnInit {
 
 ### 🔹 Interface améliorée
 
-<table>
-<tr>
-<td align="center" width="50%"><img src="images/fr8.png" alt="Validation"><br><sub>🔴 Validation : champs obligatoires</sub></td>
-<td align="center" width="50%"><img src="images/fr7.png" alt="Interface finale"><br><sub>🟢 Formulaire rempli + sortie de la console</sub></td>
-</tr>
-</table>
+<div align="center">
+<img src="images/fr7.png" alt="Interface finale" width="60%">
+<br><sub>🟢 Formulaire rempli, message de succès et sortie de la console</sub>
+</div>
 
 ### 🖥️ Sortie de la console
 
