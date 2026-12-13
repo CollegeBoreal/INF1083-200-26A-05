@@ -1,0 +1,68 @@
+<ActionBar>
+  <GridLayout columns="*, auto">
+    <Label col="0" text="CyberVeille" class="action-bar-title marque"></Label>
+    <Label col="1" text="&#xf2f1;" class="fas action-bar-icone" (tap)="actualiser()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page">
+    @if (kev.chargement() && !kev.catalogue()) {
+      <ActivityIndicator busy="true" class="mt-24"></ActivityIndicator>
+      <Label text="Téléchargement du catalogue de la CISA…" class="vide"></Label>
+    } @else if (kev.erreur() && !kev.catalogue()) {
+      <Label [text]="kev.erreur()" textWrap="true" class="vide erreur"></Label>
+      <Button text="Réessayer" (tap)="actualiser()" class="bouton bouton--principal"></Button>
+    } @else if (kev.catalogue(); as cat) {
+      <Label text="Vulnérabilités activement exploitées" class="titre-page"></Label>
+      <Label textWrap="true" class="sous-titre"
+        [text]="'Catalogue KEV de la CISA · version ' + cat.catalogVersion + (kev.source() === 'cache' ? ' · hors ligne' : '')"></Label>
+
+      <!-- Indicateurs -->
+      <GridLayout columns="*, *" rows="auto, auto" class="indicateurs">
+        <StackLayout row="0" col="0" class="kpi">
+          <Label [text]="kev.total()" class="kpi__valeur"></Label>
+          <Label text="vulnérabilités" class="kpi__libelle"></Label>
+        </StackLayout>
+        <StackLayout row="0" col="1" class="kpi kpi--alerte">
+          <Label [text]="kev.ajouts30Jours()" class="kpi__valeur"></Label>
+          <Label text="ajoutées en 30 jours" class="kpi__libelle"></Label>
+        </StackLayout>
+        <StackLayout row="1" col="0" class="kpi">
+          <Label [text]="kev.ajouts7Jours()" class="kpi__valeur"></Label>
+          <Label text="ajoutées en 7 jours" class="kpi__libelle"></Label>
+        </StackLayout>
+        <StackLayout row="1" col="1" class="kpi kpi--danger">
+          <Label [text]="kev.rancongiciels()" class="kpi__valeur"></Label>
+          <Label text="liées à des rançongiciels" class="kpi__libelle"></Label>
+        </StackLayout>
+      </GridLayout>
+
+      <!-- Top fournisseurs -->
+      <StackLayout class="carte">
+        <Label text="FOURNISSEURS LES PLUS TOUCHÉS" class="carte__titre"></Label>
+        @for (f of kev.topFournisseurs(); track f.nom) {
+          <GridLayout columns="110, *, 50" class="barre">
+            <Label col="0" [text]="f.nom" class="barre__nom"></Label>
+            <GridLayout col="1" class="barre__piste">
+              <StackLayout class="barre__plein" horizontalAlignment="left" [width]="f.pourcentage + '%'"></StackLayout>
+            </GridLayout>
+            <Label col="2" [text]="f.total" class="barre__total"></Label>
+          </GridLayout>
+        }
+      </StackLayout>
+
+      <!-- Derniers ajouts -->
+      <StackLayout class="carte carte--liste">
+        <Label text="DERNIERS AJOUTS" class="carte__titre carte__titre--marge"></Label>
+        @for (v of kev.derniersAjouts(); track v.cveID) {
+          <StackLayout (tap)="ouvrir(v)">
+            <VulnItem [vuln]="v"></VulnItem>
+          </StackLayout>
+        }
+      </StackLayout>
+
+      <Label [text]="'Publié par la CISA le ' + (cat.dateReleased | dateFr)" class="note centre"></Label>
+    }
+  </StackLayout>
+</ScrollView>

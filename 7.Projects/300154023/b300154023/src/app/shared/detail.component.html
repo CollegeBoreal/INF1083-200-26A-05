@@ -1,0 +1,79 @@
+<ActionBar>
+  <NavigationButton (tap)="retour()" android.systemIcon="ic_menu_back"></NavigationButton>
+  <Label [text]="vuln()?.cveID ?? 'Détail'" class="action-bar-title"></Label>
+</ActionBar>
+
+@if (vuln(); as v) {
+  <ScrollView>
+    <StackLayout class="page-detail">
+      <!-- En-tête -->
+      <StackLayout class="carte carte--entete">
+        <Label [text]="v.vendorProject + ' · ' + v.product" class="entete__produit"></Label>
+        <Label [text]="v.vulnerabilityName" textWrap="true" class="entete__titre"></Label>
+        <FlexboxLayout flexWrap="wrap" class="mt-8">
+          <Label [text]="'Ajoutée le ' + (v.dateAdded | dateFr)" class="puce"></Label>
+          <Label [text]="'Échéance ' + (v.dueDate | dateFr)" class="puce"></Label>
+          @if (v.knownRansomwareCampaignUse === 'Known') {
+            <Label text="Utilisée par des rançongiciels" class="puce puce--rancon"></Label>
+          }
+          @for (cwe of v.cwes; track cwe) {
+            <Label [text]="cwe" class="puce"></Label>
+          }
+        </FlexboxLayout>
+      </StackLayout>
+
+      <!-- Score EPSS -->
+      <StackLayout class="carte">
+        <Label text="PROBABILITÉ D'EXPLOITATION (EPSS)" class="carte__titre"></Label>
+        @if (epssChargement()) {
+          <ActivityIndicator busy="true" class="mt-8"></ActivityIndicator>
+        } @else if (epss(); as s) {
+          <GridLayout columns="auto, *" class="mt-8">
+            <Label col="0" [text]="pourcentage(s.epss)" [class]="'epss__valeur epss--' + niveauEpss(s.epss)"></Label>
+            <Label col="1" textWrap="true" class="epss__texte"
+              [text]="'Plus élevée que ' + pourcentage(s.percentile) + ' des vulnérabilités connues (score du ' + (s.date | dateFr) + ').'"></Label>
+          </GridLayout>
+          <GridLayout columns="*" class="jauge">
+            <StackLayout [class]="'jauge__barre epss-fond--' + niveauEpss(s.epss)" horizontalAlignment="left"
+              [width]="(s.epss * 100) + '%'"></StackLayout>
+          </GridLayout>
+          <Label text="Source : FIRST.org — probabilité d'exploitation dans les 30 prochains jours." textWrap="true" class="note"></Label>
+        } @else {
+          <Label text="Score EPSS indisponible pour le moment." class="note"></Label>
+        }
+      </StackLayout>
+
+      <!-- Description -->
+      <StackLayout class="carte">
+        <Label text="DESCRIPTION" class="carte__titre"></Label>
+        <Label [text]="v.shortDescription" textWrap="true" class="texte"></Label>
+      </StackLayout>
+
+      <!-- Action requise -->
+      <StackLayout class="carte carte--action">
+        <Label text="ACTION REQUISE" class="carte__titre"></Label>
+        <Label [text]="v.requiredAction" textWrap="true" class="texte"></Label>
+      </StackLayout>
+
+      <!-- Références -->
+      @if (liens().length) {
+        <StackLayout class="carte">
+          <Label text="RÉFÉRENCES" class="carte__titre"></Label>
+          @for (lien of liens(); track lien) {
+            <Label [text]="lien" textWrap="true" class="lien" (tap)="ouvrirLien(lien)"></Label>
+          }
+        </StackLayout>
+      }
+
+      <!-- Actions -->
+      <GridLayout columns="*, *" class="actions">
+        <Button col="0" [text]="favori() ? '★ Retirer' : '☆ Favori'" (tap)="basculerFavori()"
+          [class]="favori() ? 'bouton bouton--actif' : 'bouton'"></Button>
+        <Button col="1" text="Partager" (tap)="partager()" class="bouton"></Button>
+      </GridLayout>
+      <Button text="Voir la fiche complète sur NVD" (tap)="ouvrirNvd()" class="bouton bouton--principal"></Button>
+    </StackLayout>
+  </ScrollView>
+} @else {
+  <Label text="Vulnérabilité introuvable." class="vide"></Label>
+}

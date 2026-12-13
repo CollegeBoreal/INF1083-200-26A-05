@@ -1,0 +1,23 @@
+<ActionBar>
+  <Label text="Favoris" class="action-bar-title"></Label>
+</ActionBar>
+
+<GridLayout>
+  @if (liste().length) {
+    <GridLayout rows="auto, *">
+      <Label row="0" textWrap="true" class="filtres__compte bandeau"
+        [text]="liste().length + ' vulnérabilité' + (liste().length > 1 ? 's' : '') + ' suivie' + (liste().length > 1 ? 's' : '')"></Label>
+      <ListView row="1" [items]="liste()" (itemTap)="onItemTap($event)" class="liste">
+        <ng-template let-item="item">
+          <VulnItem [vuln]="item"></VulnItem>
+        </ng-template>
+      </ListView>
+    </GridLayout>
+  } @else {
+    <StackLayout verticalAlignment="center" class="etat-vide">
+      <Label text="&#xf005;" class="far etat-vide__icone"></Label>
+      <Label text="Aucun favori pour l'instant" class="etat-vide__titre"></Label>
+      <Label text="Ouvrez une vulnérabilité et touchez « Favori » pour la suivre ici, même hors ligne." textWrap="true" class="etat-vide__texte"></Label>
+    </StackLayout>
+  }
+</GridLayout>

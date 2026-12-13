@@ -1,0 +1,28 @@
+<ActionBar>
+  <Label text="Vulnérabilités" class="action-bar-title"></Label>
+</ActionBar>
+
+<GridLayout rows="auto, auto, *">
+  <SearchBar row="0" hint="CVE, fournisseur ou produit…" textFieldHintColor="#8FA3BF" (textChange)="onTexte($event)" (clear)="onEffacer()"
+    (loaded)="onRechercheChargee($event)"
+    class="recherche"></SearchBar>
+
+  <GridLayout row="1" columns="*, auto" class="filtres">
+    <Label col="0" verticalAlignment="center" class="filtres__compte"
+      [text]="resultats().length + ' résultat' + (resultats().length > 1 ? 's' : '')"></Label>
+    <StackLayout col="1" orientation="horizontal" verticalAlignment="center">
+      <Label text="Rançongiciels" class="filtres__libelle" verticalAlignment="center"></Label>
+      <Switch [checked]="rancongicielSeulement()" (checkedChange)="onFiltre($event)" class="interrupteur"></Switch>
+    </StackLayout>
+  </GridLayout>
+
+  @if (kev.chargement() && !kev.catalogue()) {
+    <ActivityIndicator row="2" busy="true" verticalAlignment="top" class="mt-24"></ActivityIndicator>
+  } @else {
+    <ListView row="2" [items]="resultats()" (itemTap)="onItemTap($event)" class="liste">
+      <ng-template let-item="item">
+        <VulnItem [vuln]="item"></VulnItem>
+      </ng-template>
+    </ListView>
+  }
+</GridLayout>

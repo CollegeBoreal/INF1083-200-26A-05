@@ -1,0 +1,9 @@
+<GridLayout columns="*, auto" rows="auto, auto, auto" class="vuln" [class.vuln--rancon]="vuln.knownRansomwareCampaignUse === 'Known'">
+  <Label row="0" col="0" [text]="vuln.cveID" class="vuln__cve"></Label>
+  <Label row="0" col="1" [text]="vuln.dateAdded | dateFr" class="vuln__date" verticalAlignment="center"></Label>
+  @if (vuln.knownRansomwareCampaignUse === 'Known') {
+    <Label row="0" col="0" text="RANÇONGICIEL" class="badge badge--rancon" horizontalAlignment="right" verticalAlignment="center"></Label>
+  }
+  <Label row="1" col="0" colSpan="2" [text]="vuln.vendorProject + ' · ' + vuln.product" class="vuln__produit"></Label>
+  <Label row="2" col="0" colSpan="2" [text]="vuln.vulnerabilityName" class="vuln__nom"></Label>
+</GridLayout>
