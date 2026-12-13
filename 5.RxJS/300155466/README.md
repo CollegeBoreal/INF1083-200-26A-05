@@ -9,13 +9,15 @@
 
 ## Objectif
 
-Comprendre l'utilisation de RxJS et des Observables dans une application NativeScript Angular permettant de rechercher un pays à partir de sa capitale.
+Comprendre les Observables et l'utilisation de RxJS dans une application permettant de rechercher un pays à partir de sa capitale.
 
-## 1. Code source et exécution
+## 1. Code source
 
 Le code source est disponible dans le dossier [b300155466](./b300155466).
 
-Depuis le dossier 5.RxJS/300155466, exécuter :
+## 2. Exécution du projet
+
+Depuis le dossier du laboratoire :
 
 ```powershell
 cd b300155466
@@ -23,143 +25,30 @@ npm install
 ns.cmd run android
 ```
 
-## 2. Création du projet
+## 3. Utilisation de RxJS
 
-Création du projet NativeScript Angular avec le template de navigation par onglets.
+J'utilise les fonctions `defer()`, `map()` et `subscribe()` pour récupérer et filtrer les données des pays selon leur capitale.
 
-```powershell
-ns.cmd create b300155466 --template @nativescript/template-tab-navigation-ng
-```
+<img src="images/02-search.png" width="650">
 
-<img src="images/01-projet.png" width="500">
+## 4. Interface utilisateur
 
-## 3. Structure du projet
+L'interface contient un champ de saisie, un bouton Rechercher et une zone d'affichage des résultats.
 
-L'application contient trois onglets :
+<img src="images/03-interface%20%281%29.png" width="650">
 
-- Home
-- Browse
-- Search
+## 5. Vérification des données
 
-<img src="images/02-structure.png" width="450">
+J'ai vérifié la source des données avec PowerShell en recherchant la capitale Paris.
 
-## 4. Organisation des données
+Le résultat obtenu est France.
 
-Le modèle Country et le service APICall représentent l'organisation étudiée dans le laboratoire.
+<img src="images/04-verification.png" width="600">
 
-Capture de référence :
-
-<img src="images/03-shared.png" width="600">
-
-## 5. Requêtes HTTP
-
-Le laboratoire présente l'utilisation de HttpClient pour récupérer des données distantes.
-
-Dans la version actuelle du projet, j'utilise Http.getJSON() de NativeScript.
-
-Source des données :
-
-https://raw.githubusercontent.com/mledoze/countries/master/countries.json
-
-Capture de référence :
-
-<img src="images/04-httpclient.png" width="600">
-
-## 6. Utilisation de RxJS
-
-Le composant Search utilise les fonctions suivantes :
-
-- defer() : création de l'Observable.
-- map() : filtrage des pays selon leur capitale.
-- subscribe() : abonnement à l'Observable et récupération des résultats.
-
-Capture de référence :
-
-<img src="images/05-search.png" width="600">
-
-## 7. Interface utilisateur
-
-L'interface contient :
-
-- Un champ TextField pour saisir une capitale.
-- Un bouton Rechercher.
-- Une zone d'affichage des résultats.
-
-Capture de référence :
-
-<img src="images/06-template.png" width="500">
-
-## 8. Récupération de la saisie
-
-Le laboratoire présente les formulaires Angular et la directive ngModel.
-
-Dans mon code actuel, la valeur est récupérée directement depuis le champ TextField.
-
-Capture de référence :
-
-<img src="images/07-forms.png" width="600">
-
-## 9. Résultat attendu
-
-Exemple de recherche :
-
-- Capitale : Ottawa.
-- Pays attendu : Canada.
-
-Illustration de référence, et non résultat de mon test actuel :
-
-<img src="images/08-resultat.png" width="300">
-
-## 10. Exécution réelle de mon application
+## 6. Exécution sur Android
 
 J'ai compilé et lancé mon application sur l'émulateur Android.
 
-```powershell
-ns.cmd run android
-```
-
-Test effectué :
-
 - Capitale saisie : Paris.
 - Résultat attendu : France.
-- Résultat observé : Recherche en cours.
-
-La compilation et le lancement de l'application ont réussi. La récupération des résultats reste à valider.
-
-Capture personnelle de mon application :
-
-<img src="images/10-execution.png" width="300">
-
-## 11. Publication sur GitHub
-
-Le code source a été ajouté au dépôt GitHub.
-
-```powershell
-git add .
-git commit -m "Ajout du code source du laboratoire 5 RxJS"
-git push origin main
-```
-
-## Technologies utilisées
-
-- NativeScript
-- Angular
-- TypeScript
-- RxJS
-- HTTP
-- Visual Studio Code
-- Android Emulator
-- GitHub
-
-## Conclusion
-
-Ce laboratoire m'a permis de découvrir les Observables, les requêtes HTTP et le filtrage des données avec RxJS.
-
-Le code source est disponible sur GitHub. L'application compile et démarre correctement sur Android. La récupération des résultats reste à valider.
-
-## Références
-
-- https://rxjs.dev/
-- https://angular.dev/
-- https://docs.nativescript.org/
-- https://github.com/mledoze/countries
+- Rés
