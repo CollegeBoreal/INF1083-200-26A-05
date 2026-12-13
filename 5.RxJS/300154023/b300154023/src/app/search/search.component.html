@@ -1,0 +1,21 @@
+<ActionBar>
+  <Label text="Search"></Label>
+</ActionBar>
+
+<StackLayout class="form recherche">
+  <TextField class="input" hint="Capital" autocapitalizationType="none" returnKeyType="search"
+    (returnPress)="searchCapital()" [(ngModel)]="name"></TextField>
+
+  <Button text="Search" class="btn btn-primary" (tap)="searchCapital()"></Button>
+
+  <Label [text]="message" textWrap="true" class="message"></Label>
+
+  <ListView [items]="countries" height="650">
+    <ng-template let-item="item">
+      <StackLayout class="pays">
+        <Label [text]="item.name" class="pays__nom"></Label>
+        <Label [text]="'Capitale : ' + item.capital" class="pays__capitale"></Label>
+      </StackLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>
