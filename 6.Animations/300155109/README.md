@@ -1,4 +1,4 @@
-﻿# INF1083 — Laboratoire 6 : Animations
+# INF1083 — Laboratoire 6 : Animations
 
 **Étudiante :** Alexia Kabore
 **Matricule :** 300155109
@@ -141,10 +141,6 @@ ns run android --no-hmr             # lancement sur l'émulateur
 
 ![Bouton animé](images/01-bouton-anime-vert.png)
 
-### Page Browse : animation en cours (rotation)
-
-![Animation en cours](images/04-animation-en-cours.png)
-
 ### Menu latéral
 
 ![Menu drawer](images/02-menu-drawer.png)
@@ -159,8 +155,7 @@ ns run android --no-hmr             # lancement sur l'émulateur
 
 - Le projet compile et s'exécute sur l'émulateur Android.
 - Sur la page Home, le bouton passe du rouge au vert en 2 secondes et garde la couleur verte.
-- Sur la page Browse, le bouton Animate lance la séquence d'animations. La capture 04 montre la cible en rotation pendant la séquence. Le message `Animation finished` s'affiche dans les journaux à la fin.
-- La transition rouge vers vert de la page Home n'est pas capturée en cours d'animation : la capture 01 montre l'état final (vert).
+- Sur la page Browse, le bouton Animate lance la séquence d'animations. Le message `Animation finished` s'affiche dans les journaux à la fin. Les captures montrent l'état initial et l'état final, qui sont identiques ; la transition intermédiaire n'a pas été capturée.
 - Première version : la cible était une image `res://icon` qui ne se chargeait pas sur l'émulateur (`Missing Image with resourceID: res://icon`). L'animation s'appliquait donc à une image vide. J'ai remplacé la cible par la boîte colorée elle-même, qui porte maintenant le texte « Cible ».
 
 ---
