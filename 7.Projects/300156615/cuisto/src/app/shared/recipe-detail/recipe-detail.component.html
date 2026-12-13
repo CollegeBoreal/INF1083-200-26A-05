@@ -1,0 +1,53 @@
+<ActionBar class="action-bar">
+  <NavigationButton (tap)="onBackTap()" android.systemIcon="ic_menu_back"></NavigationButton>
+  <Label text="Recette" class="action-bar-title"></Label>
+</ActionBar>
+
+<GridLayout rows="*" class="page-bg">
+
+  <ActivityIndicator [busy]="loading" [visibility]="loading ? 'visible' : 'collapse'" class="spinner"></ActivityIndicator>
+
+  @if (error) {
+    <Label [text]="error" class="message error-msg" textWrap="true"></Label>
+  }
+
+  @if (meal) {
+    <ScrollView>
+      <StackLayout>
+        <Image [src]="meal.thumb" class="detail-img" stretch="aspectFill" height="260"></Image>
+
+        <StackLayout class="detail-body">
+          <Label [text]="meal.name" class="detail-title" textWrap="true"></Label>
+
+          <StackLayout orientation="horizontal" class="chips-row">
+            @if (meal.category) {
+              <Label [text]="meal.category" class="badge"></Label>
+            }
+            @if (meal.area && meal.area.toLowerCase() !== 'unknown') {
+              <Label [text]="meal.area" class="badge badge-alt"></Label>
+            }
+          </StackLayout>
+
+          <GridLayout columns="*, *" class="actions">
+            <Button col="0" [text]="favorite ? '♥ Retirer' : '♡ Favori'" (tap)="toggleFavorite()"
+                    [class]="favorite ? 'btn-fav btn-fav-on' : 'btn-fav'"></Button>
+            <Button col="1" text="Partager" (tap)="share()" class="btn-share"></Button>
+          </GridLayout>
+
+          <Label text="Ingrédients" class="section-title"></Label>
+          <StackLayout class="ingredients">
+            @for (ing of meal.ingredients; track $index) {
+              <GridLayout columns="*, auto" class="ingredient">
+                <Label col="0" [text]="ing.name" class="ingredient-name" textWrap="true"></Label>
+                <Label col="1" [text]="ing.measure" class="ingredient-measure"></Label>
+              </GridLayout>
+            }
+          </StackLayout>
+
+          <Label text="Préparation" class="section-title"></Label>
+          <Label [text]="meal.instructions" class="instructions" textWrap="true"></Label>
+        </StackLayout>
+      </StackLayout>
+    </ScrollView>
+  }
+</GridLayout>

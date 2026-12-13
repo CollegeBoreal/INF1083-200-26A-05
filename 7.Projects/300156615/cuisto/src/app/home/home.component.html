@@ -1,0 +1,48 @@
+<ActionBar title="Cuisto" class="action-bar"></ActionBar>
+
+<ScrollView class="page-bg">
+  <StackLayout>
+
+    @if (error) {
+      <Label [text]="error" class="message error-msg" textWrap="true"></Label>
+    }
+
+    <!-- Recette du jour -->
+    <Label text="Recette du jour" class="section-title"></Label>
+
+    <ActivityIndicator [busy]="loadingHero" [visibility]="loadingHero ? 'visible' : 'collapse'" class="spinner"></ActivityIndicator>
+
+    @if (hero) {
+      <GridLayout class="hero" height="220" [nsRouterLink]="['../recipe', hero.id]">
+        <Image [src]="hero.thumb" stretch="aspectFill"></Image>
+        <StackLayout class="hero-overlay" verticalAlignment="bottom">
+          <Label [text]="hero.name" class="hero-title" textWrap="true"></Label>
+          <Label [text]="heroSub" class="hero-sub"></Label>
+        </StackLayout>
+      </GridLayout>
+    }
+
+    <Button text="Une autre idée" (tap)="loadHero()" class="btn-alt"></Button>
+
+    <!-- Catégories -->
+    <Label text="Catégories" class="section-title"></Label>
+
+    <ScrollView orientation="horizontal" class="chips-scroll">
+      <StackLayout orientation="horizontal" class="chips">
+        @for (c of categories; track c.id) {
+          <Label [text]="c.name" (tap)="selectCategory(c.name)"
+                 [class]="c.name === selected ? 'chip chip-active' : 'chip'"></Label>
+        }
+      </StackLayout>
+    </ScrollView>
+
+    <ActivityIndicator [busy]="loadingMeals" [visibility]="loadingMeals ? 'visible' : 'collapse'" class="spinner"></ActivityIndicator>
+
+    <StackLayout class="list">
+      @for (m of meals; track m.id) {
+        <RecipeCard [meal]="m"></RecipeCard>
+      }
+    </StackLayout>
+
+  </StackLayout>
+</ScrollView>

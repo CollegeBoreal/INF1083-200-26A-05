@@ -1,0 +1,8 @@
+<GridLayout class="card" columns="100, *" [nsRouterLink]="['../recipe', meal.id]">
+  <Image col="0" [src]="meal.thumb" class="card-img" stretch="aspectFill"></Image>
+
+  <StackLayout col="1" class="card-body" verticalAlignment="center">
+    <Label [text]="meal.name" class="card-title" textWrap="true"></Label>
+    <Label [text]="subtitle" class="card-sub" textWrap="true"></Label>
+  </StackLayout>
+</GridLayout>
