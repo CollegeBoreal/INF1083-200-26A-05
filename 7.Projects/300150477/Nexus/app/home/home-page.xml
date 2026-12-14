@@ -1,0 +1,137 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd"
+      actionBarHidden="true"
+      backgroundColor="#10101A"
+      loaded="onNexusLoaded">
+
+    <TabView androidTabsPosition="bottom"
+             selectedIndex="{{ selectedTabIndex }}"
+             tabBackgroundColor="#1B192A"
+             tabTextColor="#B9B3CC"
+             selectedTabTextColor="#D9BCFF"
+             androidSelectedTabHighlightColor="#B879FF">
+
+        <TabViewItem title="Explorer">
+            <ScrollView backgroundColor="#10101A">
+                <StackLayout padding="24">
+                    <Label text="NEXUS" color="#D9BCFF" fontSize="20" fontWeight="bold" />
+                    <Label text="Où veux-tu aller ?" color="#FFFFFF" fontSize="34"
+                           fontWeight="bold" textWrap="true" marginTop="24" />
+
+                    <StackLayout backgroundColor="#251B3B" borderRadius="20"
+                                 padding="20" marginTop="24">
+                        <Label text="Explorer Toronto" color="#FFFFFF"
+                               fontSize="23" fontWeight="bold" />
+
+                        <TextField text="{{ placeQuery }}"
+                                   hint="Adresse, gare ou lieu"
+                                   accessibilityLabel="Destination"
+                                   color="#FFFFFF"
+                                   placeholderColor="#CBBEE1"
+                                   returnKeyType="search"
+                                   returnPress="onSearchPlaces"
+                                   marginTop="12" />
+
+                        <Button text="Rechercher" tap="onSearchPlaces"
+                                backgroundColor="#5D35AF" color="#FFFFFF"
+                                borderRadius="12" marginTop="12" />
+
+                        <Label text="{{ searchStatus }}" color="#D9CDEB" textWrap="true" />
+                        <Label text="{{ favoriteSaveStatus }}"
+                               color="#D9BCFF" textWrap="true" />
+
+                        <Repeater items="{{ places }}">
+                            <Repeater.itemTemplate>
+                                <StackLayout backgroundColor="#1B192A" borderRadius="14"
+                                             padding="14" marginTop="10">
+                                    <Label text="{{ name }}" color="#FFFFFF"
+                                           fontSize="18" fontWeight="bold" textWrap="true" />
+                                    <Label text="{{ address }}" color="#B9B3CC"
+                                           textWrap="true" marginTop="4" />
+                                    <Button text="Comparer les trajets"
+                                            tap="onCompareFromMuseum"
+                                            backgroundColor="#5D35AF" color="#FFFFFF"
+                                            borderRadius="12" marginTop="10" />
+                                    <Button text="Ajouter aux favoris"
+                                            tap="onSaveFavorite"
+                                            backgroundColor="#251B3B" color="#D9BCFF"
+                                            borderRadius="12" marginTop="6" />
+                                </StackLayout>
+                            </Repeater.itemTemplate>
+                        </Repeater>
+                    </StackLayout>
+
+                    <StackLayout backgroundColor="#1B192A" borderRadius="20"
+                                 padding="20" marginTop="16">
+                        <Label text="Météo à Toronto" color="#FFFFFF"
+                               fontSize="20" fontWeight="bold" />
+                        <Label text="{{ weatherSummary }}" color="#B9B3CC"
+                               textWrap="true" marginTop="6" />
+                    </StackLayout>
+                </StackLayout>
+            </ScrollView>
+        </TabViewItem>
+
+        <TabViewItem title="Itinéraires">
+            <ScrollView backgroundColor="#10101A">
+                <StackLayout padding="24">
+                    <Label text="Itinéraires" color="#FFFFFF" fontSize="32" fontWeight="bold" />
+                    <Label text="Départ · Musée royal de l’Ontario" color="#B9B3CC"
+                           textWrap="true" marginTop="12" />
+
+                    <Label text="{{ routeDestination || 'Choisis une destination dans Explorer.' }}"
+                           color="#D9BCFF" fontSize="20" fontWeight="bold"
+                           textWrap="true" marginTop="8" />
+
+                    <Label text="{{ routeStatus }}" color="#B9B3CC"
+                           textWrap="true" marginTop="8" />
+
+                    <Repeater items="{{ routeResults }}">
+                        <Repeater.itemTemplate>
+                            <StackLayout backgroundColor="#1B192A" borderRadius="16"
+                                         padding="16" marginTop="12">
+                                <Label text="{{ title }}" color="#FFFFFF" fontSize="20"
+                                       fontWeight="bold" textWrap="true" />
+                                <Label text="{{ summary }}" color="#D9BCFF"
+                                       fontSize="16" textWrap="true" marginTop="6" />
+
+                                <Button text="Ouvrir dans Google Maps"
+                                        tap="onOpenRoute"
+                                        visibility="{{ canNavigate ? 'visible' : 'collapse' }}"
+                                        backgroundColor="#5D35AF" color="#FFFFFF"
+                                        borderRadius="12" marginTop="10" />
+                            </StackLayout>
+                        </Repeater.itemTemplate>
+                    </Repeater>
+                </StackLayout>
+            </ScrollView>
+        </TabViewItem>
+
+        <TabViewItem title="Favoris">
+            <ScrollView backgroundColor="#10101A">
+                <StackLayout padding="24">
+                    <Label text="Favoris" color="#FFFFFF" fontSize="32" fontWeight="bold" />
+
+                    <Button text="Actualiser" tap="onRefreshFavorites"
+                            backgroundColor="#251B3B" color="#D9BCFF"
+                            borderRadius="12" marginTop="12" />
+
+                    <Label text="{{ favoritesStatus }}" color="#B9B3CC"
+                           textWrap="true" marginTop="8" />
+
+                    <Repeater items="{{ favorites }}">
+                        <Repeater.itemTemplate>
+                            <StackLayout backgroundColor="#1B192A" borderRadius="16"
+                                         padding="16" marginTop="12">
+                                <Label text="{{ name }}" color="#FFFFFF" fontSize="20"
+                                       fontWeight="bold" textWrap="true" />
+                                <Label text="{{ address }}" color="#B9B3CC"
+                                       textWrap="true" marginTop="4" />
+                            </StackLayout>
+                        </Repeater.itemTemplate>
+                    </Repeater>
+                </StackLayout>
+            </ScrollView>
+        </TabViewItem>
+
+    </TabView>
+</Page>
