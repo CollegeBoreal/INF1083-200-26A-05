@@ -79,3 +79,5 @@ Une capture d'écran de l'application réalisée pendant le laboratoire est disp
 ## 10. Conclusion
 
 Ce laboratoire m'a permis de comprendre les principales fonctionnalités d'Angular. J'ai pu créer une application fonctionnelle, utiliser les composants, gérer les événements, afficher des listes et récupérer des données depuis une API REST.
+<img width="1920" height="1020" alt="accueil" src="https://github.com/user-attachments/assets/656548f7-628d-4366-852d-af41ec965235" />
+
