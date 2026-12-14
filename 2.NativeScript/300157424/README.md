@@ -24,7 +24,7 @@ ns doctor android
 ## Exécution
 
 ```bash
-cd B300150411
+cd B300157424
 ns run android
 ```
 
