@@ -1,13 +1,24 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Browse" colSpan="2"></Label>
-
+    <Label class="action-bar-title" text="Tasks" colSpan="2"></Label>
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon far" text="&#xf1ea;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<StackLayout padding="20">
+  <Label text="Mes tâches" fontSize="26" fontWeight="bold"></Label>
+
+  <TextField hint="Ajouter une tâche..." [(ngModel)]="newTask"></TextField>
+
+  <Button text="Ajouter" (tap)="addTask()"></Button>
+
+  <ListView [items]="tasks">
+    <ng-template let-task="item">
+      <GridLayout columns="*, auto" padding="10">
+        <Label col="0" [text]="task" textWrap="true"></Label>
+        <Button col="1" text="✓" (tap)="removeTask(task)"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>

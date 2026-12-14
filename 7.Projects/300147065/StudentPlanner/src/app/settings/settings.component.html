@@ -1,13 +1,23 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Settings" colSpan="2"></Label>
-
+    <Label class="action-bar-title" text="Profile" colSpan="2"></Label>
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf013;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<StackLayout padding="20">
+  <Label text="Mon profil" fontSize="26" fontWeight="bold"></Label>
+
+  <Label text="Nom" marginTop="20" fontWeight="bold"></Label>
+  <Label text="Ahmed Islam Belkacemi"></Label>
+
+  <Label text="Numéro étudiant" marginTop="15" fontWeight="bold"></Label>
+  <Label text="300147065"></Label>
+
+  <Label text="Programme" marginTop="15" fontWeight="bold"></Label>
+  <Label text="Techniques des systèmes informatiques" textWrap="true"></Label>
+
+  <Label text="Application" marginTop="15" fontWeight="bold"></Label>
+  <Label text="Student Planner"></Label>
+</StackLayout>

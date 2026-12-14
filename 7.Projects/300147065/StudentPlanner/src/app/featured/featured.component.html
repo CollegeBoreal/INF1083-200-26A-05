@@ -1,13 +1,22 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Featured" colSpan="2"></Label>
-
+    <Label class="action-bar-title" text="Schedule" colSpan="2"></Label>
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf005;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<ScrollView>
+  <StackLayout padding="20">
+    <Label text="Mon horaire" fontSize="26" fontWeight="bold" marginBottom="15"></Label>
+
+    <StackLayout *ngFor="let course of courses"
+                 padding="15"
+                 marginBottom="10"
+                 backgroundColor="#eeeeee">
+      <Label [text]="course.day" fontSize="18" fontWeight="bold"></Label>
+      <Label [text]="course.name"></Label>
+      <Label [text]="course.time"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

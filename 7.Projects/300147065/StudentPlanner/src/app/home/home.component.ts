@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+import { Component } from '@angular/core'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
 import { Application } from '@nativescript/core'
 
@@ -7,14 +7,13 @@ import { Application } from '@nativescript/core'
   selector: 'Home',
   templateUrl: './home.component.html',
 })
-export class HomeComponent implements OnInit {
-  constructor() {
-    // Use the component constructor to inject providers.
-  }
+export class HomeComponent {
 
-  ngOnInit(): void {
-    // Init your component properties here.
-  }
+  studentName = 'Ahmed'
+  tasksCount = 3
+  coursesCount = 2
+  nextCourse = "Développement d'applications"
+  nextCourseTime = '13:00'
 
   onDrawerButtonTap(): void {
     const sideDrawer = <RadSideDrawer>Application.getRootView()

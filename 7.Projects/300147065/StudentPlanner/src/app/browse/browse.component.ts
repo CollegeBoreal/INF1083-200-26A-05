@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+import { Component } from '@angular/core'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
 import { Application } from '@nativescript/core'
 
@@ -7,13 +7,26 @@ import { Application } from '@nativescript/core'
   selector: 'Browse',
   templateUrl: './browse.component.html',
 })
-export class BrowseComponent implements OnInit {
-  constructor() {
-    // Use the component constructor to inject providers.
+export class BrowseComponent {
+
+  newTask = ''
+
+  tasks: string[] = [
+    'Réviser le cours Angular',
+    'Terminer le projet Student Planner',
+    'Préparer le prochain TP'
+  ]
+
+  addTask(): void {
+    if (this.newTask.trim()) {
+      this.tasks.push(this.newTask.trim())
+      this.tasks = [...this.tasks]
+      this.newTask = ''
+    }
   }
 
-  ngOnInit(): void {
-    // Init your component properties here.
+  removeTask(task: string): void {
+    this.tasks = this.tasks.filter((item) => item !== task)
   }
 
   onDrawerButtonTap(): void {

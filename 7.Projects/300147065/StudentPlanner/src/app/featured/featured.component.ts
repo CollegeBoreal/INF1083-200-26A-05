@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core'
+import { Component } from '@angular/core'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
 import { Application } from '@nativescript/core'
 
@@ -7,14 +7,14 @@ import { Application } from '@nativescript/core'
   selector: 'Featured',
   templateUrl: './featured.component.html',
 })
-export class FeaturedComponent implements OnInit {
-  constructor() {
-    // Use the component constructor to inject providers.
-  }
+export class FeaturedComponent {
 
-  ngOnInit(): void {
-    // Init your component properties here.
-  }
+  courses = [
+    { day: 'Lundi', name: 'Systèmes informatiques', time: '09:00 - 13:00' },
+    { day: 'Mardi', name: "Développement d'applications", time: '13:00 - 17:00' },
+    { day: 'Mercredi', name: 'Réseautique', time: '17:00 - 21:00' },
+    { day: 'Jeudi', name: 'Administration système', time: '13:00 - 17:00' }
+  ]
 
   onDrawerButtonTap(): void {
     const sideDrawer = <RadSideDrawer>Application.getRootView()
