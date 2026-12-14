@@ -1,0 +1,20 @@
+﻿<GridLayout rows="auto,auto,auto,auto,*" padding="20">
+
+    <Label row="0" text="Recherche de pays - INF1083" fontSize="20" fontWeight="bold" textWrap="true"></Label>
+
+    <TextField row="1" hint="Capital" [(ngModel)]="name"></TextField>
+
+    <Button row="2" text="Search" backgroundColor="#174da5" color="white" (tap)="searchCapital()"></Button>
+
+    <Label row="3" [text]="message()" textWrap="true"></Label>
+
+    <ListView row="4" [items]="countries()">
+        <ng-template let-item="item">
+            <StackLayout padding="15">
+                <Label [text]="item.name" fontSize="20" fontWeight="bold"></Label>
+                <Label [text]="item.capital"></Label>
+            </StackLayout>
+        </ng-template>
+    </ListView>
+
+</GridLayout>
