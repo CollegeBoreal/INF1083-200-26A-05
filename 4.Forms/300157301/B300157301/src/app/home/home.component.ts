@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import {
   NativeScriptCommonModule,
   NativeScriptRouterModule,
+  NativeScriptFormsModule,
 } from '@nativescript/angular';
 
 @Component({
@@ -12,6 +13,7 @@ import {
   imports: [
     NativeScriptCommonModule,
     NativeScriptRouterModule,
+    NativeScriptFormsModule,
     ReactiveFormsModule
   ],
   schemas: [NO_ERRORS_SCHEMA],
