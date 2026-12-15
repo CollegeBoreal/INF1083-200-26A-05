@@ -1,0 +1,57 @@
+<ActionBar>
+  <Label text="À propos" class="action-bar-title"></Label>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page">
+    <StackLayout class="logo">
+      <Label text="&#xf3ed;" class="fas logo__icone"></Label>
+      <Label text="CyberVeille" class="logo__nom"></Label>
+      <Label [text]="'Version ' + version" class="logo__version"></Label>
+    </StackLayout>
+
+    <StackLayout class="carte">
+      <Label text="MISSION" class="carte__titre"></Label>
+      <Label textWrap="true" class="texte"
+        text="CyberVeille aide les techniciens et les étudiants en informatique à suivre les vulnérabilités réellement exploitées par des attaquants, afin de prioriser les mises à jour des systèmes qu'ils administrent."></Label>
+    </StackLayout>
+
+    <StackLayout class="carte">
+      <Label text="DONNÉES" class="carte__titre"></Label>
+      <GridLayout columns="*, auto" class="ligne">
+        <Label col="0" text="Version du catalogue" class="ligne__cle"></Label>
+        <Label col="1" [text]="kev.catalogue()?.catalogVersion ?? '—'" class="ligne__valeur"></Label>
+      </GridLayout>
+      <GridLayout columns="*, auto" class="ligne">
+        <Label col="0" text="Source actuelle" class="ligne__cle"></Label>
+        <Label col="1" [text]="kev.source() === 'reseau' ? 'Internet' : kev.source() === 'cache' ? 'Copie hors ligne' : '—'" class="ligne__valeur"></Label>
+      </GridLayout>
+      <GridLayout columns="*, auto" class="ligne">
+        <Label col="0" text="Favoris enregistrés" class="ligne__cle"></Label>
+        <Label col="1" [text]="favoris.ids().length" class="ligne__valeur"></Label>
+      </GridLayout>
+      <Button [text]="kev.chargement() ? 'Mise à jour…' : 'Mettre à jour les données'" [isEnabled]="!kev.chargement()"
+        (tap)="actualiser()" class="bouton bouton--principal"></Button>
+    </StackLayout>
+
+    <StackLayout class="carte">
+      <Label text="SOURCES" class="carte__titre"></Label>
+      <Label text="CISA — Known Exploited Vulnerabilities" class="lien" (tap)="ouvrir('https://www.cisa.gov/known-exploited-vulnerabilities-catalog')"></Label>
+      <Label text="FIRST.org — Exploit Prediction Scoring System" class="lien" (tap)="ouvrir('https://www.first.org/epss/')"></Label>
+      <Label text="NIST — National Vulnerability Database" class="lien" (tap)="ouvrir('https://nvd.nist.gov/')"></Label>
+    </StackLayout>
+
+    <StackLayout class="carte">
+      <Label text="TECHNOLOGIES" class="carte__titre"></Label>
+      <Label text="NativeScript 9 · Angular 22 · RxJS · TypeScript" textWrap="true" class="texte"></Label>
+      <Label text="Plugin : @nativescript/social-share" textWrap="true" class="texte"></Label>
+    </StackLayout>
+
+    <StackLayout class="carte">
+      <Label text="AUTEUR" class="carte__titre"></Label>
+      <Label text="Ngouontche Silaje Michel Stive" class="texte gras"></Label>
+      <Label text="Techniques des systèmes informatiques — Collège Boréal" textWrap="true" class="texte"></Label>
+      <Label text="INF1083 · Projet mobile" class="texte"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

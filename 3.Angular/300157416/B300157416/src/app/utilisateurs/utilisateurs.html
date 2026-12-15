@@ -1,0 +1,25 @@
+<h1>👥 Utilisateurs</h1>
+<p class="source">Données de l'API REST <code>jsonplaceholder.typicode.com/users</code></p>
+
+<input type="search" placeholder="Rechercher par nom ou ville…" (input)="chercher($event)" />
+
+@if (erreur()) {
+  <p class="erreur">Impossible de charger les utilisateurs.</p>
+} @else if (!utilisateurs()) {
+  <p>Chargement…</p>
+} @else {
+  <p class="compte">{{ filtres().length }} utilisateur(s)</p>
+  <div class="grille">
+    @for (u of filtres(); track u.id) {
+      <article class="carte">
+        <h2>{{ u.name }}</h2>
+        <p class="pseudo">&#64;{{ u.username }}</p>
+        <p>📧 {{ u.email }}</p>
+        <p>🏙️ {{ u.address.city }}</p>
+        <p>🏢 {{ u.company.name }}</p>
+      </article>
+    } @empty {
+      <p>Aucun résultat.</p>
+    }
+  </div>
+}

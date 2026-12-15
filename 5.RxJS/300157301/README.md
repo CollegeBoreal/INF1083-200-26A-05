@@ -78,3 +78,12 @@ Les captures d'écran suivantes sont disponibles dans le dossier `images/` :
 - `05-search-module.png` : configuration du module Search.
 - `06-app-module.png` : configuration du module principal.
 - `img.png` : résultat de la recherche de la capitale Paris, affichant le pays France.
+
+- 
+- <img width="1920" height="1020" alt="01-country" src="https://github.com/user-attachments/assets/06296cbb-7453-43f3-aaf3-ea3db1aae0be" />
+<img width="1920" height="1020" alt="02-apicall-service" src="https://github.com/user-attachments/assets/8669d253-730e-42b9-bf88-47778c9a5b82" />
+<img width="1920" height="1020" alt="03-search-component" src="https://github.com/user-attachments/assets/50e7704a-a6a2-4c30-afe3-937f98118aa6" />
+<img width="1920" height="1020" alt="04-search-template" src="https://github.com/user-attachments/assets/590b2110-2547-40c6-9a14-2f494db57a7f" />
+<img width="1920" height="1020" alt="05-search-module" src="https://github.com/user-attachments/assets/e50b4ad2-7f3c-44aa-bfd2-3c192ef931f7" />
+<img width="1920" height="1020" alt="06-app-module" src="https://github.com/user-attachments/assets/2229b2ed-9a26-452d-8aa2-3ee06cdaf9ab" />
+<img width="704" height="1531" alt="img" src="https://github.com/user-attachments/assets/fb97ee45-a627-4246-b324-5e964d0ef4ec" />

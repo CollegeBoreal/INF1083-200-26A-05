@@ -1,0 +1,7 @@
+Page { background-color: #F4EBDD; color: #463A3D; font-family: sans-serif; }
+.action { background-color: #B89555; color: white; border-radius: 18; padding: 12 18; font-weight: bold; }
+.secondary { background-color: #E8B7C3; color: #463A3D; border-radius: 16; padding: 10 14; }
+.card { background-color: white; border-radius: 16; padding: 16; margin: 10 14; }
+.heading { color: #795965; font-size: 25; font-weight: bold; }
+.muted { color: #817278; font-size: 13; }
+.field { background-color: white; border-width: 1; border-color: #E8B7C3; border-radius: 10; padding: 10; margin: 5 0; }

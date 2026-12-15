@@ -1,0 +1,75 @@
+<ActionBar title="MovieApp" class="bg-black text-white"></ActionBar>
+
+<ScrollView class="bg-gray-950">
+  <StackLayout class="p-4">
+
+    <!-- Menu de navigation -->
+    <GridLayout columns="*,*,*" class="m-b-4">
+      <Button text="Accueil" col="0" [nsRouterLink]="['/home']"
+        class="bg-red-600 text-white"></Button>
+      <Button text="Recherche" col="1" [nsRouterLink]="['/search']"
+        class="bg-gray-700 text-white"></Button>
+      <Button text="Favoris" col="2" [nsRouterLink]="['/favorites']"
+        class="bg-gray-700 text-white"></Button>
+    </GridLayout>
+
+    <Label
+      text="Bienvenue sur MovieApp"
+      class="text-2xl font-bold text-white m-b-2">
+    </Label>
+
+    <Label
+      text="Découvrez les films populaires"
+      class="text-gray-400 text-base m-b-4">
+    </Label>
+
+    <Label
+      *ngIf="movieService.loading()"
+      text="Chargement des films..."
+      class="text-white text-center p-4">
+    </Label>
+
+    <Label
+      *ngIf="movieService.error()"
+      [text]="movieService.error()"
+      class="text-red-400 p-2">
+    </Label>
+
+    <GridLayout
+      *ngFor="let movie of movieService.movies()"
+      rows="auto, auto, auto"
+      columns="100, *"
+      class="bg-gray-900 rounded-lg p-3 m-b-3">
+
+      <Label
+        [text]="movie.title"
+        row="0"
+        col="1"
+        class="text-white font-bold text-lg m-l-3">
+      </Label>
+
+      <Label
+        [text]="'⭐ ' + movie.vote_average"
+        row="1"
+        col="1"
+        class="text-yellow-400 m-l-3 m-t-2">
+      </Label>
+
+      <Label
+        [text]="movie.overview"
+        row="2"
+        col="1"
+        class="text-gray-300 text-sm m-l-3 m-t-2">
+      </Label>
+
+      <Label
+        [text]="movieService.isFavorite(movie) ? '♥ Retirer des favoris' : '♡ Ajouter aux favoris'"
+        row="2"
+        col="0"
+        class="text-red-400 text-xs"
+        (tap)="movieService.toggleFavorite(movie)">
+      </Label>
+
+    </GridLayout>
+  </StackLayout>
+</ScrollView>

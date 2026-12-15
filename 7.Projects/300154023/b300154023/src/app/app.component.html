@@ -1,0 +1,18 @@
+<TabView androidTabsPosition="bottom" class="onglets" selectedTabTextColor="#00B4D8" tabTextColor="#8FA3BF"
+  tabBackgroundColor="#0B1F3A" androidSelectedTabHighlightColor="#00B4D8">
+  <GridLayout *tabItem="{ title: 'Tableau' }">
+    <page-router-outlet name="tableauTab"></page-router-outlet>
+  </GridLayout>
+
+  <GridLayout *tabItem="{ title: 'Vulnérabilités' }">
+    <page-router-outlet name="vulnerabilitesTab"></page-router-outlet>
+  </GridLayout>
+
+  <GridLayout *tabItem="{ title: 'Favoris' }">
+    <page-router-outlet name="favorisTab"></page-router-outlet>
+  </GridLayout>
+
+  <GridLayout *tabItem="{ title: 'À propos' }">
+    <page-router-outlet name="aproposTab"></page-router-outlet>
+  </GridLayout>
+</TabView>

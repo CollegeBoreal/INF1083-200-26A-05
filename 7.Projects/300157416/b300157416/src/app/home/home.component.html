@@ -1,0 +1,31 @@
+<ActionBar backgroundColor="#ea580c">
+  <Label text="🍲 MiamBoréal" color="white" fontWeight="bold" textTransform="none"></Label>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout padding="16">
+    <Label text="Recette du jour" fontSize="20" fontWeight="bold" textTransform="none"></Label>
+
+    <GridLayout *ngIf="recetteDuJour" rows="200, auto" marginTop="8" borderRadius="16" backgroundColor="#fff7ed"
+      [nsRouterLink]="['../recette', recetteDuJour.id]">
+      <Image row="0" [src]="recetteDuJour.image" stretch="aspectFill" borderRadius="16"></Image>
+      <StackLayout row="1" padding="12">
+        <Label [text]="recetteDuJour.nom" fontSize="18" fontWeight="bold" textWrap="true" textTransform="none"></Label>
+        <Label [text]="'🍽️ ' + recetteDuJour.categorie + '   ·   🌍 ' + recetteDuJour.origine" color="#6b7280" textTransform="none"></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <Button text="🎲 Une autre recette" (tap)="nouvelleRecette()" class="btn btn-primary" marginTop="10"></Button>
+
+    <Label text="Catégories" fontSize="20" fontWeight="bold" textTransform="none" marginTop="16"></Label>
+    <Label *ngIf="message" [text]="message" textTransform="none"></Label>
+
+    <WrapLayout marginTop="8">
+      <StackLayout *ngFor="let c of categories" width="172" height="120" margin="4" padding="8" borderRadius="12" backgroundColor="#f3f4f6"
+        [nsRouterLink]="['../categorie', c.nom]">
+        <Image [src]="c.image" height="80" stretch="aspectFit"></Image>
+        <Label [text]="c.nom" horizontalAlignment="center" fontWeight="bold" textTransform="none"></Label>
+      </StackLayout>
+    </WrapLayout>
+  </StackLayout>
+</ScrollView>

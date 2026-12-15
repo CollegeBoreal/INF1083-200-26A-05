@@ -1,0 +1,24 @@
+﻿<div class="carte">
+  <h1>{{ titre }}</h1>
+  <p><strong>Étudiant :</strong> {{ etudiant }}</p>
+  <p><strong>Matricule :</strong> {{ matricule }}</p>
+  <p><strong>Cours :</strong> {{ cours }}</p>
+
+  <div class="actions">
+    <button (click)="incrementer()">Cliquer ici ({{ compteur() }})</button>
+    <button class="secondaire" (click)="basculerDetails()">
+      {{ afficherDetails() ? 'Masquer' : 'Afficher' }} la liste
+    </button>
+  </div>
+
+  @if (afficherDetails()) {
+    <div class="liste">
+      <h2>Notions pratiquées :</h2>
+      <ul>
+        @for (sujet of sujets; track sujet) {
+          <li>{{ sujet }}</li>
+        }
+      </ul>
+    </div>
+  }
+</div>

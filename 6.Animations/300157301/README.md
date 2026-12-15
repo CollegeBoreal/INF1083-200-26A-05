@@ -54,3 +54,9 @@ Le fichier APK généré se trouve dans le dossier `platforms/android/app/build/
 - `b300157301/` : projet NativeScript Angular.
 - `images/` : captures d'écran du laboratoire.
 - `README.md` : documentation du laboratoire.
+
+- <img width="960" height="1020" alt="Capture d’écran 2026-12-04 001710" src="https://github.com/user-attachments/assets/1d92bc38-4076-4bcb-a3e5-f40a9a780e7f" />
+<img width="960" height="1020" alt="Capture d’écran 2026-12-04 001751" src="https://github.com/user-attachments/assets/7938256c-01a7-410d-ab93-ae90851f15fb" />
+<img width="960" height="1020" alt="Capture d’écran 2026-12-04 001822" src="https://github.com/user-attachments/assets/fb0054d0-d71f-4ba1-a799-6cc0bfcc5983" />
+<img width="688" height="1508" alt="imgAnim1" src="https://github.com/user-attachments/assets/da76d877-71a4-4e6c-8d1f-9319ea766d10" />
+<img width="688" height="1538" alt="imgAnim2" src="https://github.com/user-attachments/assets/4c476196-0b71-4944-b585-d037b95102f7" />

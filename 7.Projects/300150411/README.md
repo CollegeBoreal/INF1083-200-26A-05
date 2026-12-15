@@ -13,7 +13,8 @@ EasyTasks est une application mobile NativeScript et Angular qui aide un étudia
 - Ajouter une tâche, la terminer, la réactiver ou la supprimer.
 - Conserver les tâches sur l’appareil avec `ApplicationSettings` de NativeScript.
 - Afficher le nombre de tâches à faire et terminées sur l’accueil.
-- Charger dix exemples depuis l’API JSONPlaceholder et afficher un message si la connexion échoue.
+- Charger dix exemples depuis JSONPlaceholder, réessayer automatiquement deux fois en cas de problème réseau et proposer un bouton de nouvel essai.
+- Ajouter un exemple à Mes tâches; les tâches ajoutées sont ensuite conservées localement, même si l’API ne sauvegarde pas les exemples.
 
 ## Pages
 
@@ -35,7 +36,7 @@ Les images suivantes sont des **maquettes illustratives** des pages prévues; ce
 
 - **Accueil :** tableau de bord — `EasyTasks/src/app/home/home.component.html`.
 - **Mes tâches :** formulaire et liste — `EasyTasks/src/app/Tasks/tasks.component.html`.
-- **Exemples :** liste de données d’API — `EasyTasks/src/app/Examples/examples.component.html`.
+- **Exemples :** données vérifiées de l’API, état de chargement, gestion des erreurs et ajout à la liste personnelle — `EasyTasks/src/app/Examples/examples.component.html`.
 - **Navigation :** menu inférieur — `EasyTasks/src/app/app.component.html`; routes — `EasyTasks/src/app/app.routes.ts`.
 - **Données personnelles :** stockage local avec `ApplicationSettings`.
 - **API de démonstration :** Angular `HttpClient` appelle `https://jsonplaceholder.typicode.com/todos?_limit=10`.
@@ -55,3 +56,4 @@ Dans le dossier `EasyTasks`, exécuter `npm install`, démarrer un émulateur An
 ## État de vérification
 
 La compilation Android a réussi. Le test des interactions reste à refaire sur un émulateur stable : l’émulateur utilisé affichait « System UI isn’t responding ».
+

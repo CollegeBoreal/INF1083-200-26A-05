@@ -1,0 +1,59 @@
+﻿<div class="conteneur">
+  <h1>Formulaire réactif Angular (4.Forms)</h1>
+  <p class="sous-titre">Validation avec <code>ReactiveFormsModule</code>, <code>FormGroup</code> et <code>Validators</code></p>
+
+  <form [formGroup]="formulaire" (ngSubmit)="onSubmit()">
+    <div class="champ">
+      <label for="nom">Nom complet *</label>
+      <input id="nom" type="text" formControlName="nom" />
+      @if (formulaire.get('nom')?.invalid && formulaire.get('nom')?.touched) {
+        <small class="erreur">Le nom est requis (minimum 3 caractères).</small>
+      }
+    </div>
+
+    <div class="champ">
+      <label for="matricule">Matricule (9 chiffres) *</label>
+      <input id="matricule" type="text" formControlName="matricule" />
+      @if (formulaire.get('matricule')?.invalid && formulaire.get('matricule')?.touched) {
+        <small class="erreur">Le matricule doit contenir exactement 9 chiffres.</small>
+      }
+    </div>
+
+    <div class="champ">
+      <label for="courriel">Courriel *</label>
+      <input id="courriel" type="email" formControlName="courriel" placeholder="exemple@collegeboreal.ca" />
+      @if (formulaire.get('courriel')?.invalid && formulaire.get('courriel')?.touched) {
+        <small class="erreur">Veuillez saisir une adresse courriel valide.</small>
+      }
+    </div>
+
+    <div class="champ">
+      <label for="cours">Cours *</label>
+      <input id="cours" type="text" formControlName="cours" />
+    </div>
+
+    <div class="champ">
+      <label for="commentaire">Commentaire *</label>
+      <textarea id="commentaire" rows="3" formControlName="commentaire" placeholder="Votre message..."></textarea>
+      @if (formulaire.get('commentaire')?.invalid && formulaire.get('commentaire')?.touched) {
+        <small class="erreur">Le commentaire doit contenir au moins 5 caractères.</small>
+      }
+    </div>
+
+    <div class="actions">
+      <button type="submit">Soumettre</button>
+      <button type="button" class="secondaire" (click)="reinitialiser()">Réinitialiser</button>
+    </div>
+  </form>
+
+  @if (soumis()) {
+    <div class="succes">
+      <h2>Formulaire soumis avec succès !</h2>
+      <p><strong>Nom :</strong> {{ formulaire.value.nom }}</p>
+      <p><strong>Matricule :</strong> {{ formulaire.value.matricule }}</p>
+      <p><strong>Courriel :</strong> {{ formulaire.value.courriel }}</p>
+      <p><strong>Cours :</strong> {{ formulaire.value.cours }}</p>
+      <p><strong>Commentaire :</strong> {{ formulaire.value.commentaire }}</p>
+    </div>
+  }
+</div>

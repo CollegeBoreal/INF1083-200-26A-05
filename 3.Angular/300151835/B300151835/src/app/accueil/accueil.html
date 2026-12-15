@@ -1,0 +1,13 @@
+﻿<h1>{{ titre }}</h1>
+<p>Liza Benhammouche - 300151835</p>
+
+<button (click)="saluer()">Dire bonjour</button>
+<button (click)="charger()">Charger les utilisateurs</button>
+
+<p>{{ message() }}</p>
+
+<ul>
+  @for (user of utilisateurs(); track user.id) {
+    <li>{{ user.name }}</li>
+  }
+</ul>

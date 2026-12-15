@@ -1,0 +1,13 @@
+<Page navigatingTo="navigatingTo">
+  <ActionBar title="Mon profil" backgroundColor="#E8B7C3" color="#463A3D" />
+  <StackLayout padding="18">
+    <Label text="Mon espace" class="heading" />
+    <StackLayout class="card">
+      <Label text="Cliente BeautyBook" fontSize="20" fontWeight="bold" />
+      <Label text="{{ email }}" class="muted" />
+      <Label text="{{ salon }}" color="#9B783D" marginTop="12" />
+      <Label text="{{ description }}" textWrap="true" marginTop="10" />
+    </StackLayout>
+    <Button text="Retour" class="secondary" tap="back" />
+  </StackLayout>
+</Page>

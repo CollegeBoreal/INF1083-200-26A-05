@@ -1,0 +1,13 @@
+<header class="barre">
+  <span class="logo">🚀 INF1083 · Angular</span>
+  <nav>
+    <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+    <a routerLink="/utilisateurs" routerLinkActive="actif">Utilisateurs</a>
+  </nav>
+</header>
+
+<main class="contenu">
+  <router-outlet />
+</main>
+
+<footer class="pied">B{{ etudiant }} · Collège Boréal · Automne 2026</footer>

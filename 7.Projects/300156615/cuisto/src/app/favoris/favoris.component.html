@@ -1,0 +1,18 @@
+<ActionBar title="Favoris" class="action-bar"></ActionBar>
+
+<GridLayout rows="*" class="page-bg">
+
+  @if (favorites.length === 0) {
+    <StackLayout verticalAlignment="center" class="empty">
+      <Label text="♡" class="empty-icon"></Label>
+      <Label text="Aucun favori pour le moment" class="empty-title" textWrap="true"></Label>
+      <Label text="Ouvre une recette et touche « Favori » pour la retrouver ici." class="message" textWrap="true"></Label>
+    </StackLayout>
+  }
+
+  <ListView [items]="favorites" class="list">
+    <ng-template let-item="item">
+      <RecipeCard [meal]="item"></RecipeCard>
+    </ng-template>
+  </ListView>
+</GridLayout>

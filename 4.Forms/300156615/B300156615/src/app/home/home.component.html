@@ -1,0 +1,29 @@
+<ActionBar title="Forms" class="action-bar"></ActionBar>
+
+<StackLayout [formGroup]="signUpForm" class="page">
+    <StackLayout class="card">
+
+        <Label text="Créer un compte" class="title"></Label>
+        <Label text="Remplis le formulaire pour t'inscrire" class="subtitle"></Label>
+
+        <Label text="COURRIEL" class="field-label"></Label>
+        <TextField formControlName="email" hint="exemple@boreal.ca" keyboardType="email"
+                   autocorrect="false" autocapitalizationType="none" class="input"></TextField>
+        @if (submitted && signUpForm.get('email')?.invalid) {
+            <Label text="Le courriel est obligatoire" class="error"></Label>
+        }
+
+        <Label text="NOM D'UTILISATEUR" class="field-label"></Label>
+        <TextField formControlName="username" hint="ton nom d'utilisateur"
+                   autocorrect="false" autocapitalizationType="none" class="input"></TextField>
+        @if (submitted && signUpForm.get('username')?.invalid) {
+            <Label text="Le nom d'utilisateur est obligatoire" class="error"></Label>
+        }
+
+        <Button text="sign up" (tap)="onButtonTap()" class="btn"></Button>
+
+        @if (success) {
+            <Label text="Inscription envoyée ✔" class="success"></Label>
+        }
+    </StackLayout>
+</StackLayout>

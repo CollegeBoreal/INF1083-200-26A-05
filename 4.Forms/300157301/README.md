@@ -110,3 +110,9 @@ Les fichiers présents sont :
 ## 9. Conclusion
 
 Ce laboratoire m'a permis de pratiquer la création et la gestion d'un formulaire réactif avec Angular et NativeScript. J'ai appris à utiliser les contrôles de formulaire, à ajouter des validations et à récupérer les données saisies par l'utilisateur. La compilation du projet Android s'est également terminée avec succès.
+<img width="1526" height="430" alt="im" src="https://github.com/user-attachments/assets/923aac9e-7985-47d0-a499-ca6689f55e54" />
+<img width="1920" height="1020" alt="imag" src="https://github.com/user-attachments/assets/c22940f2-baaa-47f1-a85d-1791d415873f" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/5d8fe4f4-4eb3-42fd-a338-6c6716eebfad" />
+<img width="1920" height="1020" alt="img" src="https://github.com/user-attachments/assets/700daeeb-828f-4490-936d-d011b997319f" />
+
+

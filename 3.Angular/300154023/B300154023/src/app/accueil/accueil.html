@@ -1,0 +1,44 @@
+<section class="carte">
+  <h1>{{ titre }}</h1>
+  <p class="sous-titre">Étudiant : <strong>{{ nom }}</strong> · {{ programme }}</p>
+</section>
+
+<section class="grille">
+  <article class="carte">
+    <h2>🖱️ Évènement</h2>
+    <button type="button" (click)="saluer()">Cliquez-moi</button>
+    @if (message()) {
+      <p class="message">{{ message() }}</p>
+    }
+  </article>
+
+  <article class="carte">
+    <h2>🔐 Condition</h2>
+    @if (connecte()) {
+      <p class="etat ok">Connecté</p>
+    } @else {
+      <p class="etat ko">Déconnecté</p>
+    }
+    <button type="button" class="secondaire" (click)="basculerConnexion()">
+      {{ connecte() ? 'Se déconnecter' : 'Se connecter' }}
+    </button>
+  </article>
+
+  <article class="carte">
+    <h2>📋 Liste</h2>
+    <ul>
+      @for (nom of noms; track nom) {
+        <li>{{ nom }}</li>
+      }
+    </ul>
+  </article>
+
+  <article class="carte">
+    <h2>🧠 Mes compétences</h2>
+    <ul class="pastilles">
+      @for (competence of competences; track competence; let i = $index) {
+        <li>{{ i + 1 }}. {{ competence }}</li>
+      }
+    </ul>
+  </article>
+</section>

@@ -1,0 +1,27 @@
+<ActionBar title="Recherche" class="action-bar"></ActionBar>
+
+<GridLayout rows="auto, auto, *" class="page-bg">
+
+  <GridLayout row="0" columns="*, auto" class="searchbar">
+    <TextField col="0" [(ngModel)]="query" hint="Poulet, pâtes, gâteau..." class="search-input"
+               returnKeyType="search" (returnPress)="search()"
+               autocorrect="false" autocapitalizationType="none"></TextField>
+    <Button col="1" text="Chercher" (tap)="search()" class="btn-main"></Button>
+  </GridLayout>
+
+  <ActivityIndicator row="1" [busy]="loading" [visibility]="loading ? 'visible' : 'collapse'" class="spinner"></ActivityIndicator>
+
+  @if (error) {
+    <Label row="2" [text]="error" class="message error-msg" textWrap="true" verticalAlignment="top"></Label>
+  } @else if (searched && results.length === 0 && !loading) {
+    <Label row="2" text="Aucune recette trouvée. Essaie un autre mot (en anglais : chicken, cake, pasta...)." class="message" textWrap="true" verticalAlignment="top"></Label>
+  } @else if (!searched) {
+    <Label row="2" text="Cherche une recette par son nom (en anglais : chicken, cake, pasta...)." class="message" textWrap="true" verticalAlignment="top"></Label>
+  }
+
+  <ListView row="2" [items]="results" class="list">
+    <ng-template let-item="item">
+      <RecipeCard [meal]="item"></RecipeCard>
+    </ng-template>
+  </ListView>
+</GridLayout>

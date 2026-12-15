@@ -1,0 +1,2918 @@
+/* =====================================
+   AURA — DESIGN SYSTEM
+   Obsidian Dark / Porcelain Light
+   ===================================== */
+
+Page {
+    background-color: #09090E;
+}
+
+Label {
+    font-family: sans-serif;
+}
+
+/* THEMES */
+
+.aura-dark {
+    background-color: #09090E;
+    color: #F5F5FA;
+}
+
+.aura-light {
+    background-color: #F7F5F0;
+    color: #252032;
+}
+
+.screen {
+    padding: 24;
+}
+
+/* HEADER */
+
+.eyebrow {
+    font-size: 10;
+    letter-spacing: 0.25;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.aura-dark .eyebrow {
+    color: #9D96AD;
+}
+
+.aura-light .eyebrow {
+    color: #746C82;
+}
+
+.theme-button {
+    width: 46;
+    height: 46;
+    border-radius: 23;
+    font-size: 24;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.aura-dark .theme-button {
+    background-color: #211832;
+    color: #C4B5FD;
+}
+
+.aura-light .theme-button {
+    background-color: #EAE2F7;
+    color: #7955B8;
+}
+
+/* BRAND */
+
+.brand-logo {
+    font-size: 70;
+    font-weight: 300;
+    letter-spacing: -0.06;
+    text-align: center;
+    margin-top: 4;
+}
+
+.brand-caption {
+    font-size: 9;
+    letter-spacing: 0.22;
+    text-align: center;
+}
+
+.aura-dark .brand-caption {
+    color: #A89EBB;
+}
+
+.aura-light .brand-caption {
+    color: #746C82;
+}
+
+/* AURA SPHERE */
+
+.orb-halo {
+    width: 250;
+    height: 250;
+    border-radius: 125;
+    horizontal-align: center;
+    vertical-align: center;
+}
+
+.aura-dark .orb-halo {
+    background-color: #151022;
+}
+
+.aura-light .orb-halo {
+    background-color: #EDE5F7;
+}
+
+.orb-ring {
+    horizontal-align: center;
+    vertical-align: center;
+    border-width: 1;
+}
+
+.aura-dark .orb-ring {
+    border-color: #A78BFA;
+}
+
+.aura-light .orb-ring {
+    border-color: #9571C6;
+}
+
+.ring-one {
+    width: 230;
+    height: 230;
+    border-radius: 115;
+    opacity: 0.25;
+}
+
+.ring-two {
+    width: 205;
+    height: 205;
+    border-radius: 103;
+    opacity: 0.40;
+}
+
+.ring-three {
+    width: 190;
+    height: 125;
+    border-radius: 95;
+    transform: rotate(45deg);
+    opacity: 0.8;
+}
+
+.ring-four {
+    width: 190;
+    height: 125;
+    border-radius: 95;
+    transform: rotate(-45deg);
+    opacity: 0.8;
+}
+
+.ring-five {
+    width: 125;
+    height: 205;
+    border-radius: 100;
+    opacity: 0.65;
+}
+
+.orb-core {
+    width: 138;
+    height: 138;
+    border-radius: 69;
+    horizontal-align: center;
+    vertical-align: center;
+}
+
+.aura-dark .orb-core {
+    background: linear-gradient(135deg,
+            #302050,
+            #7954CB,
+            #C4B5FD);
+}
+
+.aura-light .orb-core {
+    background: linear-gradient(135deg,
+            #E9DFFF,
+            #B69BE5,
+            #7955B8);
+}
+
+.orb-star {
+    font-size: 70;
+    font-weight: 300;
+    horizontal-align: center;
+    vertical-align: center;
+    color: #FFFFFF;
+}
+
+/* WELCOME */
+
+.welcome-title {
+    font-size: 38;
+    font-weight: 300;
+    letter-spacing: -0.045;
+    text-align: center;
+    margin-bottom: 12;
+}
+
+.welcome-description {
+    font-size: 13;
+    text-align: center;
+    line-height: 6;
+    margin-bottom: 30;
+}
+
+.aura-dark .welcome-description {
+    color: #A49BAF;
+}
+
+.aura-light .welcome-description {
+    color: #746C82;
+}
+
+/* BUTTON */
+
+.primary-button {
+    height: 58;
+    border-radius: 29;
+    font-size: 16;
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+    padding-top: 17;
+    padding-bottom: 17;
+    margin-bottom: 16;
+}
+
+.aura-dark .primary-button {
+    background-color: #C4B5FD;
+    color: #151022;
+}
+
+.aura-light .primary-button {
+    background-color: #252032;
+    color: #FFFFFF;
+}
+
+/* FOOTER */
+
+.footer-text {
+    font-size: 9;
+    letter-spacing: 0.15;
+    text-align: center;
+    margin-bottom: 12;
+}
+
+.aura-dark .footer-text {
+    color: #777184;
+}
+
+.aura-light .footer-text {
+    color: #827A8D;
+}
+
+/* TEMPORARY HOME */
+
+.small-logo {
+    font-size: 34;
+    font-weight: 300;
+    letter-spacing: -0.04;
+}
+
+.home-star {
+    font-size: 95;
+    text-align: center;
+    margin-bottom: 25;
+}
+
+.aura-dark .home-star {
+    color: #C4B5FD;
+}
+
+.aura-light .home-star {
+    color: #7955B8;
+}
+
+/* =====================================
+   AURA — PREMIUM DASHBOARD
+   ===================================== */
+
+.dashboard-header {
+    padding: 15 22 10 22;
+}
+
+.dashboard-content {
+    padding: 12 20 20 20;
+}
+
+.dashboard-title {
+    font-size: 36;
+    font-weight: 300;
+    letter-spacing: -0.045;
+    margin-top: 8;
+    margin-bottom: 6;
+}
+
+.avatar {
+    width: 44;
+    height: 44;
+    border-radius: 22;
+    font-size: 13;
+    font-weight: 600;
+    text-align: center;
+    vertical-align: center;
+    margin-left: 10;
+}
+
+.muted-text {
+    font-size: 12;
+    margin-top: 4;
+}
+
+.aura-dark .muted-text {
+    color: #A49BAF;
+}
+
+.aura-light .muted-text {
+    color: #746C82;
+}
+
+/* HERO CARD */
+
+.hero-card {
+    padding: 20;
+    border-radius: 26;
+    margin-top: 24;
+    margin-bottom: 10;
+}
+
+.aura-dark .hero-card {
+    background: linear-gradient(135deg,
+            #291C43,
+            #181320);
+}
+
+.aura-light .hero-card {
+    background: linear-gradient(135deg,
+            #E4D8F8,
+            #F1EAF9);
+}
+
+.accent-eyebrow {
+    font-size: 9;
+    font-weight: 600;
+    letter-spacing: 0.12;
+    margin-bottom: 14;
+}
+
+.hero-title {
+    font-size: 29;
+    font-weight: 300;
+    letter-spacing: -0.035;
+    margin-bottom: 8;
+}
+
+.hero-link {
+    font-size: 13;
+    font-weight: 600;
+    margin-top: 20;
+}
+
+.aura-dark .accent-eyebrow,
+.aura-dark .hero-link,
+.aura-dark .accent-text {
+    color: #C4B5FD;
+}
+
+.aura-light .accent-eyebrow,
+.aura-light .hero-link,
+.aura-light .accent-text {
+    color: #7955B8;
+}
+
+/* MINI ORB */
+
+.mini-ring {
+    border-width: 1;
+    border-color: #A78BFA;
+    horizontal-align: center;
+    vertical-align: center;
+}
+
+.ring-a {
+    width: 105;
+    height: 105;
+    border-radius: 53;
+    opacity: 0.4;
+}
+
+.ring-b {
+    width: 100;
+    height: 70;
+    border-radius: 50;
+    transform: rotate(45deg);
+}
+
+.ring-c {
+    width: 100;
+    height: 70;
+    border-radius: 50;
+    transform: rotate(-45deg);
+}
+
+.mini-core {
+    width: 66;
+    height: 66;
+    border-radius: 33;
+    background: linear-gradient(135deg,
+            #7955B8,
+            #C4B5FD);
+    horizontal-align: center;
+    vertical-align: center;
+}
+
+.mini-star {
+    font-size: 36;
+    color: #FFFFFF;
+    horizontal-align: center;
+    vertical-align: center;
+}
+
+/* OVERVIEW CARDS */
+
+.section-title {
+    font-size: 19;
+    font-weight: 600;
+    margin-top: 22;
+    margin-bottom: 12;
+}
+
+.metric-card {
+    padding: 14;
+    border-radius: 21;
+    margin: 4;
+}
+
+.metric-icon {
+    font-size: 26;
+    margin-bottom: 8;
+}
+
+.metric-value {
+    font-size: 23;
+    font-weight: 300;
+    letter-spacing: -0.035;
+}
+
+.metric-detail {
+    font-size: 9;
+    margin-top: 5;
+}
+
+.aura-dark .metric-detail {
+    color: #8A819A;
+}
+
+.aura-light .metric-detail {
+    color: #746C82;
+}
+
+.aura-dark .metric-icon {
+    color: #C4B5FD;
+}
+
+.aura-light .metric-icon {
+    color: #7955B8;
+}
+
+.aura-dark .green-icon {
+    color: #A7F3D0;
+}
+
+.aura-dark .blue-icon {
+    color: #93C5FD;
+}
+
+.aura-dark .pink-icon {
+    color: #FBCFE8;
+}
+
+.aura-light .green-icon {
+    color: #167D58;
+}
+
+.aura-light .blue-icon {
+    color: #366CB6;
+}
+
+.aura-light .pink-icon {
+    color: #AD578C;
+}
+
+/* GENERAL CARDS */
+
+.progress-card {
+    border-radius: 22;
+    padding: 18;
+    margin-bottom: 12;
+}
+
+.card-title {
+    font-size: 16;
+    font-weight: 500;
+    margin-bottom: 6;
+}
+
+.progress-track {
+    border-radius: 3;
+    margin-top: 14;
+    margin-bottom: 12;
+}
+
+.aura-dark .progress-track {
+    background-color: #373044;
+}
+
+.aura-light .progress-track {
+    background-color: #E1D9EC;
+}
+
+.dashboard-footer {
+    font-size: 9;
+    letter-spacing: 0.12;
+    text-align: center;
+    margin-top: 25;
+    margin-bottom: 15;
+}
+
+.aura-dark .dashboard-footer {
+    color: #81788F;
+}
+
+.aura-light .dashboard-footer {
+    color: #746C82;
+}
+
+/* FINANCE */
+
+.balance-value {
+    font-size: 44;
+    font-weight: 300;
+    letter-spacing: -0.04;
+    margin-top: 12;
+    margin-bottom: 12;
+}
+
+/* ASSISTANT */
+
+.suggestion-card {
+    padding: 18;
+    border-radius: 18;
+    font-size: 14;
+    margin-bottom: 10;
+}
+
+.chat-input {
+    height: 56;
+    border-radius: 28;
+    border-width: 1;
+    padding: 16;
+    margin-top: 22;
+    font-size: 14;
+}
+
+.aura-dark .chat-input {
+    background-color: #181822;
+    border-color: #393044;
+    color: #F5F5FA;
+    placeholder-color: #A49BAF;
+}
+
+.aura-light .chat-input {
+    background-color: #FFFFFF;
+    border-color: #DED4ED;
+    color: #252032;
+    placeholder-color: #746C82;
+}
+
+/* PROFILE */
+
+.profile-avatar {
+    width: 76;
+    height: 76;
+    border-radius: 38;
+    horizontal-align: center;
+    text-align: center;
+    font-size: 24;
+    font-weight: 500;
+    margin-bottom: 16;
+}
+
+.profile-name {
+    font-size: 23;
+    text-align: center;
+    font-weight: 500;
+}
+
+.profile-caption {
+    font-size: 12;
+    text-align: center;
+    margin-top: 6;
+}
+
+.aura-dark .profile-caption {
+    color: #A49BAF;
+}
+
+.aura-light .profile-caption {
+    color: #746C82;
+}
+
+/* FOCUS */
+
+.focus-circle {
+    border-radius: 125;
+    border-width: 5;
+    border-color: #A78BFA;
+    horizontal-align: center;
+    margin-top: 45;
+    margin-bottom: 35;
+}
+
+.timer-value {
+    font-size: 52;
+    font-weight: 300;
+    text-align: center;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    height: 82;
+    border-radius: 30;
+    margin: 4 14 14 14;
+    padding: 8 4;
+}
+
+.nav-item {
+    horizontal-align: stretch;
+    vertical-align: center;
+}
+
+.nav-icon {
+    width: 40;
+    height: 40;
+    font-size: 25;
+    text-align: center;
+    horizontal-align: center;
+    vertical-align: center;
+}
+
+.nav-label {
+    font-size: 10;
+    text-align: center;
+    margin-top: 3;
+}
+
+.aura-dark .nav-icon,
+.aura-dark .nav-label {
+    color: #948BA2;
+}
+
+.aura-light .nav-icon,
+.aura-light .nav-label {
+    color: #746C82;
+}
+
+.aura-dark .nav-active .nav-icon,
+.aura-dark .nav-active .nav-label {
+    color: #C4B5FD;
+}
+
+.aura-light .nav-active .nav-icon,
+.aura-light .nav-active .nav-label {
+    color: #7955B8;
+}
+
+.nav-center {
+    border-radius: 20;
+}
+
+.aura-dark .nav-center {
+    background-color: #C4B5FD;
+    color: #151022;
+}
+
+.aura-light .nav-center {
+    background-color: #7955B8;
+    color: #FFFFFF;
+}
+
+/* DARK SURFACES */
+
+.aura-dark .metric-card,
+.aura-dark .progress-card,
+.aura-dark .suggestion-card,
+.aura-dark .bottom-nav {
+    background-color: #181822;
+    color: #F5F5FA;
+}
+
+.aura-dark .avatar,
+.aura-dark .profile-avatar {
+    background-color: #291F40;
+    color: #C4B5FD;
+}
+
+/* LIGHT SURFACES */
+
+.aura-light .metric-card,
+.aura-light .progress-card,
+.aura-light .suggestion-card,
+.aura-light .bottom-nav {
+    background-color: #FFFFFF;
+    color: #252032;
+}
+
+.aura-light .avatar,
+.aura-light .profile-avatar {
+    background-color: #EAE2F7;
+    color: #7955B8;
+}
+
+/* =====================================
+   AURA — WEATHER EXPERIENCE
+   ===================================== */
+
+.weather-hero {
+    border-radius: 28;
+    padding: 26;
+    margin-top: 20;
+    margin-bottom: 16;
+}
+
+.aura-dark .weather-hero {
+    background: linear-gradient(135deg,
+            #291C43,
+            #181320);
+}
+
+.aura-light .weather-hero {
+    background: linear-gradient(135deg,
+            #E4D8F8,
+            #F1EAF9);
+}
+
+.weather-symbol {
+    font-size: 76;
+    text-align: center;
+    margin-top: 20;
+}
+
+.weather-temperature {
+    font-size: 82;
+    font-weight: 300;
+    letter-spacing: -0.06;
+    text-align: center;
+}
+
+.weather-description {
+    font-size: 20;
+    text-align: center;
+    font-weight: 400;
+}
+
+.aura-dark .weather-symbol {
+    color: #C4B5FD;
+}
+
+.aura-light .weather-symbol {
+    color: #7955B8;
+}
+
+/* =====================================
+   AURA — UI FIXES
+   ===================================== */
+
+.aura-dark .nav-active .nav-center {
+    background-color: #C4B5FD;
+    color: #151022;
+}
+
+.aura-light .nav-active .nav-center {
+    background-color: #7955B8;
+    color: #FFFFFF;
+}
+
+.metric-card {
+    padding: 12;
+}
+
+.metric-icon {
+    font-size: 24;
+    margin-bottom: 5;
+}
+
+.metric-detail {
+    font-size: 10;
+    margin-top: 3;
+}
+
+/* LUCIDE FONT FIX */
+
+Label.nav-icon,
+Label.metric-icon,
+Label.theme-button,
+Label.weather-symbol,
+Label.nav-center {
+    font-family: lucide;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.neural-sphere {
+    background-color: transparent;
+    border-width: 0;
+    margin-top: 8;
+    margin-bottom: 8;
+}
+
+/* AURA FINANCE - ICON FIX */
+
+Label.finance-icon,
+Label.finance-empty-icon,
+Label.delete-icon {
+    font-family: lucide;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* AURA FINANCE - PREMIUM UI */
+
+/* ACTION BUTTONS */
+
+Label.finance-action {
+    height: 54;
+    border-radius: 20;
+    font-size: 15;
+    font-weight: 600;
+    text-align: center;
+    padding: 16;
+    margin: 6;
+}
+
+.aura-dark .income-button {
+    background-color: #C4B5FD;
+    color: #151022;
+}
+
+.aura-light .income-button {
+    background-color: #7955B8;
+    color: #FFFFFF;
+}
+
+.aura-dark .expense-button {
+    background-color: #211B2B;
+    color: #FCA5A5;
+}
+
+.aura-light .expense-button {
+    background-color: #F9E8EB;
+    color: #A43C55;
+}
+
+/* FINANCIAL SUMMARY */
+
+.finance-summary {
+    margin-top: 14;
+    padding-top: 18;
+    border-top-width: 1;
+}
+
+.aura-dark .finance-summary {
+    border-top-color: #433653;
+}
+
+.aura-light .finance-summary {
+    border-top-color: #CEC0E1;
+}
+
+Label.finance-amount {
+    font-size: 26;
+    font-weight: 300;
+    margin-top: 6;
+}
+
+Label.finance-icon {
+    font-family: lucide;
+    font-size: 22;
+    font-weight: 400;
+}
+
+.aura-dark .income-color {
+    color: #A7F3D0;
+}
+
+.aura-light .income-color {
+    color: #167D58;
+}
+
+.aura-dark .expense-color {
+    color: #FCA5A5;
+}
+
+.aura-light .expense-color {
+    color: #B24B5A;
+}
+
+/* FORM */
+
+.transaction-form {
+    margin-top: 15;
+    padding: 20;
+    border-radius: 24;
+}
+
+Label.form-label {
+    font-size: 13;
+    font-weight: 500;
+    margin-top: 14;
+    margin-bottom: 8;
+}
+
+TextField.finance-input {
+    height: 55;
+    border-radius: 16;
+    border-width: 1;
+    padding: 14;
+    font-size: 16;
+    margin-bottom: 10;
+}
+
+.aura-dark TextField.finance-input {
+    background-color: #09090E;
+    border-color: #393044;
+    color: #F5F5FA;
+    placeholder-color: #A49BAF;
+}
+
+.aura-light TextField.finance-input {
+    background-color: #F7F5F0;
+    border-color: #DDD4E8;
+    color: #252032;
+    placeholder-color: #746C82;
+}
+
+TextField.amount-input {
+    font-size: 24;
+}
+
+/* CATEGORY CHIPS */
+
+Label.category-chip {
+    padding: 11 16;
+    border-radius: 20;
+    margin: 4;
+    font-size: 12;
+}
+
+.aura-dark Label.category-chip {
+    background-color: #292337;
+    color: #B5AAC9;
+}
+
+.aura-light Label.category-chip {
+    background-color: #EEE8F5;
+    color: #746C82;
+}
+
+.aura-dark Label.category-selected {
+    background-color: #C4B5FD;
+    color: #151022;
+}
+
+.aura-light Label.category-selected {
+    background-color: #7955B8;
+    color: #FFFFFF;
+}
+
+.save-transaction {
+    margin-top: 24;
+}
+
+Label.cancel-button {
+    text-align: center;
+    padding: 15;
+    font-size: 13;
+}
+
+/* EMPTY STATES */
+
+Label.finance-empty-icon {
+    font-family: lucide;
+    font-weight: 400;
+    font-size: 34;
+    text-align: center;
+    margin-top: 12;
+    margin-bottom: 14;
+}
+
+.aura-dark .finance-empty-icon {
+    color: #C4B5FD;
+}
+
+.aura-light .finance-empty-icon {
+    color: #7955B8;
+}
+
+Label.empty-title {
+    font-size: 16;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* SPENDING CHART */
+
+.spending-track {
+    border-radius: 4;
+    margin-top: 5;
+    margin-bottom: 12;
+}
+
+.aura-dark .spending-track {
+    background-color: #30283D;
+}
+
+.aura-light .spending-track {
+    background-color: #EAE2F7;
+}
+
+/* TRANSACTION HISTORY */
+
+.transaction-card {
+    padding: 14;
+    border-radius: 20;
+    margin-bottom: 10;
+    min-height: 80;
+}
+
+.aura-dark .transaction-card {
+    background-color: #181822;
+}
+
+.aura-light .transaction-card {
+    background-color: #FFFFFF;
+}
+
+.transaction-icon-box {
+    width: 42;
+    height: 42;
+    border-radius: 14;
+    vertical-align: center;
+}
+
+.aura-dark .transaction-icon-box {
+    background-color: #29213D;
+}
+
+.aura-light .transaction-icon-box {
+    background-color: #EAE2F7;
+}
+
+Label.transaction-name {
+    font-size: 14;
+    font-weight: 500;
+}
+
+Label.transaction-value {
+    font-size: 14;
+    font-weight: 600;
+    margin-left: 5;
+}
+
+Label.delete-icon {
+    font-family: lucide;
+    font-size: 17;
+    font-weight: 400;
+    text-align: center;
+    vertical-align: center;
+    padding: 6;
+}
+
+/* =====================================
+   AURA — PLANNER EXPERIENCE
+   ===================================== */
+
+.calendar-header {
+    margin-top: 25;
+    margin-bottom: 16;
+}
+
+Label.calendar-month {
+    font-size: 19;
+    font-weight: 500;
+    vertical-align: center;
+}
+
+Label.calendar-arrow {
+    font-family: lucide;
+    font-weight: 400;
+    font-size: 20;
+    text-align: center;
+    vertical-align: center;
+    width: 35;
+    height: 35;
+    border-radius: 18;
+}
+
+.aura-dark .calendar-arrow {
+    background-color: #181822;
+    color: #C4B5FD;
+}
+
+.aura-light .calendar-arrow {
+    background-color: #EAE2F7;
+    color: #7955B8;
+}
+
+/* WEEK CALENDAR */
+
+.week-calendar {
+    margin-bottom: 12;
+}
+
+.calendar-day {
+    border-radius: 24;
+    padding: 12 2 8 2;
+    margin: 3;
+}
+
+.aura-dark .calendar-day {
+    background-color: #181822;
+}
+
+.aura-light .calendar-day {
+    background-color: #FFFFFF;
+}
+
+Label.calendar-day-name {
+    font-size: 10;
+    text-align: center;
+}
+
+Label.calendar-day-number {
+    font-size: 18;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 8;
+}
+
+Label.calendar-dot {
+    font-size: 14;
+    height: 18;
+    text-align: center;
+}
+
+.aura-dark .calendar-day-name {
+    color: #A49BAF;
+}
+
+.aura-light .calendar-day-name {
+    color: #746C82;
+}
+
+.aura-dark .calendar-dot {
+    color: #C4B5FD;
+}
+
+.aura-light .calendar-dot {
+    color: #7955B8;
+}
+
+/* SELECTED DAY */
+
+.aura-dark .calendar-selected {
+    background-color: #C4B5FD;
+}
+
+.aura-light .calendar-selected {
+    background-color: #7955B8;
+}
+
+.aura-dark .calendar-selected Label {
+    color: #151022;
+}
+
+.aura-light .calendar-selected Label {
+    color: #FFFFFF;
+}
+
+Label.calendar-today {
+    font-size: 12;
+    text-align: right;
+    padding: 6;
+}
+
+.aura-dark .calendar-today {
+    color: #C4B5FD;
+}
+
+.aura-light .calendar-today {
+    color: #7955B8;
+}
+
+/* DAILY PROGRESS */
+
+Label.planner-progress-value {
+    font-size: 46;
+    font-weight: 300;
+    margin-top: 4;
+    margin-bottom: 6;
+}
+
+Label.planner-progress-icon {
+    font-family: lucide;
+    font-weight: 400;
+    font-size: 42;
+    vertical-align: center;
+}
+
+.aura-dark .planner-progress-icon {
+    color: #C4B5FD;
+}
+
+.aura-light .planner-progress-icon {
+    color: #7955B8;
+}
+
+.planner-progress-fill {
+    border-radius: 5;
+}
+
+.aura-dark .planner-progress-fill {
+    background-color: #C4B5FD;
+}
+
+.aura-light .planner-progress-fill {
+    background-color: #7955B8;
+}
+
+/* ADD TASK BUTTON */
+
+Label.new-task-icon {
+    font-family: lucide;
+    font-weight: 400;
+    font-size: 23;
+    width: 42;
+    height: 42;
+    border-radius: 21;
+    text-align: center;
+    vertical-align: center;
+    margin-top: 10;
+}
+
+.aura-dark .new-task-icon {
+    background-color: #C4B5FD;
+    color: #151022;
+}
+
+.aura-light .new-task-icon {
+    background-color: #7955B8;
+    color: #FFFFFF;
+}
+
+/* PRIORITY */
+
+Label.priority-chip {
+    text-align: center;
+    text-transform: capitalize;
+}
+
+/* TIMELINE */
+
+.timeline-row {
+    margin-top: 5;
+    margin-bottom: 8;
+}
+
+Label.timeline-time {
+    font-size: 11;
+    vertical-align: center;
+}
+
+.aura-dark .timeline-time {
+    color: #A49BAF;
+}
+
+.aura-light .timeline-time {
+    color: #746C82;
+}
+
+.task-card {
+    border-radius: 20;
+    padding: 14 10;
+    min-height: 85;
+}
+
+.aura-dark .task-card {
+    background-color: #181822;
+}
+
+.aura-light .task-card {
+    background-color: #FFFFFF;
+}
+
+.task-content {
+    padding-left: 12;
+    vertical-align: center;
+}
+
+Label.task-name {
+    font-size: 14;
+    font-weight: 500;
+}
+
+Label.task-completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+Label.task-check {
+    font-family: lucide;
+    font-weight: 400;
+    font-size: 23;
+    text-align: center;
+    vertical-align: center;
+    padding: 5;
+}
+
+.aura-dark .task-check {
+    color: #948BA2;
+}
+
+.aura-light .task-check {
+    color: #A49BAF;
+}
+
+.aura-dark .task-check-active {
+    color: #6EE7B7;
+}
+
+.aura-light .task-check-active {
+    color: #167D58;
+}
+
+.planner-add-button {
+    margin-top: 20;
+}
+
+/* =====================================
+   AURA — FOCUS EXPERIENCE
+   ===================================== */
+
+.focus-modes {
+    margin-top: 24;
+    margin-bottom: 8;
+}
+
+Label.focus-mode-chip {
+    font-size: 12;
+    font-weight: 500;
+    text-align: center;
+    padding: 14 5;
+    border-radius: 24;
+    margin: 3;
+}
+
+.aura-dark .focus-mode-chip {
+    background-color: #181822;
+    color: #A49BAF;
+}
+
+.aura-light .focus-mode-chip {
+    background-color: #FFFFFF;
+    color: #746C82;
+}
+
+.aura-dark .focus-mode-selected {
+    background-color: #C4B5FD;
+    color: #151022;
+}
+
+.aura-light .focus-mode-selected {
+    background-color: #7955B8;
+    color: #FFFFFF;
+}
+
+/* TIMER */
+
+Label.focus-timer-value {
+    font-size: 58;
+    font-weight: 300;
+    letter-spacing: -0.045;
+    text-align: center;
+}
+
+Label.focus-timer-caption {
+    font-size: 10;
+    letter-spacing: 0.20;
+    text-align: center;
+    margin-top: 8;
+}
+
+.aura-dark .focus-timer-caption {
+    color: #A49BAF;
+}
+
+.aura-light .focus-timer-caption {
+    color: #746C82;
+}
+
+Label.focus-status {
+    font-size: 23;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 8;
+}
+
+/* CONTROLS */
+
+.focus-controls {
+    margin-top: 26;
+    margin-bottom: 20;
+}
+
+Label.focus-control,
+Label.focus-play {
+    font-family: lucide;
+    font-weight: 400;
+    font-style: normal;
+    text-align: center;
+    horizontal-align: center;
+    vertical-align: center;
+}
+
+Label.focus-control {
+    width: 52;
+    height: 52;
+    border-radius: 26;
+    font-size: 22;
+}
+
+Label.focus-play {
+    width: 76;
+    height: 76;
+    border-radius: 38;
+    font-size: 32;
+}
+
+.aura-dark .focus-control {
+    background-color: #181822;
+    color: #C4B5FD;
+}
+
+.aura-light .focus-control {
+    background-color: #FFFFFF;
+    color: #7955B8;
+}
+
+.aura-dark .focus-play {
+    background-color: #C4B5FD;
+    color: #151022;
+}
+
+.aura-light .focus-play {
+    background-color: #7955B8;
+    color: #FFFFFF;
+}
+
+Label.focus-back {
+    text-align: center;
+    margin-top: 20;
+}
+
+/* =====================================
+   AURA — CHAT EXPERIENCE
+   ===================================== */
+
+/* NEW CONVERSATION */
+
+Label.chat-new-button {
+    font-family: lucide;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20;
+    width: 42;
+    height: 42;
+    border-radius: 21;
+    text-align: center;
+    vertical-align: center;
+}
+
+.aura-dark .chat-new-button {
+    background-color: #181822;
+    color: #C4B5FD;
+}
+
+.aura-light .chat-new-button {
+    background-color: #EAE2F7;
+    color: #7955B8;
+}
+
+/* ASSISTANT STATUS */
+
+Label.chat-status {
+    font-size: 10;
+    text-align: center;
+    margin-bottom: 12;
+    letter-spacing: 0.04;
+}
+
+.aura-dark .chat-status {
+    color: #A7F3D0;
+}
+
+.aura-light .chat-status {
+    color: #167D58;
+}
+
+Label.chat-section-caption {
+    font-size: 10;
+    letter-spacing: 0.12;
+    margin-top: 20;
+    margin-bottom: 14;
+}
+
+.aura-dark .chat-section-caption {
+    color: #A49BAF;
+}
+
+.aura-light .chat-section-caption {
+    color: #746C82;
+}
+
+/* SMART SUGGESTIONS */
+
+.chat-suggestion {
+    padding: 13;
+    border-radius: 20;
+    margin-bottom: 9;
+    min-height: 75;
+}
+
+.aura-dark .chat-suggestion {
+    background-color: #181822;
+}
+
+.aura-light .chat-suggestion {
+    background-color: #FFFFFF;
+}
+
+.chat-suggestion-icon-box {
+    width: 35;
+    height: 35;
+    border-radius: 12;
+    vertical-align: center;
+}
+
+.aura-dark .chat-suggestion-icon-box {
+    background-color: #29213D;
+}
+
+.aura-light .chat-suggestion-icon-box {
+    background-color: #EAE2F7;
+}
+
+Label.chat-suggestion-icon,
+Label.chat-arrow {
+    font-family: lucide;
+    font-weight: 400;
+    font-style: normal;
+    text-align: center;
+    vertical-align: center;
+}
+
+Label.chat-suggestion-icon {
+    font-size: 19;
+}
+
+Label.chat-arrow {
+    font-size: 16;
+}
+
+.aura-dark .chat-suggestion-icon,
+.aura-dark .chat-arrow {
+    color: #C4B5FD;
+}
+
+.aura-light .chat-suggestion-icon,
+.aura-light .chat-arrow {
+    color: #7955B8;
+}
+
+Label.chat-suggestion-title {
+    font-size: 14;
+    font-weight: 500;
+}
+
+/* CONVERSATION */
+
+.chat-message-row {
+    margin-top: 8;
+    margin-bottom: 12;
+}
+
+/* USER BUBBLE */
+
+.chat-user-bubble {
+    padding: 16;
+    border-radius: 22;
+}
+
+.aura-dark .chat-user-bubble {
+    background-color: #32244A;
+}
+
+.aura-light .chat-user-bubble {
+    background-color: #EAE2F7;
+}
+
+Label.chat-user-text {
+    font-size: 15;
+    line-height: 5;
+}
+
+/* AURA BUBBLE */
+
+.chat-aura-bubble {
+    padding: 16;
+    border-radius: 22;
+    margin-left: 5;
+}
+
+.aura-dark .chat-aura-bubble {
+    background-color: #181822;
+}
+
+.aura-light .chat-aura-bubble {
+    background-color: #FFFFFF;
+}
+
+Label.chat-aura-avatar {
+    font-family: lucide;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 18;
+    width: 32;
+    height: 32;
+    border-radius: 16;
+    text-align: center;
+    vertical-align: top;
+    padding-top: 7;
+}
+
+.aura-dark .chat-aura-avatar {
+    background-color: #C4B5FD;
+    color: #151022;
+}
+
+.aura-light .chat-aura-avatar {
+    background-color: #7955B8;
+    color: #FFFFFF;
+}
+
+Label.chat-author {
+    font-size: 10;
+    font-weight: 600;
+    letter-spacing: 0.12;
+    margin-bottom: 10;
+}
+
+.aura-dark .chat-author {
+    color: #C4B5FD;
+}
+
+.aura-light .chat-author {
+    color: #7955B8;
+}
+
+Label.chat-response-text {
+    font-size: 14;
+    line-height: 5;
+}
+
+Label.chat-time {
+    font-size: 9;
+    margin-top: 12;
+}
+
+.aura-dark .chat-time {
+    color: #A49BAF;
+}
+
+.aura-light .chat-time {
+    color: #746C82;
+}
+
+/* THINKING STATE */
+
+.chat-thinking-card {
+    border-radius: 18;
+    padding: 14;
+    margin-bottom: 12;
+}
+
+.aura-dark .chat-thinking-card {
+    background-color: #181822;
+}
+
+.aura-light .chat-thinking-card {
+    background-color: #FFFFFF;
+}
+
+/* MESSAGE INPUT */
+
+.chat-composer {
+    border-radius: 30;
+    border-width: 1;
+    min-height: 60;
+    padding: 5;
+    margin-top: 20;
+}
+
+.aura-dark .chat-composer {
+    background-color: #181822;
+    border-color: #393044;
+}
+
+.aura-light .chat-composer {
+    background-color: #FFFFFF;
+    border-color: #DDD4E8;
+}
+
+TextField.chat-text-input {
+    border-width: 0;
+    background-color: transparent;
+    font-size: 14;
+    padding: 12;
+}
+
+.aura-dark TextField.chat-text-input {
+    color: #F5F5FA;
+    placeholder-color: #A49BAF;
+}
+
+.aura-light TextField.chat-text-input {
+    color: #252032;
+    placeholder-color: #746C82;
+}
+
+Label.chat-send-button {
+    font-family: lucide;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 24;
+    width: 46;
+    height: 46;
+    border-radius: 23;
+    text-align: center;
+    vertical-align: center;
+    horizontal-align: center;
+}
+
+.aura-dark .chat-send-button {
+    background-color: #C4B5FD;
+    color: #151022;
+}
+
+.aura-light .chat-send-button {
+    background-color: #7955B8;
+    color: #FFFFFF;
+}
+
+/* PRIVACY FOOTER */
+
+Label.chat-footer {
+    font-size: 9;
+    letter-spacing: 0.10;
+    text-align: center;
+    margin-top: 18;
+}
+
+Label.chat-privacy {
+    font-size: 10;
+    text-align: center;
+    margin-top: 7;
+    margin-bottom: 20;
+}
+
+.aura-dark .chat-footer,
+.aura-dark .chat-privacy {
+    color: #81788F;
+}
+
+.aura-light .chat-footer,
+.aura-light .chat-privacy {
+    color: #746C82;
+}
+
+/* =====================================
+   AURA — HYBRID INTELLIGENCE STATUS
+   ===================================== */
+
+Label.chat-status {
+    font-size: 11;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 15;
+    letter-spacing: 0.04;
+}
+
+/* LOCAL INTELLIGENCE */
+
+.aura-dark Label.status-local {
+    color: #6EE7B7;
+}
+
+.aura-light Label.status-local {
+    color: #047857;
+}
+
+/* GEMINI INTELLIGENCE */
+
+.aura-dark Label.status-gemini {
+    color: #C4B5FD;
+}
+
+.aura-light Label.status-gemini {
+    color: #7955B8;
+}
+
+/* PROCESSING */
+
+.aura-dark Label.status-thinking {
+    color: #FBBF24;
+}
+
+.aura-light Label.status-thinking {
+    color: #B45309;
+}
+
+/* =====================================
+   AURA — ADVANCED FIXED CHAT
+   ===================================== */
+
+.fixed-chat-panel {
+
+    padding: 8 16 4 16;
+
+    border-top-width: 1;
+
+}
+
+.aura-dark .fixed-chat-panel {
+
+    background-color: #09090E;
+
+    border-top-color: #1C1925;
+
+}
+
+.aura-light .fixed-chat-panel {
+
+    background-color: #F7F5F0;
+
+    border-top-color: #E6DFEC;
+
+}
+
+/* FIXED INPUT */
+
+.fixed-chat-composer {
+
+    border-radius: 30;
+
+    border-width: 1;
+
+    min-height: 60;
+
+    padding: 5;
+
+    margin-top: 5;
+
+    margin-bottom: 5;
+
+}
+
+.aura-dark .fixed-chat-composer {
+
+    background-color: #181822;
+
+    border-color: #393044;
+
+}
+
+.aura-light .fixed-chat-composer {
+
+    background-color: #FFFFFF;
+
+    border-color: #DDD4E8;
+
+}
+
+/* FIXED PRIVACY MESSAGE */
+
+Label.fixed-chat-privacy {
+
+    font-size: 9;
+
+    text-align: center;
+
+    margin-top: 3;
+
+    margin-bottom: 5;
+
+}
+
+.aura-dark .fixed-chat-privacy {
+
+    color: #81788F;
+
+}
+
+.aura-light .fixed-chat-privacy {
+
+    color: #746C82;
+
+}
+
+/* FIXED ENGINE STATUS */
+
+.fixed-chat-panel Label.chat-status {
+
+    font-size: 10;
+
+    margin-top: 2;
+
+    margin-bottom: 5;
+
+}
+
+/* =====================================
+   AURA — SMART MESSAGES
+   ===================================== */
+
+/* CODE CARD */
+
+.smart-code-card {
+
+    border-radius: 14;
+
+    border-width: 1;
+
+    margin-top: 12;
+
+    margin-bottom: 12;
+
+    padding: 10;
+
+}
+
+.aura-dark .smart-code-card {
+
+    background-color: #09090E;
+
+    border-color: #30283D;
+
+}
+
+.aura-light .smart-code-card {
+
+    background-color: #F0ECF5;
+
+    border-color: #DDD4E8;
+
+}
+
+/* CODE HEADER */
+
+.smart-code-header {
+
+    padding: 5 4 12 4;
+
+    border-bottom-width: 1;
+
+}
+
+.aura-dark .smart-code-header {
+
+    border-bottom-color: #30283D;
+
+}
+
+.aura-light .smart-code-header {
+
+    border-bottom-color: #DDD4E8;
+
+}
+
+Label.smart-code-language {
+
+    font-size: 10;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.08;
+
+}
+
+.aura-dark Label.smart-code-language {
+
+    color: #C4B5FD;
+
+}
+
+.aura-light Label.smart-code-language {
+
+    color: #7955B8;
+
+}
+
+/* SOURCE CODE */
+
+Label.smart-code-content {
+
+    font-family: monospace;
+
+    font-size: 12;
+
+    font-weight: 400;
+
+    padding: 12 4 8 4;
+
+}
+
+.aura-dark Label.smart-code-content {
+
+    color: #A7F3D0;
+
+}
+
+.aura-light Label.smart-code-content {
+
+    color: #284C43;
+
+}
+
+/* MESSAGE ACTIONS */
+
+.smart-message-actions {
+
+    margin-top: 15;
+
+    padding-top: 10;
+
+    border-top-width: 1;
+
+}
+
+.aura-dark .smart-message-actions {
+
+    border-top-color: #292533;
+
+}
+
+.aura-light .smart-message-actions {
+
+    border-top-color: #E9E3EF;
+
+}
+
+/* COPY ICON */
+
+Label.smart-action-icon {
+
+    font-family: lucide;
+
+    font-weight: 400;
+
+    font-style: normal;
+
+    font-size: 16;
+
+    vertical-align: center;
+
+}
+
+.aura-dark Label.smart-action-icon {
+
+    color: #A49BAF;
+
+}
+
+.aura-light Label.smart-action-icon {
+
+    color: #7955B8;
+
+}
+
+/* COPY LABEL */
+
+Label.smart-copy-label {
+
+    font-size: 10;
+
+    vertical-align: center;
+
+}
+
+.aura-dark Label.smart-copy-label {
+
+    color: #A49BAF;
+
+}
+
+.aura-light Label.smart-copy-label {
+
+    color: #746C82;
+
+}
+
+/* MESSAGE TIME */
+
+Label.smart-message-time {
+
+    font-size: 9;
+
+    vertical-align: center;
+
+}
+
+.aura-dark Label.smart-message-time {
+
+    color: #81788F;
+
+}
+
+.aura-light Label.smart-message-time {
+
+    color: #746C82;
+
+}
+
+/* MULTILINE CODE DISPLAY */
+
+.smart-code-lines {
+    padding: 12 4 8 4;
+}
+
+Label.smart-code-line {
+    font-family: monospace;
+    font-size: 12;
+    font-weight: 400;
+    min-height: 20;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    horizontal-align: left;
+}
+
+.aura-dark Label.smart-code-line {
+    color: #A7F3D0;
+}
+
+.aura-light Label.smart-code-line {
+    color: #284C43;
+}
+
+/* =====================================
+   AURA — VOICE BUTTON
+   ===================================== */
+
+Label.smart-voice-icon {
+    font-size: 18;
+    font-weight: 400;
+    width: 32;
+    height: 32;
+    vertical-align: center;
+    horizontal-align: center;
+    text-align: center;
+    border-radius: 16;
+}
+
+.aura-dark Label.smart-voice-icon {
+    color: #A49BAF;
+}
+
+.aura-light Label.smart-voice-icon {
+    color: #7955B8;
+}
+
+/* ACTIVE VOICE */
+
+.aura-dark Label.voice-active {
+    background-color: #32244A;
+    color: #C4B5FD;
+}
+
+.aura-light Label.voice-active {
+    background-color: #EAE2F7;
+    color: #7955B8;
+}
+
+/* =====================================
+   AURA NEURAL VOICE
+   ===================================== */
+
+Label.neural-voice-status {
+    font-size: 11;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 4;
+    margin-bottom: 6;
+}
+
+.aura-dark Label.neural-voice-status {
+    color: #C4B5FD;
+}
+
+.aura-light Label.neural-voice-status {
+    color: #7955B8;
+}
+
+Label.neural-voice-error {
+    color: #F87171;
+    font-size: 11;
+    text-align: center;
+    margin-bottom: 6;
+}
+
+/* =====================================
+   AURA MICROPHONE
+   ===================================== */
+
+Label.microphone-button {
+    font-size: 20;
+    width: 36;
+    height: 36;
+    border-radius: 18;
+    text-align: center;
+    vertical-align: center;
+    horizontal-align: center;
+}
+
+.aura-dark Label.microphone-button {
+    color: #C4B5FD;
+}
+
+.aura-light Label.microphone-button {
+    color: #7955B8;
+}
+
+.aura-dark Label.microphone-active {
+    background-color: #20354F;
+    color: #93C5FD;
+}
+
+.aura-light Label.microphone-active {
+    background-color: #DBEAFE;
+    color: #2563EB;
+}
+
+Label.microphone-status {
+    font-size: 11;
+    text-align: center;
+    margin-bottom: 5;
+}
+
+.aura-dark Label.microphone-status {
+    color: #93C5FD;
+}
+
+.aura-light Label.microphone-status {
+    color: #2563EB;
+}
+
+Label.microphone-transcript {
+    font-size: 13;
+    padding: 10;
+    margin: 4 8 8 8;
+    border-radius: 12;
+}
+
+.aura-dark Label.microphone-transcript {
+    background-color: #181822;
+    color: #E5E7EB;
+}
+
+.aura-light Label.microphone-transcript {
+    background-color: #FFFFFF;
+    color: #292535;
+}
+
+/* =====================================
+   AURA LIVE VOICE INTERFACE
+   ===================================== */
+
+.live-voice-interface {
+    padding: 20 12 25 12;
+}
+
+Label.live-voice-launch {
+    font-size: 12;
+    font-weight: 500;
+    text-align: center;
+    padding: 9;
+    margin: 5 12;
+    border-radius: 18;
+}
+
+.live-voice-heading {
+    font-size: 10;
+    letter-spacing: 0.2;
+    text-align: center;
+    margin-bottom: 14;
+}
+
+.live-voice-status {
+    font-size: 24;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 8;
+}
+
+.live-voice-subtitle {
+    font-size: 13;
+    text-align: center;
+    opacity: 0.65;
+}
+
+.live-voice-controls {
+    margin-top: 35;
+    padding: 10;
+}
+
+Label.live-control-button {
+    width: 52;
+    height: 52;
+    border-radius: 26;
+    font-size: 22;
+    text-align: center;
+    vertical-align: center;
+    horizontal-align: center;
+}
+
+Label.live-end-button {
+    width: 62;
+    height: 62;
+    border-radius: 31;
+    background-color: #DC454D;
+    color: #FFFFFF;
+    font-size: 28;
+    text-align: center;
+    vertical-align: center;
+    horizontal-align: center;
+}
+
+.live-control-label {
+    font-size: 10;
+    text-align: center;
+    margin-top: 10;
+    opacity: 0.7;
+}
+
+/* DARK MODE */
+
+.aura-dark .live-voice-launch {
+    color: #C4B5FD;
+    background-color: #242033;
+}
+
+.aura-dark .live-voice-heading {
+    color: #A78BFA;
+}
+
+.aura-dark .live-voice-status {
+    color: #C4B5FD;
+}
+
+.aura-dark .live-control-button {
+    background-color: #24232F;
+    color: #C4B5FD;
+}
+
+/* LIGHT MODE */
+
+.aura-light .live-voice-launch {
+    color: #7955B8;
+    background-color: #EAE2F7;
+}
+
+.aura-light .live-voice-heading {
+    color: #7955B8;
+}
+
+.aura-light .live-voice-status {
+    color: #7955B8;
+}
+
+.aura-light .live-control-button {
+    background-color: #EAE2F7;
+    color: #7955B8;
+}
+
+Label.aura-composer-input,
+TextField.aura-composer-input {
+    border-width: 0;
+    border-radius: 0;
+    background-color: transparent;
+    padding: 12;
+    margin: 0;
+    font-size: 14;
+}
+
+.aura-dark TextField.aura-composer-input {
+    color: #FFFFFF;
+    placeholder-color: #A49BAF;
+}
+
+.aura-light TextField.aura-composer-input {
+    color: #292535;
+    placeholder-color: #847A91;
+}
+
+/* =====================================
+   AURA CONVERSATION SIDE DRAWER
+   ===================================== */
+
+.drawer-backdrop {
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+.conversation-drawer {
+    padding: 20 16;
+}
+
+.drawer-header {
+    margin-bottom: 24;
+}
+
+.drawer-logo {
+    font-size: 32;
+    font-weight: 300;
+}
+
+.drawer-close {
+    font-size: 24;
+    text-align: center;
+    vertical-align: center;
+}
+
+.drawer-menu-button {
+    font-size: 25;
+    width: 42;
+    height: 42;
+    text-align: center;
+    vertical-align: center;
+    border-radius: 21;
+    margin-bottom: 12;
+}
+
+.drawer-search {
+    font-size: 13;
+    padding: 14;
+    border-radius: 14;
+    border-width: 0;
+    margin-bottom: 15;
+}
+
+.drawer-new-chat {
+    padding: 14;
+    border-radius: 14;
+    margin-bottom: 25;
+}
+
+.drawer-icon {
+    font-family: lucide;
+    font-size: 20;
+    vertical-align: center;
+}
+
+.drawer-new-title {
+    font-size: 14;
+    font-weight: 500;
+    vertical-align: center;
+}
+
+.drawer-section-title {
+    font-size: 10;
+    letter-spacing: 0.15;
+    margin-bottom: 15;
+}
+
+.drawer-conversation {
+    padding: 13 10;
+    border-radius: 12;
+    margin-bottom: 5;
+}
+
+.drawer-conversation-title {
+    font-size: 14;
+}
+
+.drawer-conversation-date {
+    font-size: 10;
+    opacity: 0.6;
+    margin-top: 5;
+}
+
+.drawer-empty {
+    font-size: 13;
+    opacity: 0.5;
+    text-align: center;
+    margin-top: 25;
+}
+
+.drawer-footer {
+    padding-top: 20;
+    border-top-width: 1;
+    border-top-color: #88888833;
+}
+
+/* DARK MODE */
+
+.aura-dark .conversation-drawer {
+    background-color: #15151D;
+    color: #FFFFFF;
+}
+
+.aura-dark .drawer-search {
+    background-color: #24232F;
+    color: #FFFFFF;
+    placeholder-color: #A49BAF;
+}
+
+.aura-dark .drawer-new-chat,
+.aura-dark .drawer-menu-button {
+    background-color: #302440;
+    color: #C4B5FD;
+}
+
+.aura-dark .drawer-section-title,
+.aura-dark .drawer-icon,
+.aura-dark .drawer-close {
+    color: #C4B5FD;
+}
+
+.aura-dark .drawer-conversation {
+    background-color: #1C1B26;
+}
+
+/* LIGHT MODE */
+
+.aura-light .conversation-drawer {
+    background-color: #F7F5F0;
+    color: #292535;
+}
+
+.aura-light .drawer-search {
+    background-color: #EDE9E3;
+    color: #292535;
+    placeholder-color: #847A91;
+}
+
+.aura-light .drawer-new-chat,
+.aura-light .drawer-menu-button {
+    background-color: #EAE2F7;
+    color: #7955B8;
+}
+
+.aura-light .drawer-section-title,
+.aura-light .drawer-icon,
+.aura-light .drawer-close {
+    color: #7955B8;
+}
+
+.aura-light .drawer-conversation {
+    background-color: #FFFFFF;
+}
+
+/* =====================================
+   AURA SMART CHAT COMPOSER
+   ===================================== */
+
+.composer-mic {
+
+    font-family: "lucide";
+
+    font-size: 21;
+
+    text-align: center;
+
+    vertical-align: middle;
+
+    horizontal-align: center;
+
+}
+
+.aura-dark .composer-mic {
+
+    color: #C4B5FD;
+
+}
+
+.aura-light .composer-mic {
+
+    color: #7955B8;
+
+}
+
+.aura-dark .composer-mic.microphone-active,
+.aura-light .composer-mic.microphone-active {
+
+    color: #EF4444;
+
+}
+
+/* =====================================
+   FIXED CHAT HEADER
+   ===================================== */
+
+.fixed-menu-button {
+
+    font-family: "lucide";
+    font-size: 25;
+
+    width: 38;
+    height: 42;
+
+    margin-right: 10;
+
+    text-align: center;
+    vertical-align: middle;
+
+    background-color: transparent;
+
+}
+
+.aura-dark .fixed-menu-button {
+
+    color: #C4B5FD;
+
+}
+
+.aura-light .fixed-menu-button {
+
+    color: #7955B8;
+
+}
+
+/* TWO-LINE MENU ICON */
+
+.fixed-menu-button {
+
+    width: 32;
+    height: 42;
+    padding-top: 16;
+    padding-left: 6;
+    margin-right: 10;
+
+}
+
+.menu-line-top {
+
+    width: 19;
+    height: 2;
+    border-radius: 2;
+    horizontal-align: left;
+    margin-bottom: 6;
+
+}
+
+.menu-line-bottom {
+
+    width: 11;
+    height: 2;
+    border-radius: 2;
+    horizontal-align: left;
+
+}
+
+.aura-dark .menu-line-top,
+.aura-dark .menu-line-bottom {
+
+    background-color: #C4B5FD;
+
+}
+
+.aura-light .menu-line-top,
+.aura-light .menu-line-bottom {
+
+    background-color: #7955B8;
+
+}
+
+/* =====================================
+   PRIVACY & SECURITY
+   ===================================== */
+
+.privacy-row {
+    padding: 14 0;
+}
+
+.privacy-icon {
+    font-family: "lucide";
+    font-size: 22;
+    vertical-align: middle;
+}
+
+.privacy-title {
+    font-size: 14;
+    font-weight: 600;
+    margin-bottom: 5;
+}
+
+.privacy-description {
+    font-size: 11;
+    line-height: 4;
+}
+
+.privacy-switch {
+    vertical-align: middle;
+    color: #A78BFA;
+}
+
+.privacy-divider {
+    height: 1;
+    margin: 4 0;
+}
+
+.privacy-danger-icon {
+    font-family: "lucide";
+    font-size: 21;
+    color: #EF4444;
+    vertical-align: middle;
+}
+
+.privacy-danger-title {
+    color: #EF4444;
+    font-size: 13;
+    font-weight: 500;
+    margin-bottom: 5;
+}
+
+.privacy-chevron {
+    font-family: "lucide";
+    font-size: 18;
+    vertical-align: middle;
+    color: #888888;
+}
+
+.privacy-notice {
+    font-size: 10;
+    text-align: center;
+    margin: 16 12;
+}
+
+.aura-dark .privacy-icon {
+    color: #C4B5FD;
+}
+
+.aura-light .privacy-icon {
+    color: #7955B8;
+}
+
+.aura-dark .privacy-title {
+    color: #F5F3FF;
+}
+
+.aura-light .privacy-title {
+    color: #252033;
+}
+
+.aura-dark .privacy-description,
+.aura-dark .privacy-notice {
+    color: #9995A8;
+}
+
+.aura-light .privacy-description,
+.aura-light .privacy-notice {
+    color: #756E80;
+}
+
+.aura-dark .privacy-divider {
+    background-color: #30303D;
+}
+
+.aura-light .privacy-divider {
+    background-color: #E5DFEC;
+}
+
+/* =====================================
+   AURA LUCIDE ICON SYSTEM
+   ===================================== */
+
+.metric-icon,
+.weather-icon,
+.live-control-button,
+.live-end-button,
+.drawer-close,
+.appearance-icon {
+
+    font-family: "lucide";
+
+}
+
+.appearance-icon {
+
+    font-size: 21;
+    vertical-align: middle;
+
+}
+
+.aura-dark .appearance-icon {
+
+    color: #C4B5FD;
+
+}
+
+.aura-light .appearance-icon {
+
+    color: #7955B8;
+
+}
+
+/* =====================================
+   LUCIDE ICONS FIX
+   ===================================== */
+
+.smart-voice-icon {
+    font-family: "lucide";
+    font-size: 20;
+    vertical-align: middle;
+    horizontal-align: center;
+}
+
+.weather-symbol {
+    font-family: "lucide";
+    font-size: 72;
+    text-align: center;
+}
+
+.aura-dark .smart-voice-icon {
+    color: #C4B5FD;
+}
+
+.aura-light .smart-voice-icon {
+    color: #7955B8;
+}
+
+.aura-dark .weather-symbol {
+    color: #C4B5FD;
+}
+
+.aura-light .weather-symbol {
+    color: #7955B8;
+}
+
+.smart-voice-icon.voice-active {
+    color: #34D399;
+}
+
+/* =====================================
+   FINAL LUCIDE ICON REFINEMENT
+   ===================================== */
+
+.start-arrow,
+.accent-inline-icon,
+.inline-link-icon {
+    font-family: "lucide";
+    vertical-align: middle;
+}
+
+.start-arrow {
+    font-size: 20;
+    margin-left: 12;
+}
+
+.accent-inline-icon {
+    font-size: 14;
+}
+
+.inline-link-icon {
+    font-size: 17;
+    horizontal-align: center;
+}
+
+.aura-dark .accent-inline-icon,
+.aura-dark .inline-link-icon {
+    color: #C4B5FD;
+}
+
+.aura-light .accent-inline-icon,
+.aura-light .inline-link-icon {
+    color: #7955B8;
+}
+
+.aura-dark .start-arrow {
+    color: #181822;
+}
+
+.aura-light .start-arrow {
+    color: #FFFFFF;
+}
+
+/* AURA AVATAR CENTERING */
+
+.chat-aura-avatar {
+    width: 30;
+    height: 30;
+    border-radius: 15;
+    padding: 0;
+    vertical-alignment: top;
+    horizontal-alignment: center;
+
+}

@@ -1,0 +1,54 @@
+
+{
+  "services": [
+    {
+      "id": 1,
+      "name": "Soin visage éclat",
+      "category": "Visage",
+      "description": "Nettoyage profond et soin hydratant pour une peau éclatante.",
+      "price": 85,
+      "duration": 60
+    },
+    {
+      "id": 2,
+      "name": "Épilation laser",
+      "category": "Laser",
+      "description": "Consultation et séance selon la zone choisie; évaluation préalable requise.",
+      "price": 75,
+      "duration": 30
+    },
+    {
+      "id": 3,
+      "name": "Manucure élégante",
+      "category": "Ongles",
+      "description": "Mise en beauté des mains et finition soignée.",
+      "price": 45,
+      "duration": 45
+    },
+    {
+      "id": 4,
+      "name": "Coiffure",
+      "category": "Cheveux",
+      "description": "Brushing et mise en beauté des cheveux.",
+      "price": 65,
+      "duration": 45
+    },
+    {
+      "id": 5,
+      "name": "Maquillage professionnel",
+      "category": "Makeup",
+      "description": "Maquillage professionnel pour vos occasions spéciales.",
+      "price": 90,
+      "duration": 60
+    },
+    {
+      "id": 6,
+      "name": "Extensions de cils",
+      "category": "Cils et sourcils",
+      "description": "Mise en beauté du regard avec des extensions personnalisées.",
+      "price": 110,
+      "duration": 90
+    }
+  ],
+  "bookings": []
+}

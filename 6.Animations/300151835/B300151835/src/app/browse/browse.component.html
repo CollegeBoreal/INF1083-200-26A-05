@@ -1,0 +1,13 @@
+﻿<ActionBar title="Animation TypeScript">
+    <ActionItem text="Menu" (tap)="onDrawerButtonTap()"></ActionItem>
+</ActionBar>
+<StackLayout padding="20">
+    <AbsoluteLayout width="300" height="300" backgroundColor="#eeeeee" borderRadius="20">
+        <Image #cible src="res://logo" width="80" height="80" left="100" top="100"></Image>
+    </AbsoluteLayout>
+    <Button text="Animate" (tap)="animate($any(cible))" backgroundColor="#174da5" color="white"></Button>
+    <Label [text]="message()" textAlignment="center" fontSize="18"></Label>
+</StackLayout>
+
+
+

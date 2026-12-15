@@ -1,50 +1,30 @@
-# Travail 2 — Première application NativeScript
+﻿# Travail 2 - NativeScript
 
-**Liza Benhammouche · 300151835 · INF1083**
+Liza Benhammouche - 300151835
 
-## Objectif
+## Application
 
-Créer une première application mobile avec NativeScript et Angular, puis la lancer sur Android pour vérifier que le modèle Hello World fonctionne.
+Application Angular NativeScript avec une liste personnalisee de 18 informaticiens.
 
-## 1. Préparer Windows
+## Execution
 
-Installer Node.js LTS et configurer Android Studio, le SDK Android et un appareil virtuel. Les étapes détaillées figurent dans le [guide d’installation du cours](../1.Installation/README.md).
+- NativeScript 9.1.2
+- Java 17
+- Android SDK 36
 
-Dans PowerShell, vérifier les outils et installer la CLI NativeScript.
+## Lancer le projet
 
-```powershell
-node --version
-npm --version
-npm install -g nativescript
-ns doctor android
-```
-
-## 2. Créer le projet
-
-Depuis la racine du dépôt du cours, exécuter les commandes suivantes pour générer le projet dans ce dossier. Avec la commande interactive `ns create B300151835`, choisir **Angular**, puis **Hello World**. L’option `--ng` sélectionne ce modèle directement.
-
-```powershell
-Set-Location 2.NativeScript/300151835
-ns create B300151835 --ng
-Set-Location B300151835
-```
-
-## 3. Lancer l’application
-
-Démarrer un émulateur dans le **Device Manager** d’Android Studio ou connecter un téléphone Android configuré pour le débogage USB. Vérifier que l’appareil apparaît, puis lancer le projet.
-
-```powershell
-adb devices
+cd B300151835
+npm install
 ns run android
-```
 
-## 4. Vérifier le résultat
+## Resultats
 
-L’écran d’accueil du modèle doit s’afficher sur Android. Dans le modèle Hello World Angular qui présente une liste, toucher une ligne doit ouvrir sa page de détails. Le dossier `images/` est prévu pour les captures prises pendant cette vérification.
+- Compilation reussie.
+- Application testee sur Android.
+- Navigation vers les details fonctionnelle.
+- Ajout de Margaret Hamilton, Radia Perlman et Barbara Liskov.
 
-**État de la vérification** · La procédure est documentée. L’exécution sur Android et la capture restent à réaliser.
+## Capture
 
-## Références
-
-- [Consignes du travail](../README.md)
-- [Modèle officiel Hello World pour NativeScript et Angular](https://github.com/NativeScript/nativescript-app-templates/tree/main/packages/template-hello-world-ng)
+![Application Android](images/liste.png)

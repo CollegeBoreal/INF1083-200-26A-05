@@ -1,0 +1,63 @@
+<header class="banniere">
+  <span class="etiquette">Laboratoire Angular</span>
+  <h1>{{ titre }}</h1>
+  <p>Étudiant 300156615 · Collège Boréal</p>
+
+  <div class="stats">
+    <div><b>{{ noms.length }}</b><small>noms</small></div>
+    <div><b>{{ compteur }}</b><small>clics</small></div>
+    <div><b>{{ connecte ? 'ON' : 'OFF' }}</b><small>statut</small></div>
+  </div>
+</header>
+
+<main class="grille">
+  <section class="carte">
+    <div class="icone bleu">🔗</div>
+    <h2>Data binding</h2>
+    <p class="aide">Écris ton nom, il s'affiche en direct.</p>
+    <input #champ [value]="nom" (input)="nom = champ.value" placeholder="Ton nom">
+    <p class="resultat">Bonjour, <strong>{{ nom }}</strong> 👋</p>
+  </section>
+
+  <section class="carte">
+    <div class="icone violet">🖱️</div>
+    <h2>Évènement</h2>
+    <p class="aide">Chaque clic appelle <code>saluer()</code>.</p>
+    <button (click)="saluer()">Cliquez-moi</button>
+    @if (message) {
+      <p class="resultat">{{ message }}</p>
+    }
+  </section>
+
+  <section class="carte">
+    <div class="icone vert">📋</div>
+    <h2>Condition</h2>
+    <p class="aide">Affichage selon la valeur de <code>connecte</code>.</p>
+    <button (click)="basculer()">Changer le statut</button>
+    @if (connecte) {
+      <span class="badge ok">✅ Connecté</span>
+    } @else {
+      <span class="badge non">⛔ Déconnecté</span>
+    }
+  </section>
+
+  <section class="carte">
+    <div class="icone orange">📃</div>
+    <h2>Liste</h2>
+    <p class="aide">Ajoute ou supprime un nom.</p>
+    <div class="ligne">
+      <input #nouveau placeholder="Nouveau nom">
+      <button (click)="ajouter(nouveau.value); nouveau.value = ''">Ajouter</button>
+    </div>
+    <ul>
+      @for (n of noms; track n) {
+        <li>
+          {{ n }}
+          <button (click)="supprimer(n)">✕</button>
+        </li>
+      }
+    </ul>
+  </section>
+</main>
+
+<footer class="pied">INF1083 – Collège Boréal</footer>

@@ -1,4 +1,4 @@
-# 🚀 Introduction à Angular
+# 🚀 Introduction à Angular 
 
 [ 🎉 Participation](.scripts/Participation.md)
 

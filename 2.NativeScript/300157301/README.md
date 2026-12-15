@@ -44,3 +44,4 @@ L'objectif est de se familiariser avec NativeScript, de découvrir la structure 
 ## Captures d'écran
 
 Les captures d'écran du travail sont disponibles dans le répertoire `images`. Elles présentent les étapes de réalisation et les commandes utilisées avec NativeScript.
+<img width="1920" height="1020" alt="Capture d’écran 2026-12-04 161602" src="https://github.com/user-attachments/assets/faceb662-b413-4ed8-bc4d-930b692d9802" />

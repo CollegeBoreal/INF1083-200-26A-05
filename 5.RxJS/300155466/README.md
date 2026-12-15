@@ -1,81 +1,80 @@
-# Laboratoire RxJS – INF1083
+# Laboratoire 5 – RxJS avec NativeScript Angular
 
-**Étudiante :** Hana Rekhila  
-**Numéro étudiant :** 300155466  
-**Cours :** INF1083-200-26A-05
+## Informations générales
 
-## Introduction
+- Étudiante : Hana Rekhila
+- Matricule : 300155466
+- Cours : INF1083-200-26A-05
+- Session : Automne 2026
 
-L'objectif de ce laboratoire est de créer une application NativeScript Angular permettant de rechercher un pays à partir de sa capitale grâce à RxJS et une API REST.
+## Objectif
 
-Les images ci-dessous sont des illustrations de référence. La réalisation et les tests personnels restent à valider.
+Comprendre les Observables et utiliser RxJS pour rechercher un pays à partir de sa capitale.
 
-## 1. Création du projet
+## 1. Code source
 
-Commande de création du projet NativeScript :
+Le code source est disponible dans le dossier [b300155466](./b300155466).
 
-`ns create b300155466 --template @nativescript/template-tab-navigation-ng`
+## 2. Exécution du projet
 
-![Création du projet](images/01-projet.png)
+Depuis le dossier du laboratoire, exécuter :
 
-## 2. Structure du projet
+```powershell
+cd b300155466
+npm install
+ns.cmd run android
+```
 
-L'application contient trois onglets : Home, Browse et Search.
+## 3. Utilisation de RxJS
 
-![Structure du projet](images/02-structure.png)
+J'utilise les fonctions defer(), map() et subscribe() pour récupérer et filtrer les données selon la capitale saisie.
 
-## 3. Création du dossier Shared
+<img src="images/02-search.png" width="600">
 
-Le dossier shared contient le modèle Country et le service APICall pour récupérer les données de l'API.
+## 4. Interface utilisateur
 
-![Dossier Shared](images/03-shared.png)
+L'interface contient un champ TextField, un bouton Rechercher et une zone d'affichage des résultats.
 
-## 4. Configuration de HttpClient
+<img src="images/03-interface%20%281%29.png" width="600">
 
-Le module NativeScriptHttpClientModule permet d'effectuer des requêtes HTTP.
+## 5. Vérification des données
 
-![Configuration HTTP](images/04-httpclient.png)
+J'ai testé la source des données avec PowerShell.
 
-## 5. Modification du composant Search
+- Capitale recherchée : Paris.
+- Pays obtenu : France.
 
-La méthode searchCapital() utilise subscribe() pour récupérer les données retournées par l'Observable.
+<img src="images/04-verification.png" width="600">
 
-![Composant Search](images/05-search.png)
+## 6. Exécution sur Android
 
-## 6. Création de l'interface
+J'ai compilé et lancé mon application sur l'émulateur Android.
 
-L'interface contient un champ de saisie, un bouton Search et une liste pour afficher les résultats.
+- Capitale saisie : Paris.
+- Résultat attendu : France.
+- Résultat observé : Recherche en cours.
 
-![Interface Search](images/06-template.png)
+<img src="images/10-execution.png" width="300">
 
-## 7. Activation des formulaires Angular
+## 7. Technologies utilisées
 
-Le module NativeScriptFormsModule permet d'utiliser ngModel pour récupérer la capitale saisie.
-
-![Configuration des formulaires](images/07-forms.png)
-
-## 8. Test de l'application
-
-Exemple de résultat attendu :
-
-- Capitale : Ottawa
-- Pays : Canada
-
-![Exemple de recherche](images/08-resultat.png)
-
-## 9. Vérification des résultats
-
-La console permet de vérifier les données retournées par l'API.
-
-![Exemple de résultat dans la console](images/09-console.png)
+- NativeScript
+- Angular
+- TypeScript
+- RxJS
+- Visual Studio Code
+- Android Emulator
+- GitHub
 
 ## Conclusion
 
-Ce laboratoire permet de comprendre les Observables, les services Angular, les requêtes HTTP et l'affichage dynamique des données avec RxJS.
+Ce laboratoire m'a permis de comprendre les Observables et le filtrage des données avec RxJS.
+
+L'application compile et démarre sur Android. La vérification des données avec PowerShell retourne France pour Paris. La recherche dans l'application reste à valider.
 
 ## Références
 
-- https://rxjs-dev.firebaseapp.com/guide/overview
-- https://angular.io/guide/forms-overview
-- https://rapidapi.com/
-- https://docs.nativescript.org/angular/ng-framework-modules/http
+- https://rxjs.dev/
+- https://angular.dev/
+- https://docs.nativescript.org/
+- https://github.com/mledoze/countries

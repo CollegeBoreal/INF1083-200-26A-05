@@ -1,0 +1,21 @@
+<ActionBar title="Recherche de pays"></ActionBar>
+
+<StackLayout padding="20">
+
+    <TextField
+        #capitalInput
+        hint="Entrez une capitale">
+    </TextField>
+
+    <Button
+        text="Rechercher"
+        (tap)="capital = $any(capitalInput).text; searchCapital()">
+    </Button>
+
+    <Label [text]="message"></Label>
+
+    <StackLayout *ngFor="let country of countries">
+        <Label [text]="country.name.common"></Label>
+    </StackLayout>
+
+</StackLayout>

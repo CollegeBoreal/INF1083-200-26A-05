@@ -1,0 +1,19 @@
+<ActionBar>
+  <Label text="Inscription"></Label>
+</ActionBar>
+
+<StackLayout [formGroup]="signUpForm" class="p-6">
+  <Label text="Créer un compte" class="text-2xl font-bold mb-4"></Label>
+
+  <Label text="Courriel" class="text-sm text-gray-600"></Label>
+  <TextField formControlName="email" hint="Email" keyboardType="email" autocorrect="false" autocapitalizationType="none" class="text-lg p-3 mb-1 border-b"></TextField>
+  <Label *ngIf="champInvalide('email')" text="Courriel invalide" class="text-sm text-red-600 mb-2"></Label>
+
+  <Label text="Nom d'utilisateur" class="text-sm text-gray-600 mt-3"></Label>
+  <TextField formControlName="username" hint="Username" autocorrect="false" autocapitalizationType="none" class="text-lg p-3 mb-1 border-b"></TextField>
+  <Label *ngIf="champInvalide('username')" text="Nom d'utilisateur obligatoire" class="text-sm text-red-600 mb-2"></Label>
+
+  <Button text="sign up" (tap)="onButtonTap()" [isEnabled]="signUpForm.valid" class="mt-6 p-4 text-lg rounded-lg"></Button>
+
+  <Label *ngIf="resultat" [text]="resultat" textWrap="true" class="mt-6 p-4 text-base bg-green-100 text-green-800 rounded-lg"></Label>
+</StackLayout>
